@@ -13,6 +13,7 @@ La aplicación se usa **principalmente desde GitHub Pages**: cada cambio en la r
 
 - [Web en GitHub Pages (despliegue principal)](#web-en-github-pages-despliegue-principal)
 - [Características de la aplicación](#características-de-la-aplicación)
+- [Base de datos (Supabase)](#base-de-datos-supabase)
 - [Tecnologías y requisitos](#tecnologías-y-requisitos)
 - [Instalación local](#instalación-local)
 - [Desarrollo en local](#desarrollo-en-local)
@@ -71,7 +72,7 @@ Gracias a esto, enlaces como `/AppGimnasio/login` o `/AppGimnasio/perfil` funcio
 
 - GitHub Pages sirve por **HTTPS**, requisito necesario para que la API Web Crypto (`crypto.subtle`) pueda cifrar contraseñas.
 - El cambio de tema claro/oscuro es global y se comparte entre todas las pantallas, pero **no se guarda** entre recargas.
-- El inicio de sesión es **de práctica**: los usuarios viven en el `localStorage` de cada navegador; no es un sistema seguro para usuarios reales.
+- El inicio de sesión es **de práctica**: los usuarios viven en el `localStorage` de cada navegador; no es un sistema seguro para usuarios reales. La base de datos de Supabase ya está preparada para sustituirlo (ver [Base de datos](#base-de-datos-supabase)).
 
 ---
 
@@ -106,6 +107,44 @@ Los enlaces del header *Por qué elegirnos, Clases, Planes, Opiniones y Pregunta
 
 ---
 
+## Base de datos (Supabase)
+
+La aplicación incluye un modelo de datos completo en **PostgreSQL 17** gestionado con **Supabase** (proyecto `gjdcnqvybuwhiwulrevv`). Cubre el contenido de la home, los perfiles vinculados a Supabase Auth, planes y pagos, clases y reservas, visitas, objetivos, logros y puntos.
+
+- **Migraciones versionadas:** [`supabase/migrations`](supabase/migrations), aplicadas también en remoto mediante la integración de GitHub con Supabase.
+- **Configuración local:** [`supabase/config.toml`](supabase/config.toml).
+- **Datos iniciales:** migración `20261129182322_datos_iniciales.sql` (contenido real de la web y catálogos) y [`supabase/seed.sql`](supabase/seed.sql).
+- **Documentación detallada:** [`docs/base-de-datos.md`](docs/base-de-datos.md) (tablas, enums, vistas, RPC, RLS y ejemplos de conexión desde Angular).
+
+### Puesta en marcha rápida
+
+```bash
+supabase link --project-ref gjdcnqvybuwhiwulrevv   # solo la primera vez
+supabase db push                                   # aplica migraciones pendientes
+```
+
+Para trabajar en local hacen falta Docker y Supabase CLI:
+
+```bash
+supabase start
+supabase db reset     # migraciones + seed.sql
+supabase stop
+```
+
+### Seguridad
+
+- **RLS activado en todas las tablas.** El contenido público se lee con `anon`; los datos personales solo los ve su propietario o un `admin`.
+- La autorización de administrador se centraliza en `public.es_admin()`.
+- Las operaciones sensibles (visitas, reservas, puntos y logros) se ejecutan con RPC `security definer` que validan permisos y reglas de negocio.
+- Los campos de gamificación y rol de `perfiles` están protegidos por trigger: un cliente no puede autoasignarse nivel, puntos ni permisos.
+- La clave `service_role` no debe usarse nunca en el frontend; solo la clave publicable (`anon` / `publishable`).
+
+### Estado de la integración
+
+El frontend **todavía usa la autenticación de práctica con `localStorage`** descrita más abajo. La base de datos ya está creada, sembrada y protegida; el siguiente paso es sustituir `AutenticacionLocal` por Supabase Auth y consumir las vistas y RPC documentadas en [`docs/base-de-datos.md`](docs/base-de-datos.md).
+
+---
+
 ## Tecnologías y requisitos
 
 - **Framework:** Angular 22.2+ (componentes standalone, sin NgModules).
@@ -114,6 +153,7 @@ Los enlaces del header *Por qué elegirnos, Clases, Planes, Opiniones y Pregunta
 - **Navegación:** Angular Router con scroll a anclas.
 - **Formularios:** Angular Reactive Forms.
 - **Estado reactivo:** `signal` / `computed` de Angular.
+- **Base de datos:** Supabase (PostgreSQL 17) con RLS, vistas y funciones RPC.
 - **Pruebas:** Vitest + jsdom (`@angular/build:unit-test`).
 - **Formato:** EditorConfig (`.editorconfig`); no se usa Prettier ni ESLint.
 
@@ -353,6 +393,8 @@ src/
         └── services/          # ThemeService (modo claro / oscuro)
 public/                        # Recursos estáticos servidos desde la raíz (.nojekyll, iconos, logos)
 scripts/                       # postbuild-pages.mjs: genera 404.html para GitHub Pages
+supabase/                      # Migraciones, config.toml y seed.sql de la base de datos
+docs/                          # Documentación (base-de-datos.md)
 .github/workflows/             # deploy-pages.yml: compilación y publicación automáticas
 ```
 
