@@ -69,7 +69,11 @@ export type CodigoErrorAutenticacion =
   // El correo o la contraseña no coinciden con ningún usuario.
   | 'CREDENCIALES_INVALIDAS'
   // El navegador no expone Web Crypto (contexto no seguro).
-  | 'ENTORNO_NO_SEGURO';
+  | 'ENTORNO_NO_SEGURO'
+  // La cuenta existe pero aún no se ha verificado su correo.
+  | 'CORREO_NO_CONFIRMADO'
+  // Fallo de red o del servicio de autenticación remoto.
+  | 'ERROR_SERVIDOR';
 
 /**
  * Error de autenticación con un mensaje pensado para mostrarse en pantalla.

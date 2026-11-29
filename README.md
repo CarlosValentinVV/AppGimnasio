@@ -70,9 +70,9 @@ Gracias a esto, enlaces como `/AppGimnasio/login` o `/AppGimnasio/perfil` funcio
 
 ### Otros detalles de la versión publicada
 
-- GitHub Pages sirve por **HTTPS**, requisito necesario para que la API Web Crypto (`crypto.subtle`) pueda cifrar contraseñas.
+- GitHub Pages sirve por **HTTPS**, requisito de Supabase Auth para el intercambio seguro de tokens.
 - El cambio de tema claro/oscuro es global y se comparte entre todas las pantallas, pero **no se guarda** entre recargas.
-- El inicio de sesión es **de práctica**: los usuarios viven en el `localStorage` de cada navegador; no es un sistema seguro para usuarios reales. La base de datos de Supabase ya está preparada para sustituirlo (ver [Base de datos](#base-de-datos-supabase)).
+- El inicio de sesión usa **Supabase Auth**: las cuentas y las sesiones se gestionan en el proyecto remoto (ver [Base de datos](#base-de-datos-supabase)).
 
 ---
 
@@ -100,10 +100,10 @@ Los enlaces del header *Por qué elegirnos, Clases, Planes, Opiniones y Pregunta
 
 1. Entrar en `/login` y abrir la pestaña **Registrarse**.
 2. Rellenar nombre (mínimo 3 caracteres), correo dos veces, fecha de nacimiento (no puede ser futura) y contraseña (mínimo 8 caracteres, dos veces), y pulsar **Crear cuenta**.
-3. La cuenta se crea, se abre la sesión y la aplicación navega directamente a `/perfil`.
-4. Para volver a entrar, usar **Iniciar sesión** con el correo y la contraseña. Desde el header se puede cerrar la sesión.
+3. El proyecto de Supabase envía un correo de confirmación. Después de confirmarlo, usar **Iniciar sesión** con el correo y la contraseña.
+4. Con la sesión iniciada, la aplicación navega a `/perfil`. Desde el header se puede cerrar la sesión.
 
-> Los usuarios se guardan en `localStorage` (clave `app.usuarios`) y la sesión en `sessionStorage` (clave `app.sesion`). La contraseña **nunca** se guarda en texto plano: se almacena un hash PBKDF2-SHA256 con sal. Es un sistema **de práctica**, no seguro para usuarios reales: los datos solo existen en ese navegador y cualquiera puede verlos con las herramientas de desarrollo. El cifrado exige `localhost` o HTTPS.
+> Las cuentas se crean con Supabase Auth y la sesión se persiste en el almacenamiento del navegador mediante `supabase-js`. El registro envía nombre, correo y fecha de nacimiento como metadatos; un trigger de la base de datos crea el perfil automáticamente. La contraseña se gestiona íntegramente en Supabase y nunca llega a las tablas de la aplicación.
 
 ---
 
@@ -141,7 +141,7 @@ supabase stop
 
 ### Estado de la integración
 
-El frontend **todavía usa la autenticación de práctica con `localStorage`** descrita más abajo. La base de datos ya está creada, sembrada y protegida; el siguiente paso es sustituir `AutenticacionLocal` por Supabase Auth y consumir las vistas y RPC documentadas en [`docs/base-de-datos.md`](docs/base-de-datos.md).
+El frontend **ya está conectado a Supabase**: el registro y el inicio de sesión usan Supabase Auth, la home consume las tablas públicas y el perfil consume las vistas protegidas por RLS. La implementación local con `localStorage` se conserva únicamente como referencia histórica, pero ya no es el proveedor activo. Consulta los detalles en [`docs/base-de-datos.md`](docs/base-de-datos.md).
 
 ---
 
@@ -365,10 +365,14 @@ Si se quiere reutilizar uno de estos componentes en otra pantalla, basta con imp
 | `shared/services/theme.service.ts` | `ThemeService` (`providedIn: 'root'`) mantiene el estado claro/oscuro en una signal y expone `isDarkMode` de solo lectura, `toggle()` y `setDarkMode()`. |
 | `core/auth/autenticacion.token.ts` | Token de inyección `AUTENTICACION`: desacopla los componentes de la implementación de autenticación. |
 | `core/auth/autenticacion.model.ts` | Interfaces `UsuarioPublico` (sin contraseña), `DatosRegistro`, `ServicioAutenticacion` y la clase `ErrorAutenticacion`. |
-| `core/auth/autenticacion-local.ts` | Implementación de práctica: usuarios en `localStorage`, sesión en `sessionStorage` y hash PBKDF2 vía Web Crypto. |
+| `core/auth/autenticacion-supabase.ts` | Implementación activa: registro, acceso y cierre de sesión con Supabase Auth. |
+| `core/auth/autenticacion-local.ts` | Implementación histórica con `localStorage`; ya no es el proveedor activo. |
+| `core/supabase/supabase.client.ts` | Cliente único de Supabase con la clave publicable. |
 | `core/auth/sesion.guard.ts` | Guard funcional que permite `/perfil` solo con sesión y redirige a `/login` en caso contrario. |
+| `features/home/data/home-supabase.service.ts` | Consulta el contenido público de la home en Supabase. |
+| `features/pantalla-usuario/data/perfil-supabase.service.ts` | Consulta las vistas del perfil protegidas por RLS. |
 | `features/pantalla-usuario/data/perfil-sesion.ts` | Adapta los datos de ejemplo al usuario autenticado (nombre, iniciales, correo y fecha de nacimiento). |
-| `features/home/data/home.data.ts`, `features/pantalla-usuario/data/usuario.data.ts` | Contenido estático de demostración tipado con sus modelos. |
+| `features/home/data/home.data.ts`, `features/pantalla-usuario/data/usuario.data.ts` | Contenido estático de demostración, usado como respaldo si falla la red. |
 
 ---
 

@@ -55,13 +55,11 @@ supabase stop           # detiene el stack (conserva los datos)
 - Correo de pruebas (Inbucket): `http://127.0.0.1:54324`
 - Postgres: `postgresql://postgres:postgres@127.0.0.1:54322/postgres`
 
-### Variables de entorno del frontend
+### Configuración del frontend
 
-```bash
-# .env (no se versiona)
-NG_APP_SUPABASE_URL=https://gjdcnqvybuwhiwulrevv.supabase.co
-NG_APP_SUPABASE_ANON_KEY=sb_publishable_...
-```
+El cliente de Angular ya incluye la URL del proyecto y la clave publicable en `src/app/core/supabase/supabase.client.ts`, así que **no hacen falta secretos en tiempo de compilación** para GitHub Pages.
+
+Si se prefiere parametrizarlas, se pueden usar variables de entorno (`NG_APP_SUPABASE_URL` y `NG_APP_SUPABASE_ANON_KEY`), pero el workflow de despliegue debe inyectarlas durante el `build`.
 
 La clave publicable (`anon` / `publishable`) puede viajar al navegador: los permisos reales los decide RLS. La clave `service_role` **nunca** debe usarse en el cliente ni subirse al repositorio.
 
@@ -256,75 +254,78 @@ Las altas y bajas de visitas y reservas se hacen mediante RPC `security definer`
 
 ## Conexión desde Angular
 
-El proyecto todavía usa autenticación local en `localStorage`. Para conectar la base de datos:
+La aplicación **ya consume Supabase**. La dependencia `@supabase/supabase-js` está instalada y la integración se distribuye así:
 
-```bash
-npm install @supabase/supabase-js
-```
+| Archivo | Responsabilidad |
+| --- | --- |
+| `src/app/core/supabase/supabase.client.ts` | Cliente único con la URL y la clave **publicable** del proyecto. |
+| `src/app/core/auth/autenticacion-supabase.ts` | Implementa `ServicioAutenticacion` con `signUp`, `signInWithPassword`, `signOut` y una señal de sesión precargada. |
+| `src/app/core/auth/autenticacion.token.ts` | Sustituye `AutenticacionLocal` por la implementación de Supabase sin tocar los componentes. |
+| `src/app/features/home/data/home-supabase.service.ts` | Consulta tablas públicas de la home y las adapta a `HomeData`. |
+| `src/app/features/pantalla-usuario/data/perfil-supabase.service.ts` | Consulta las vistas del perfil con RLS y las adapta a `PantallaUsuarioData`. |
+| `src/app/app.config.ts` | Precarga la sesión antes de los guards y registra los proveedores de datos remotos. |
+
+La clave incluida en el cliente es `publishable` (`anon`): está diseñada para el navegador y las restricciones reales se aplican con RLS. **Nunca** se usa `service_role` en el frontend. Si se prefiere leer la URL y la clave de variables de entorno, el workflow de GitHub Pages también debe recibir esos secretos en tiempo de compilación.
+
+Los tokens `DATOS_HOME` y `DATOS_PERFIL` tienen una implementación local por defecto, de modo que las pruebas unitarias siguen funcionando sin red. En la aplicación real, `app.config.ts` los sustituye por los servicios de Supabase:
 
 ```ts
-// src/app/core/supabase/supabase.client.ts
-import { createClient } from '@supabase/supabase-js';
-
-export const supabase = createClient(
-  import.meta.env['NG_APP_SUPABASE_URL'],
-  import.meta.env['NG_APP_SUPABASE_ANON_KEY'],
-);
+{ provide: DATOS_HOME, useClass: HomeSupabaseService },
+{ provide: DATOS_PERFIL, useClass: PerfilSupabaseService },
 ```
 
 ### Registro e inicio de sesión
+
+`AutenticacionSupabase` envía los metadatos del formulario en `signUp`. El trigger `on_auth_user_created` crea el perfil automáticamente con esos datos:
 
 ```ts
 await supabase.auth.signUp({
   email,
   password,
-  options: {
-    data: {
-      nombre,
-      fecha_nacimiento,
-      telefono,
-      ciudad,
-    },
-  },
+  options: { data: { nombre, fecha_nacimiento, ciudad: 'Madrid' } },
 });
 
 await supabase.auth.signInWithPassword({ email, password });
 await supabase.auth.signOut();
 ```
 
-El trigger `on_auth_user_created` crea el perfil automáticamente con esos metadatos.
+Los errores de Supabase se traducen a `ErrorAutenticacion` para que el formulario muestre mensajes en español. El proyecto remoto tiene activada la confirmación de correo: `signUp` crea el perfil pero no devuelve sesión, así que la app indica al usuario que confirme su correo y después inicie sesión.
 
 ### Contenido de la home
 
+`HomeSupabaseService` consulta `estadisticas_gimnasio`, `caracteristicas_gimnasio`, `clases`, `entrenadores`, `planes`, `plan_caracteristicas`, `testimonios` y `preguntas_frecuentes` en paralelo. Si una sección no devuelve filas, conserva el dato de ejemplo correspondiente:
+
 ```ts
-const [{ data: clases }, { data: planes }, { data: testimonios }] = await Promise.all([
-  supabase.from('clases').select('*').eq('activa', true).order('orden'),
-  supabase.from('planes').select('*, plan_caracteristicas(*)').eq('activo', true).order('orden'),
-  supabase.from('testimonios').select('*').eq('aprobado', true).order('orden'),
-]);
+const clases = await supabase
+  .from('clases')
+  .select('id,nombre,categoria,duracion_min,intensidad,descripcion,etiqueta,entrenador_id')
+  .eq('activa', true)
+  .order('orden');
 ```
 
 ### Perfil y estadísticas
 
+`PerfilSupabaseService` obtiene el `id` con `getUser()` y consulta las vistas filtradas por RLS. Solo reemplaza una sección cuando la consulta devuelve filas; en caso contrario mantiene la adaptación local de la sesión:
+
 ```ts
-const { data: perfil } = await supabase
-  .from('vista_perfil_completo')
-  .select('*')
-  .eq('id', (await supabase.auth.getUser()).data.user!.id)
-  .single();
+const id = (await supabase.auth.getUser()).data.user?.id;
 
-const { data: semana } = await supabase
+const perfil = await supabase.from('vista_perfil_completo').select('*').eq('id', id).limit(1);
+const semana = await supabase
   .from('vista_asistencia_semanal')
-  .select('*')
+  .select('dia,dia_semana,visitas')
+  .eq('usuario_id', id)
   .order('dia');
-
-const { data: logros } = await supabase
+const logros = await supabase
   .from('vista_logros_usuario')
   .select('*')
+  .eq('usuario_id', id)
   .order('orden');
 ```
 
 ### Visitas y reservas
+
+Estas operaciones siguen disponibles como RPC para cuando se añadan a la interfaz:
 
 ```ts
 const { data: visita } = await supabase.rpc('registrar_visita', {

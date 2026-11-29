@@ -9,6 +9,7 @@ import {
   signal
 } from '@angular/core';
 
+import { DATOS_HOME } from './data/home-datos.service';
 import { HOME_DATA } from './data/home.data';
 import type { CategoriaClase, HomeData } from './models/home.models';
 import { ThemeService } from '../../shared/services/theme.service';
@@ -81,6 +82,20 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private readonly elementRef = inject(ElementRef);
   /** Observador que revela los elementos `.reveal` cuando entran en pantalla. */
   private observer: IntersectionObserver | null = null;
+  /** Fuente de datos de la home: estática en pruebas, Supabase en la app. */
+  private readonly datosHome = inject(DATOS_HOME);
+
+  /**
+   * Solicita el catálogo remoto manteniendo los datos de ejemplo hasta que
+   * llegue la respuesta. Si falla la red, la página sigue siendo usable.
+   */
+  constructor() {
+    // Carga en segundo plano; la señal `data` ya contiene los datos de ejemplo.
+    void this.datosHome
+      .cargar()
+      .then((datosRemotos) => this.data.set(datosRemotos))
+      .catch(() => undefined);
+  }
 
   /**
    * Inicializa el observador de scroll una vez renderizada la vista.

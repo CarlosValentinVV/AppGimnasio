@@ -1,7 +1,17 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 
+import { AutenticacionSupabase } from './core/auth/autenticacion-supabase';
 import { routes } from './app.routes';
+import { DATOS_HOME } from './features/home/data/home-datos.service';
+import { HomeSupabaseService } from './features/home/data/home-supabase.service';
+import { DATOS_PERFIL } from './features/pantalla-usuario/data/perfil-datos.service';
+import { PerfilSupabaseService } from './features/pantalla-usuario/data/perfil-supabase.service';
 
 /**
  * Configuración global de la aplicación Angular.
@@ -17,6 +27,13 @@ export const appConfig: ApplicationConfig = {
   providers: [
     /** Captura y notifica los errores globales no controlados del navegador. */
     provideBrowserGlobalErrorListeners(),
+
+    /** Carga la sesión de Supabase antes de que el router evalúe los guards. */
+    provideAppInitializer(() => inject(AutenticacionSupabase).inicializar()),
+
+    /** Conecta la home y el perfil con las tablas y vistas de Supabase. */
+    { provide: DATOS_HOME, useClass: HomeSupabaseService },
+    { provide: DATOS_PERFIL, useClass: PerfilSupabaseService },
 
     /** Habilita la navegación por rutas con scroll a anclas y restauración de posición. */
     provideRouter(

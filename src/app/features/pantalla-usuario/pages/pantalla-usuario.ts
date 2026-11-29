@@ -10,6 +10,7 @@ import { ListaLogros } from '../components/lista-logros/lista-logros';
 import { ListaVisitas } from '../components/lista-visitas/lista-visitas';
 import { PerfilCabecera } from '../components/perfil-cabecera/perfil-cabecera';
 import { TarjetaMembresia } from '../components/tarjeta-membresia/tarjeta-membresia';
+import { DATOS_PERFIL } from '../data/perfil-datos.service';
 import { construirPerfilDeUsuario } from '../data/perfil-sesion';
 import type {
   AsistenciaDia,
@@ -104,6 +105,37 @@ export class PantallaUsuario {
   readonly datosPersonales = signal<DatoPersonal[]>(this.datos.datosPersonales);
   /** Información de la membresía y del estado de la cuota. */
   readonly membresia = signal<Membresia>(this.datos.membresia);
+  /** Fuente de datos del perfil: estática en pruebas, Supabase en la app. */
+  private readonly datosPerfil = inject(DATOS_PERFIL);
+
+  /**
+   * Solicita el perfil remoto manteniendo los datos de ejemplo hasta que
+   * llegue la respuesta. Si falla la red, la pantalla sigue siendo usable.
+   */
+  constructor() {
+    // Carga en segundo plano usando la sesión ya precargada por `app.config`.
+    void this.datosPerfil
+      .cargar(this.auth.usuarioActual())
+      .then((datosRemotos) => this.aplicarDatos(datosRemotos))
+      .catch(() => undefined);
+  }
+
+  /**
+   * Copia un conjunto de datos del perfil a las señales de la plantilla.
+   *
+   * @param datos Datos devueltos por la fuente configurada.
+   */
+  private aplicarDatos(datos: PantallaUsuarioData): void {
+    // Actualiza cada señal; OnPush detecta el cambio automáticamente.
+    this.usuario.set(datos.usuario);
+    this.estadisticas.set(datos.estadisticas);
+    this.asistenciasSemana.set(datos.asistenciasSemana);
+    this.objetivo.set(datos.objetivoMensual);
+    this.visitasRecientes.set(datos.visitasRecientes);
+    this.logros.set(datos.logros);
+    this.datosPersonales.set(datos.datosPersonales);
+    this.membresia.set(datos.membresia);
+  }
 
   /**
    * Cambia la pestaña visible del perfil.
