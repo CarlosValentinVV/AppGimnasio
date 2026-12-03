@@ -1,5 +1,115 @@
 /* Estilos globales de la aplicación */
 
+/*
+ * Sistema de diseño único.
+ *
+ * Los tokens viven en el elemento raíz (y en `html.modo-oscuro`) para que
+ * cabecera, pie y todas las páginas compartan exactamente los mismos colores,
+ * tipografía, radios y sombras. Los componentes solo consumen las variables.
+ */
+
+:root {
+  /* Tipografía */
+  --fuente-base: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --fuente-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+
+  /* Superficies */
+  --bg-principal: #f8fafc;
+  --bg-secundario: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --bg-header: rgba(248, 250, 252, 0.72);
+  --bg-stat: #ffffff;
+  --bg-cta: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+
+  /* Bordes */
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-highlight: rgba(37, 99, 235, 0.4);
+
+  /* Acento */
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-glow: rgba(37, 99, 235, 0.25);
+  --accent-suave: rgba(37, 99, 235, 0.1);
+  --accent-text: #ffffff;
+
+  /* Tinta */
+  --tinta-principal: #0f172a;
+  --tinta-secundaria: #475569;
+  --tinta-muted: #64748b;
+
+  /* Estados */
+  --error-color: #b3261e;
+  --error-suave: rgba(179, 38, 30, 0.15);
+  --exito-color: #16a34a;
+  --aviso-color: #f59e0b;
+
+  /* Decoración */
+  --banner-fondo: linear-gradient(120deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
+  --sombra-tarjeta: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -24px rgba(15, 23, 42, 0.28);
+  --sombra-flotante: 0 24px 70px -32px rgba(15, 23, 42, 0.35);
+  --brillo-hero-1: rgba(37, 99, 235, 0.1);
+  --brillo-hero-2: rgba(14, 165, 233, 0.1);
+
+  /* Radios */
+  --radio-xs: 8px;
+  --radio-sm: 12px;
+  --radio-md: 18px;
+  --radio-lg: 24px;
+  --radio-xl: 32px;
+  --radio-pill: 9999px;
+
+  /* Movimiento */
+  --curva-suave: cubic-bezier(0.16, 1, 0.3, 1);
+  --transicion-tema: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+
+  color-scheme: light;
+}
+
+:root.modo-oscuro {
+  /* Superficies */
+  --bg-principal: #080c14;
+  --bg-secundario: #0e1422;
+  --bg-card: rgba(255, 255, 255, 0.035);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --bg-header: rgba(8, 12, 20, 0.72);
+  --bg-stat: rgba(255, 255, 255, 0.02);
+  --bg-cta: linear-gradient(135deg, rgba(204, 255, 0, 0.15) 0%, rgba(9, 13, 22, 0.95) 100%), #0f172a;
+
+  /* Bordes */
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(204, 255, 0, 0.35);
+
+  /* Acento */
+  --accent-color: #ccff00;
+  --accent-hover: #b3e600;
+  --accent-glow: rgba(204, 255, 0, 0.25);
+  --accent-suave: rgba(204, 255, 0, 0.1);
+  --accent-text: #000000;
+
+  /* Tinta */
+  --tinta-principal: #f8fafc;
+  --tinta-secundaria: #94a3b8;
+  --tinta-muted: #64748b;
+
+  /* Estados */
+  --error-color: #f87171;
+  --error-suave: rgba(248, 113, 113, 0.18);
+  --exito-color: #4ade80;
+  --aviso-color: #fbbf24;
+
+  /* Decoración */
+  --banner-fondo: linear-gradient(120deg, rgba(204, 255, 0, 0.12) 0%, rgba(9, 13, 22, 0.9) 60%), #0f172a;
+  --sombra-tarjeta: 0 1px 2px rgba(0, 0, 0, 0.35), 0 24px 50px -28px rgba(0, 0, 0, 0.85);
+  --sombra-flotante: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  --brillo-hero-1: rgba(204, 255, 0, 0.12);
+  --brillo-hero-2: rgba(59, 130, 246, 0.12);
+
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
@@ -15,10 +125,22 @@ body {
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-principal);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: #f8fafc;
-  color: #0f172a;
+  font-family: var(--fuente-base);
+  background-color: var(--bg-principal);
+  color: var(--tinta-principal);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: var(--transicion-tema);
+}
+
+::selection {
+  background: var(--accent-color);
+  color: var(--accent-text);
 }
