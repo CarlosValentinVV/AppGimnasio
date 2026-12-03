@@ -18,7 +18,7 @@ ul {
 .tarjeta {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--radio-lg);
   box-shadow: var(--sombra-tarjeta);
   padding: 2rem;
 }
@@ -26,13 +26,15 @@ ul {
 .titulo-tarjeta {
   font-family: var(--fuente-display);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--tinta-principal);
 }
 
 .subtitulo-tarjeta {
   color: var(--tinta-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  margin-top: 0.15rem;
   margin-bottom: 1.5rem;
 }
 
@@ -57,7 +59,7 @@ ul {
 .dato-icono {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radio-sm);
   background: var(--accent-suave);
   color: var(--accent-color);
   display: flex;
@@ -77,13 +79,13 @@ ul {
 }
 
 .dato-etiqueta {
-  font-size: 0.775rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--tinta-muted);
 }
 
 .dato-valor {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--tinta-principal);
   font-size: 0.95rem;
 }
