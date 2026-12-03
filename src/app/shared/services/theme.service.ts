@@ -31,7 +31,7 @@ export class ThemeService {
 
       root.classList.toggle('modo-oscuro', dark);
       root.classList.toggle('modo-claro', !dark);
-      root.style.colorScheme = dark ? 'dark' : 'light';
+      root.style.setProperty('color-scheme', dark ? 'dark' : 'light');
     });
   }
 
