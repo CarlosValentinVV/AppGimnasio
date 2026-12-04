@@ -81,13 +81,6 @@ a {
     transform: none !important;
     transition: none !important;
   }
-
-  .titulo-palabra {
-    opacity: 1 !important;
-    filter: none !important;
-    transform: none !important;
-    animation: none !important;
-  }
 }
 
 .boton {
@@ -234,71 +227,6 @@ a {
   letter-spacing: -0.035em;
   color: var(--tinta-principal);
   margin-bottom: 1.5rem;
-}
-
-.texto-gradiente {
-  background: linear-gradient(120deg, var(--accent-color) 10%, #38bdf8 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.titulo-palabra {
-  display: inline-block;
-  margin-right: 0.16em;
-  transform-origin: 50% 100%;
-  will-change: opacity, transform, filter;
-  animation: titulo-lettering 0.85s var(--curva-suave) both;
-  animation-delay: var(--retraso, 0ms);
-  animation-play-state: paused;
-}
-
-.titulo-palabra:nth-of-type(2),
-.titulo-palabra:nth-of-type(4) {
-  margin-right: 0;
-}
-
-.titulo-palabra:nth-of-type(1) {
-  --retraso: 180ms;
-  --giro: -2.5deg;
-}
-
-.titulo-palabra:nth-of-type(2) {
-  --retraso: 290ms;
-  --giro: 2deg;
-}
-
-.titulo-palabra:nth-of-type(3) {
-  --retraso: 400ms;
-  --giro: -1.5deg;
-}
-
-.titulo-palabra:nth-of-type(4) {
-  --retraso: 510ms;
-  --giro: 2.5deg;
-}
-
-.hero-texto.is-visible .titulo-palabra {
-  animation-play-state: running;
-}
-
-@keyframes titulo-lettering {
-  0% {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translate3d(0, 0.5em, 0) rotate(var(--giro, 2deg)) scale(0.96);
-  }
-
-  60% {
-    opacity: 1;
-    filter: blur(0);
-  }
-
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0) rotate(0) scale(1);
-  }
 }
 
 .lead {

@@ -12,6 +12,7 @@ import {
 import { HOME_DATA } from './data/home.data';
 import type { CategoriaClase, HomeData } from './models/home.models';
 import { ThemeService } from '../../shared/services/theme.service';
+import { TituloAnimadoDirective } from '../../shared/directives/titulo-animado.directive';
 
 /**
  * Categoría seleccionada en el filtro de clases. `todas` desactiva el filtro.
@@ -41,6 +42,8 @@ type CicloFacturacion = 'mensual' | 'anual';
   standalone: true,
   // Optimiza el renderizado comprobando cambios solo cuando se notifican.
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Directivas usadas por la plantilla de la página de inicio.
+  imports: [TituloAnimadoDirective],
   // Plantilla HTML de la página de inicio.
   templateUrl: './home.html',
   // Hoja de estilos de la página de inicio.
