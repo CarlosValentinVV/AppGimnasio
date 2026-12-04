@@ -1,6 +1,57 @@
 <!-- Pantalla de acceso: inicio de sesión y registro -->
 <main class="acceso">
-  <div class="acceso__tarjeta">
+  <section class="acceso__panel acceso__panel--presentacion" aria-labelledby="acceso-presentacion-titulo">
+    <div class="acceso__panel-contenido">
+      <p class="acceso__sello">ENTRENAMIENTO CON PROPÓSITO</p>
+      <h1 class="acceso__panel-titulo" id="acceso-presentacion-titulo">
+        Constancia hoy.<br />
+        <span>Resultados mañana.</span>
+      </h1>
+      <p class="acceso__panel-texto">
+        Un espacio pensado para avanzar a tu ritmo, con planes claros, clases dirigidas y seguimiento real de tu
+        progreso.
+      </p>
+
+      <ul class="acceso__beneficios">
+        <li class="acceso__beneficio">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Planes adaptados a tu nivel y tus objetivos.</span>
+        </li>
+        <li class="acceso__beneficio">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Clases dirigidas durante toda la semana.</span>
+        </li>
+        <li class="acceso__beneficio">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Seguimiento de asistencia y logros personales.</span>
+        </li>
+      </ul>
+
+      <div aria-label="Datos del gimnasio" class="acceso__panel-datos">
+        <div class="acceso__dato">
+          <strong>20+</strong>
+          <span>clases semanales</span>
+        </div>
+        <div class="acceso__dato">
+          <strong>365</strong>
+          <span>días abiertos</span>
+        </div>
+        <div class="acceso__dato">
+          <strong>1:1</strong>
+          <span>seguimiento técnico</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="acceso__panel acceso__panel--formulario">
+    <div class="acceso__tarjeta">
 
     <!-- Vista de sesión iniciada -->
     <section class="acceso__sesion" *ngIf="usuarioActivo; else formularios">
@@ -221,5 +272,6 @@
       </form>
     </ng-template>
 
-  </div>
+    </div>
+  </section>
 </main>

@@ -26,43 +26,167 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 70vh;
-  padding: 4.5rem 1.5rem 5.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+  min-height: max(560px, calc(100vh - 9rem));
+  background: var(--bg-principal);
   font-family: var(--fuente-base);
   color: var(--tinta-principal);
 }
 
-.acceso::before,
-.acceso::after {
+.acceso__panel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+/* ---------- Panel de presentación ---------- */
+
+.acceso__panel--presentacion {
+  --panel-acento: #ccff00;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(3rem, 6vw, 6rem);
+  background: var(--banner-fondo);
+  color: #f8fafc;
+}
+
+.acceso__panel--presentacion::before {
   content: '';
   position: absolute;
-  z-index: -1;
-  width: 420px;
-  height: 420px;
+  right: -240px;
+  bottom: -300px;
+  width: 560px;
+  height: 560px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
-  background: var(--accent-suave);
-  filter: blur(140px);
+  box-shadow: 0 0 0 90px rgba(255, 255, 255, 0.025), 0 0 0 180px rgba(255, 255, 255, 0.02);
   pointer-events: none;
 }
 
-.acceso::before {
-  top: -180px;
-  left: -160px;
+.acceso__panel--presentacion::after {
+  content: '';
+  position: absolute;
+  top: -170px;
+  left: -150px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  filter: blur(55px);
+  pointer-events: none;
 }
 
-.acceso::after {
-  bottom: -200px;
-  right: -160px;
+.acceso__panel-contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 600px;
+}
+
+.acceso__sello {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radio-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.acceso__panel-titulo {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #f8fafc;
+}
+
+.acceso__panel-titulo span {
+  color: var(--panel-acento);
+}
+
+.acceso__panel-texto {
+  max-width: 44ch;
+  margin: 1.5rem 0 0;
+  color: rgba(248, 250, 252, 0.76);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.acceso__beneficios {
+  display: grid;
+  gap: 0.9rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acceso__beneficio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 0.95rem;
+}
+
+.acceso__beneficio svg {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  color: var(--panel-acento);
+}
+
+.acceso__panel-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.acceso__dato strong {
+  display: block;
+  font-family: var(--fuente-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.acceso__dato span {
+  display: block;
+  margin-top: 0.35rem;
+  color: rgba(248, 250, 252, 0.62);
+  font-size: 0.78rem;
+}
+
+/* ---------- Panel del formulario ---------- */
+
+.acceso__panel--formulario {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 5rem);
+  background:
+    radial-gradient(circle at 100% 0%, var(--accent-suave), transparent 38%),
+    var(--bg-principal);
 }
 
 /* ---------- Tarjeta ---------- */
 
 .acceso__tarjeta {
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   padding: 0.4rem;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -279,10 +403,78 @@
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 560px) {
+@media (max-width: 900px) {
   .acceso {
+    grid-template-columns: 1fr;
     min-height: 0;
-    padding: 2.5rem 1rem 3rem;
+  }
+
+  .acceso__panel--presentacion {
+    padding: 2.75rem clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .acceso__panel-contenido {
+    max-width: none;
+  }
+
+  .acceso__panel-titulo {
+    max-width: 18ch;
+    font-size: clamp(2.2rem, 7vw, 3.2rem);
+  }
+
+  .acceso__panel-texto {
+    max-width: 60ch;
+  }
+
+  .acceso__beneficios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.5rem;
+  }
+
+  .acceso__panel-datos {
+    margin-top: 2rem;
+  }
+
+  .acceso__panel--formulario {
+    padding: 3rem clamp(1.25rem, 5vw, 3rem) 4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .acceso__panel--presentacion {
+    padding: 2.25rem 1.25rem 2.5rem;
+  }
+
+  .acceso__panel-titulo {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+  }
+
+  .acceso__panel-texto {
+    margin-top: 1rem;
+    font-size: 0.98rem;
+  }
+
+  .acceso__beneficios {
+    grid-template-columns: 1fr;
+    margin-top: 1.5rem;
+  }
+
+  .acceso__beneficio {
+    font-size: 0.9rem;
+  }
+
+  .acceso__panel-datos {
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+
+  .acceso__dato strong {
+    font-size: 1.35rem;
+  }
+
+  .acceso__panel--formulario {
+    padding: 1.75rem 1rem 2.5rem;
   }
 
   .acceso__tarjeta {
