@@ -151,6 +151,92 @@ body {
   border-radius: 6px;
 }
 
+/*
+ * Animaciones de títulos.
+ *
+ * Las directivas generan los fragmentos animados (`titulo-palabra` y
+ * `letra-pluma`) en tiempo de ejecución, por lo que estos estilos viven en el
+ * ámbito global. La animación permanece pausada hasta que el contenedor
+ * `.reveal` entra en pantalla y recibe la clase `.is-visible`.
+ */
+
+.texto-gradiente {
+  background: linear-gradient(120deg, var(--accent-color) 10%, #38bdf8 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.titulo-palabra {
+  display: inline-block;
+  margin-right: 0.16em;
+  transform-origin: 50% 100%;
+  will-change: opacity, transform, filter;
+  animation: titulo-lettering 0.85s var(--curva-suave) both;
+  animation-delay: var(--retraso, 0ms);
+  animation-play-state: paused;
+}
+
+.letra-pluma {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 0% 70%;
+  will-change: opacity, transform, filter, clip-path;
+  animation: titulo-pluma 0.42s var(--curva-suave) both;
+  animation-delay: var(--retraso, 0ms);
+  animation-play-state: paused;
+}
+
+.palabra-pluma {
+  display: inline-block;
+  margin-right: 0.16em;
+  white-space: nowrap;
+}
+
+.reveal.is-visible .titulo-animado .titulo-palabra,
+.reveal.is-visible .titulo-animado .letra-pluma {
+  animation-play-state: running;
+}
+
+@keyframes titulo-lettering {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 0.5em, 0) rotate(var(--giro, 2deg)) scale(0.96);
+  }
+
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+  }
+}
+
+@keyframes titulo-pluma {
+  0% {
+    opacity: 0;
+    clip-path: inset(-0.25em 100% -0.25em 0);
+    filter: blur(2px);
+    transform: translate3d(-0.06em, 0.05em, 0) rotate(-4deg) scale(0.98);
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(-0.25em 0 -0.25em 0);
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -162,5 +248,14 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .titulo-palabra,
+  .letra-pluma {
+    opacity: 1 !important;
+    clip-path: none !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
   }
 }
