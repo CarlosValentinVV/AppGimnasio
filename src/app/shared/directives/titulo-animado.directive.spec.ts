@@ -9,7 +9,7 @@ import { TituloAnimadoDirective } from './titulo-animado.directive';
   imports: [TituloAnimadoDirective],
   template: `
     <h2 appTituloAnimado id="palabras">Hola mundo</h2>
-    <h1 [lineasGradiente]="[1]" appTituloAnimado id="pluma" modoTitulo="pluma">Entrena fuerte.<br />Vuelve mañana.</h1>
+    <h1 [lineasDestacadas]="[1]" appTituloAnimado id="pluma" modoTitulo="pluma">Entrena fuerte.<br />Vuelve mañana.</h1>
   `,
 })
 class AnfitrionTitulos {}

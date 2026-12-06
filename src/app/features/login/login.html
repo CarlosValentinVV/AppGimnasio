@@ -1,11 +1,17 @@
 <!-- Pantalla de acceso: inicio de sesión y registro -->
 <main class="acceso">
   <section class="acceso__panel acceso__panel--presentacion" aria-labelledby="acceso-presentacion-titulo">
-    <div class="acceso__panel-contenido">
+    <div class="acceso__panel-contenido reveal reveal-up is-visible">
       <p class="acceso__sello">ENTRENAMIENTO CON PROPÓSITO</p>
-      <h1 class="acceso__panel-titulo" id="acceso-presentacion-titulo">
+      <h1
+        appTituloAnimado
+        claseDestacada="texto-acento"
+        class="acceso__panel-titulo"
+        id="acceso-presentacion-titulo"
+        modoTitulo="pluma"
+        [lineasDestacadas]="[1]">
         Constancia hoy.<br />
-        <span>Resultados mañana.</span>
+        Resultados mañana.
       </h1>
       <p class="acceso__panel-texto">
         Un espacio pensado para avanzar a tu ritmo, con planes claros, clases dirigidas y seguimiento real de tu
@@ -51,7 +57,7 @@
   </section>
 
   <section class="acceso__panel acceso__panel--formulario">
-    <div class="acceso__tarjeta">
+    <div class="acceso__tarjeta reveal reveal-up is-visible delay-1">
 
     <!-- Vista de sesión iniciada -->
     <section class="acceso__sesion" *ngIf="usuarioActivo; else formularios">

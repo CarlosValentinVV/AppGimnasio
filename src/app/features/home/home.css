@@ -40,53 +40,6 @@ a {
   padding: 0 1.5rem;
 }
 
-/*
- * Entrada de los bloques de la página.
- *
- * Repite el gesto de las letras (desenfoque, elevación y un giro mínimo) para
- * que toda la página hable el mismo lenguaje de movimiento. Los retardos
- * avanzan en pasos de `--paso-cascada`, igual que las palabras de los títulos.
- * Se usa `animation-fill-mode: backwards` para que, al terminar, los elementos
- * recuperen sus estilos normales y los hovers sigan funcionando.
- */
-.reveal {
-  opacity: 0;
-  will-change: opacity, transform, filter;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  animation: entrada-pluma var(--duracion-entrada) var(--curva-suave) backwards;
-  animation-delay: var(--retraso-entrada, 0ms);
-}
-
-.reveal-up {
-  --desplazamiento-entrada: 28px;
-  --giro-entrada: -0.35deg;
-}
-
-.reveal-scale {
-  --desplazamiento-entrada: 18px;
-  --giro-entrada: 0.35deg;
-  --escala-entrada: 0.96;
-}
-
-.delay-1 {
-  --retraso-entrada: calc(var(--paso-cascada) * 1);
-}
-
-.delay-2 {
-  --retraso-entrada: calc(var(--paso-cascada) * 2);
-}
-
-.delay-3 {
-  --retraso-entrada: calc(var(--paso-cascada) * 3);
-}
-
-.delay-4 {
-  --retraso-entrada: calc(var(--paso-cascada) * 4);
-}
-
 /* Acompaña a los títulos con el mismo gesto de escritura, en cascada. */
 .hero-texto.is-visible .insignia-hero,
 .hero-texto.is-visible .lead,
@@ -122,32 +75,7 @@ a {
   animation-delay: 660ms;
 }
 
-@keyframes entrada-pluma {
-  0% {
-    opacity: 0;
-    filter: blur(5px);
-    transform: translate3d(0, var(--desplazamiento-entrada, 12px), 0) rotate(var(--giro-entrada, -0.3deg))
-      scale(var(--escala-entrada, 1));
-  }
-
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0) rotate(0) scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1 !important;
-    filter: none !important;
-    transform: none !important;
-  }
-
-  .reveal.is-visible {
-    animation: none !important;
-  }
-
   .hero-texto .insignia-hero,
   .hero-texto .lead,
   .hero-texto .acciones,

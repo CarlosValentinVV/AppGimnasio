@@ -109,10 +109,6 @@
   color: #f8fafc;
 }
 
-.acceso__panel-titulo span {
-  color: var(--panel-acento);
-}
-
 .acceso__panel-texto {
   max-width: 44ch;
   margin: 1.5rem 0 0;
@@ -171,6 +167,57 @@
   font-size: 0.78rem;
 }
 
+/* ---------- Entrada animada ---------- */
+
+/*
+ * La presentación y la tarjeta ya están visibles al cargar, así que llevan
+ * `is-visible` en la plantilla y comparten el gesto `entrada-pluma` de la
+ * portada. Los hijos se encadenan en pasos cortos para acompañar al título,
+ * que se escribe letra a letra con la directiva de títulos animados.
+ */
+.acceso__panel-contenido.is-visible .acceso__sello,
+.acceso__panel-contenido.is-visible .acceso__panel-texto,
+.acceso__panel-contenido.is-visible .acceso__beneficio,
+.acceso__panel-contenido.is-visible .acceso__panel-datos,
+.acceso__tarjeta.is-visible .acceso__pestañas,
+.acceso__tarjeta.is-visible .acceso__formulario,
+.acceso__tarjeta.is-visible .acceso__sesion {
+  animation: entrada-pluma var(--duracion-entrada) var(--curva-suave) backwards;
+}
+
+.acceso__panel-contenido.is-visible .acceso__sello {
+  animation-delay: 80ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__panel-texto {
+  animation-delay: 460ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__beneficio:nth-child(1) {
+  animation-delay: 560ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__beneficio:nth-child(2) {
+  animation-delay: 640ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__beneficio:nth-child(3) {
+  animation-delay: 720ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__panel-datos {
+  animation-delay: 820ms;
+}
+
+.acceso__tarjeta.is-visible .acceso__pestañas {
+  animation-delay: 220ms;
+}
+
+.acceso__tarjeta.is-visible .acceso__formulario,
+.acceso__tarjeta.is-visible .acceso__sesion {
+  animation-delay: 320ms;
+}
+
 /* ---------- Panel del formulario ---------- */
 
 .acceso__panel--formulario {
@@ -219,7 +266,9 @@
   font-weight: 500;
   color: var(--tinta-secundaria);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color var(--duracion-interaccion) var(--curva-suave),
+    color var(--duracion-interaccion) var(--curva-suave);
 }
 
 .acceso__pestaña:hover {
@@ -259,7 +308,10 @@
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--tinta-principal);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color var(--duracion-interaccion) var(--curva-suave),
+    box-shadow var(--duracion-interaccion) var(--curva-suave),
+    background-color var(--duracion-interaccion) var(--curva-suave);
 }
 
 .acceso__campo::placeholder {
@@ -326,8 +378,10 @@
   color: var(--accent-text);
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
-  transition: background-color 0.25s var(--curva-suave), box-shadow 0.25s var(--curva-suave),
-    transform 0.25s var(--curva-suave);
+  transition:
+    background-color var(--duracion-interaccion) var(--curva-suave),
+    box-shadow var(--duracion-interaccion) var(--curva-suave),
+    transform var(--duracion-interaccion) var(--curva-suave);
 }
 
 .acceso__boton:hover:not(:disabled) {
@@ -500,5 +554,15 @@
 
   .acceso__boton:hover:not(:disabled) {
     transform: none;
+  }
+
+  .acceso__sello,
+  .acceso__panel-texto,
+  .acceso__beneficio,
+  .acceso__panel-datos,
+  .acceso__pestañas,
+  .acceso__formulario,
+  .acceso__sesion {
+    animation: none !important;
   }
 }

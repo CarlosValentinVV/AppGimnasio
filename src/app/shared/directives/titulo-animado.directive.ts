@@ -44,8 +44,11 @@ export class TituloAnimadoDirective implements OnInit {
   /** Modo de animación del título. Por defecto anima palabra a palabra. */
   @Input() modoTitulo: ModoTituloAnimado = 'palabras';
 
-  /** Índices de las líneas que se pintan con el degradado del acento. */
-  @Input() lineasGradiente: readonly number[] = [];
+  /** Índices de las líneas que se pintan con la clase de acento. */
+  @Input() lineasDestacadas: readonly number[] = [];
+
+  /** Clase CSS aplicada a las palabras o letras de las líneas destacadas. */
+  @Input() claseDestacada = 'texto-gradiente';
 
   /** Elemento del título sobre el que se genera el contenido animado. */
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -82,8 +85,8 @@ export class TituloAnimadoDirective implements OnInit {
         retraso += PAUSA_LINEA;
       }
 
-      // Indica si la línea debe usar el degradado del acento.
-      const gradiente = this.lineasGradiente.includes(indiceLinea);
+      // Indica si la línea debe usar la clase de acento.
+      const destacada = this.lineasDestacadas.includes(indiceLinea);
 
       // Recorre cada palabra de la línea.
       linea
@@ -106,8 +109,8 @@ export class TituloAnimadoDirective implements OnInit {
               const letra = document.createElement('span');
               // Aplica el estilo de letra de pluma.
               letra.className = 'letra-pluma';
-              // Pinta la letra con el degradado si la línea lo requiere.
-              if (gradiente) letra.classList.add('texto-gradiente');
+              // Pinta la letra con el acento si la línea lo requiere.
+              if (destacada && this.claseDestacada) letra.classList.add(this.claseDestacada);
               // Escribe la letra y su retraso de animación.
               letra.textContent = caracter;
               letra.style.setProperty('--retraso', `${retraso}ms`);
@@ -122,8 +125,8 @@ export class TituloAnimadoDirective implements OnInit {
           } else {
             // En modo palabras, el contenedor ya es la unidad animada.
             palabra.className = 'titulo-palabra';
-            // Aplica el degradado a la palabra completa si corresponde.
-            if (gradiente) palabra.classList.add('texto-gradiente');
+            // Aplica el acento a la palabra completa si corresponde.
+            if (destacada && this.claseDestacada) palabra.classList.add(this.claseDestacada);
             // Escribe la palabra y su retraso de animación.
             palabra.textContent = texto;
             palabra.style.setProperty('--retraso', `${retraso}ms`);
