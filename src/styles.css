@@ -63,6 +63,11 @@
 
   /* Movimiento */
   --curva-suave: cubic-bezier(0.16, 1, 0.3, 1);
+  --duracion-letra: 0.42s;
+  --duracion-palabra: 0.85s;
+  --duracion-entrada: 0.7s;
+  --duracion-interaccion: 0.25s;
+  --paso-cascada: 80ms;
   --transicion-tema: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
 
   color-scheme: light;
@@ -172,7 +177,7 @@ body {
   margin-right: 0.16em;
   transform-origin: 50% 100%;
   will-change: opacity, transform, filter;
-  animation: titulo-lettering 0.85s var(--curva-suave) both;
+  animation: titulo-lettering var(--duracion-palabra) var(--curva-suave) both;
   animation-delay: var(--retraso, 0ms);
   animation-play-state: paused;
 }
@@ -182,7 +187,7 @@ body {
   opacity: 0;
   transform-origin: 0% 70%;
   will-change: opacity, transform, filter, clip-path;
-  animation: titulo-pluma 0.42s var(--curva-suave) both;
+  animation: titulo-pluma var(--duracion-letra) var(--curva-suave) both;
   animation-delay: var(--retraso, 0ms);
   animation-play-state: paused;
 }
