@@ -12,6 +12,12 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=E11D48&center=true&vCenter=true&width=780&lines=Entrena+fuerte.+Vive+mejor.;Gimnasio+de+alto+rendimiento+en+Madrid;Angular+22+%2B+Supabase+%2B+GitHub+Pages;Reserva+clases%2C+controla+tu+progreso+y+m%C3%A1s" alt="Animación de presentación" />
 
+<a href="https://skillicons.dev">
+  <img src="https://skillicons.dev/icons?i=angular,ts,html,css,supabase,postgres,nodejs,npm,vite,vitest,git,github,githubactions&perline=7" alt="Tecnologías del proyecto" />
+</a>
+
+<br/>
+
 <br/>
 
 [![Deploy a GitHub Pages](https://github.com/CarlosValentinVV/AppGimnasio/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/CarlosValentinVV/AppGimnasio/actions/workflows/deploy-pages.yml)
@@ -20,10 +26,6 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?logo=github&logoColor=white)](https://carlosvalentinvv.github.io/AppGimnasio/)
 
 <br/>
-
-<a href="https://skillicons.dev">
-  <img src="https://skillicons.dev/icons?i=angular,ts,html,css,supabase,postgres,nodejs,npm,vite,vitest,git,github,githubactions&perline=7" alt="Tecnologías del proyecto" />
-</a>
 
 </div>
 
