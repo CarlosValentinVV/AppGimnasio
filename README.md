@@ -29,23 +29,6 @@
 
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 16px; width: 100%; font-family: sans-serif;">
-  <a href="https://github.com/CarlosValentinVV" target="_blank" style="flex: 1 1 160px; box-sizing: border-box; background-color: #000000; color: #ffffff; text-decoration: none; padding: 20px 16px; border-radius: 12px; text-align: center;">
-    <img src="https://github.com/CarlosValentinVV.png" width="80" height="80" style="border-radius: 50%; display: block; margin: 0 auto 12px auto; object-fit: cover;" alt="Carlos Valentín" />
-    <strong style="font-size: 16px;">Carlos Valentín</strong>
-  </a>
-
-  <a href="https://github.com/izan-g" target="_blank" style="flex: 1 1 160px; box-sizing: border-box; background-color: #000000; color: #ffffff; text-decoration: none; padding: 20px 16px; border-radius: 12px; text-align: center;">
-    <img src="https://github.com/izan-g.png" width="80" height="80" style="border-radius: 50%; display: block; margin: 0 auto 12px auto; object-fit: cover;" alt="izan-g" />
-    <strong style="font-size: 16px;">izan-g</strong>
-  </a>
-
-  <a href="https://github.com/moronraul078-blip" target="_blank" style="flex: 1 1 160px; box-sizing: border-box; background-color: #000000; color: #ffffff; text-decoration: none; padding: 20px 16px; border-radius: 12px; text-align: center;">
-    <img src="https://github.com/moronraul078-blip.png" width="80" height="80" style="border-radius: 50%; display: block; margin: 0 auto 12px auto; object-fit: cover;" alt="moronraul078-blip" />
-    <strong style="font-size: 16px;">moronraul078-blip</strong>
-  </a>
-</div>
-
 # Jimnasio
 
 ## Descripción
