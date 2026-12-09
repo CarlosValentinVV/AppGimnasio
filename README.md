@@ -1,3 +1,26 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:E11D48,100:111827&height=190&section=header&text=Jimnasio&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Entrena%20fuerte.%20Vive%20mejor.&descAlignY=55&descSize=18" alt="Jimnasio banner animado" width="100%" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-jimnasio-oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="public/logo-jimnasio-claro.svg">
+  <img src="public/logo-jimnasio-oscuro.svg" width="340" alt="Logo de Jimnasio">
+</picture>
+
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=E11D48&center=true&vCenter=true&width=780&lines=Entrena+fuerte.+Vive+mejor.;Gimnasio+de+alto+rendimiento+en+Madrid;Angular+22+%2B+Supabase+%2B+GitHub+Pages;Reserva+clases%2C+controla+tu+progreso+y+m%C3%A1s" alt="Animación de presentación" />
+
+<br/>
+
+[![Deploy a GitHub Pages](https://github.com/CarlosValentinVV/AppGimnasio/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/CarlosValentinVV/AppGimnasio/actions/workflows/deploy-pages.yml)
+[![Angular](https://img.shields.io/badge/Angular-22.2-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?logo=github&logoColor=white)](https://carlosvalentinvv.github.io/AppGimnasio/)
+
+</div>
+
 # Jimnasio
 
 ## Descripción
