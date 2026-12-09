@@ -19,6 +19,12 @@
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com/)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?logo=github&logoColor=white)](https://carlosvalentinvv.github.io/AppGimnasio/)
 
+<br/>
+
+<a href="https://skillicons.dev">
+  <img src="https://skillicons.dev/icons?i=angular,ts,html,css,supabase,postgres,nodejs,npm,vite,vitest,git,github,githubactions&perline=7" alt="Tecnologías del proyecto" />
+</a>
+
 </div>
 
 # Jimnasio
