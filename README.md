@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:E11D48,100:111827&height=190&section=header&text=Jimnasio&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Entrena%20fuerte.%20Vive%20mejor.&descAlignY=55&descSize=18" alt="Jimnasio banner animado" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=400&color=00F2FF&section=header&reversal=false&text=Jimnasio&textBg=false&fontColor=FFFFFF&fontSize=100&fontAlign=50&fontAlignY=40&animation=twinkling&rotate=0&stroke=000000&strokeWidth=3&desc=Entrena+fuerte+y+vive+mejor&descSize=30&descAlign=50&descAlignY=55" width="100%" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/logo-jimnasio-oscuro.svg">
