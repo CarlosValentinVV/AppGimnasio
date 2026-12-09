@@ -46,6 +46,32 @@
   </a>
 </div>
 
+| [<img src="https://github.com/CarlosValentinVV.png" width="80"/><br/>**Carlos Valentín**](https://github.com/CarlosValentinVV) | [<img src="https://github.com/izan-g.png" width="80"/><br/>**izan-g**](https://github.com/izan-g) | [<img src="https://github.com/moronraul078-blip.png" width="80"/><br/>**moronraul078-blip**](https://github.com/moronraul078-blip) |
+| :---: | :---: | :---: |
+
+<table width="100%">
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/CarlosValentinVV">
+        <img src="https://github.com/CarlosValentinVV.png" width="80" height="80" alt="Carlos Valentín" /><br />
+        <b>Carlos Valentín</b>
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/izan-g">
+        <img src="https://github.com/izan-g.png" width="80" height="80" alt="izan-g" /><br />
+        <b>izan-g</b>
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/moronraul078-blip">
+        <img src="https://github.com/moronraul078-blip.png" width="80" height="80" alt="moronraul078-blip" /><br />
+        <b>moronraul078-blip</b>
+      </a>
+    </td>
+  </tr>
+</table>
+
 # Jimnasio
 
 ## Descripción
