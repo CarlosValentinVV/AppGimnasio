@@ -27,6 +27,8 @@
 
 <br/>
 
+| [<img src="https://github.com/CarlosValentinVV.png" width="80"/><br/>**Carlos Valentín**](https://github.com/CarlosValentinVV) | [<img src="https://github.com/izan-g.png" width="80"/><br/>**izan-g**](https://github.com/izan-g) | [<img src="https://github.com/moronraul078-blip.png" width="80"/><br/>**moronraul078-blip**](https://github.com/moronraul078-blip) |
+| :---: | :---: | :---: |
 </div>
 
 # Jimnasio
