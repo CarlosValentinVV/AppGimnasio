@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { sesionGuard } from './core/auth/sesion.guard';
+import { BuscadorClases } from './features/clases/pages/buscador-clases/buscador-clases';
 import { HomeComponent } from './features/home/home';
 import { Login } from './features/login/login';
 import { PantallaUsuario } from './features/pantalla-usuario/pages/pantalla-usuario';
@@ -22,6 +23,8 @@ export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   // Página de inicio.
   { path: 'home', component: HomeComponent },
+  // Buscador de clases dirigidas.
+  { path: 'clases', component: BuscadorClases },
   // Perfil del usuario autenticado; sin sesión se redirige al acceso.
   { path: 'perfil', component: PantallaUsuario, canActivate: [sesionGuard] },
   // Acceso y registro de usuarios.

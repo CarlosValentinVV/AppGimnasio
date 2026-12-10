@@ -21,8 +21,12 @@
     </a>
 
     <nav aria-label="Principal" class="navegacion-desktop">
-      @for (enlace of enlacesNavegacion; track enlace.fragmento) {
-        <a [fragment]="enlace.fragmento" class="nav-enlace" routerLink="/">{{ enlace.etiqueta }}</a>
+      @for (enlace of enlacesNavegacion; track enlace.etiqueta) {
+        @if (enlace.ruta) {
+          <a [routerLink]="enlace.ruta" class="nav-enlace">{{ enlace.etiqueta }}</a>
+        } @else {
+          <a [fragment]="enlace.fragmento" class="nav-enlace" routerLink="/">{{ enlace.etiqueta }}</a>
+        }
       }
     </nav>
 
@@ -116,8 +120,12 @@
   @if (mobileMenuOpen()) {
     <div id="menu-movil-principal" class="menu-movil">
       <nav aria-label="Menú móvil">
-        @for (enlace of enlacesNavegacion; track enlace.fragmento) {
-          <a (click)="closeMobileMenu()" [fragment]="enlace.fragmento" routerLink="/">{{ enlace.etiqueta }}</a>
+        @for (enlace of enlacesNavegacion; track enlace.etiqueta) {
+          @if (enlace.ruta) {
+            <a (click)="closeMobileMenu()" [routerLink]="enlace.ruta">{{ enlace.etiqueta }}</a>
+          } @else {
+            <a (click)="closeMobileMenu()" [fragment]="enlace.fragmento" routerLink="/">{{ enlace.etiqueta }}</a>
+          }
         }
 
         @if (haySesion()) {
