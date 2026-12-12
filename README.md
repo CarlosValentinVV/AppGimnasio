@@ -1,3 +1,36 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=400&color=00F2FF&section=header&reversal=false&text=Jimnasio&textBg=false&fontColor=FFFFFF&fontSize=100&fontAlign=50&fontAlignY=40&animation=twinkling&rotate=0&stroke=000000&strokeWidth=3&desc=Entrena+fuerte+y+vive+mejor&descSize=30&descAlign=50&descAlignY=55" width="100%" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-jimnasio-oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="public/logo-jimnasio-claro.svg">
+  <img src="public/logo-jimnasio-oscuro.svg" width="340" alt="Logo de Jimnasio">
+</picture>
+
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=E11D48&center=true&vCenter=true&width=780&lines=Entrena+fuerte.+Vive+mejor.;Gimnasio+de+alto+rendimiento+en+Madrid;Angular+22+%2B+Supabase+%2B+GitHub+Pages;Reserva+clases%2C+controla+tu+progreso+y+m%C3%A1s" alt="Animación de presentación" />
+
+<a href="https://skillicons.dev">
+  <img src="https://skillicons.dev/icons?i=angular,ts,html,css,supabase,postgres,nodejs,npm,vite,vitest,git,github,githubactions&perline=7" alt="Tecnologías del proyecto" />
+</a>
+
+<br/>
+
+<br/>
+
+[![Deploy a GitHub Pages](https://github.com/CarlosValentinVV/AppGimnasio/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/CarlosValentinVV/AppGimnasio/actions/workflows/deploy-pages.yml)
+[![Angular](https://img.shields.io/badge/Angular-22.2-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?logo=github&logoColor=white)](https://carlosvalentinvv.github.io/AppGimnasio/)
+
+<br/>
+
+| [<img src="https://github.com/CarlosValentinVV.png" width="80"/><br/>**Carlos Valentín**](https://github.com/CarlosValentinVV) | [<img src="https://github.com/izan-g.png" width="80"/><br/>**izan-g**](https://github.com/izan-g) | [<img src="https://github.com/moronraul078-blip.png" width="80"/><br/>**moronraul078-blip**](https://github.com/moronraul078-blip) |
+| :---: | :---: | :---: |
+</div>
+
 # Jimnasio
 
 ## Descripción

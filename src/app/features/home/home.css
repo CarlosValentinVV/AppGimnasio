@@ -453,6 +453,12 @@ a {
   background: var(--bg-secundario);
 }
 
+.acciones-clases {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
 .filtros-categorias {
   display: flex;
   justify-content: center;
