@@ -8,6 +8,7 @@ import {
   OnDestroy,
   signal
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { DATOS_HOME } from './data/home-datos.service';
 import { HOME_DATA } from './data/home.data';
@@ -42,6 +43,8 @@ type CicloFacturacion = 'mensual' | 'anual';
   standalone: true,
   // Optimiza el renderizado comprobando cambios solo cuando se notifican.
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Dependencias usadas en la plantilla.
+  imports: [RouterLink],
   // Plantilla HTML de la página de inicio.
   templateUrl: './home.html',
   // Hoja de estilos de la página de inicio.

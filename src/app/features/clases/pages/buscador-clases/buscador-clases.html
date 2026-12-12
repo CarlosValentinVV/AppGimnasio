@@ -1,0 +1,179 @@
+<main class="clases-pagina">
+  <!-- Cabecera de la página -->
+  <section class="clases-hero">
+    <div class="clases-hero__brillo clases-hero__brillo--1"></div>
+    <div class="clases-hero__brillo clases-hero__brillo--2"></div>
+    <div class="contenedor clases-hero__contenido">
+      <p class="clases-hero__insignia">CLASES DIRIGIDAS</p>
+      <h1 class="clases-hero__titulo">Encuentra tu próxima clase</h1>
+      <p class="clases-hero__texto">
+        Busca por nombre o entrenador y filtra por categoría e intensidad para
+        dar con la sesión que mejor encaja contigo.
+      </p>
+    </div>
+  </section>
+
+  <!-- Panel de búsqueda y filtros -->
+  <section class="clases-buscador seccion">
+    <div class="contenedor">
+      <div class="panel-filtros">
+        <div class="panel-filtros__cabecera">
+          <div>
+            <h2 class="panel-filtros__titulo">Buscador de clases</h2>
+            <p class="panel-filtros__subtitulo">
+              {{ totalResultados() }} {{ totalResultados() === 1 ? 'clase encontrada' : 'clases encontradas' }}
+            </p>
+          </div>
+
+          @if (hayFiltrosActivos()) {
+            <button type="button" class="boton-limpiar" (click)="limpiarFiltros()">
+              Limpiar filtros
+            </button>
+          }
+        </div>
+
+        <div class="filtros-grid">
+          <!-- Barra de búsqueda -->
+          <label class="campo campo--busqueda">
+            <span class="campo__etiqueta">Buscar</span>
+            <div class="campo__entrada-wrap">
+              <svg class="campo__icono" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                class="campo__entrada"
+                type="search"
+                placeholder="Nombre, entrenador, objetivo..."
+                [value]="consulta()"
+                (input)="setConsulta($any($event.target).value)"
+                aria-label="Buscar clases por nombre o entrenador"
+              />
+            </div>
+          </label>
+
+          <!-- Filtro de intensidad -->
+          <label class="campo">
+            <span class="campo__etiqueta">Intensidad</span>
+            <select
+              class="campo__entrada campo__entrada--select"
+              [value]="intensidadSeleccionada()"
+              (change)="setIntensidad($any($event.target).value)"
+              aria-label="Filtrar por intensidad"
+            >
+              <option value="todas">Todas las intensidades</option>
+              <option value="Baja">Baja</option>
+              <option value="Media">Media</option>
+              <option value="Alta">Alta</option>
+              <option value="Muy Alta">Muy alta</option>
+            </select>
+          </label>
+
+          <!-- Ordenación -->
+          <label class="campo">
+            <span class="campo__etiqueta">Ordenar por</span>
+            <select
+              class="campo__entrada campo__entrada--select"
+              [value]="ordenSeleccionado()"
+              (change)="setOrden($any($event.target).value)"
+              aria-label="Ordenar clases"
+            >
+              <option value="relevancia">Relevancia</option>
+              <option value="nombre">Nombre (A-Z)</option>
+              <option value="plazas">Más plazas disponibles</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Filtros de categoría -->
+        <div class="filtros-categorias" aria-label="Filtrar por categoría">
+          <button
+            type="button"
+            class="filtro-btn"
+            [class.activo]="categoriaSeleccionada() === 'todas'"
+            (click)="setCategoria('todas')"
+          >
+            Todas
+          </button>
+          <button
+            type="button"
+            class="filtro-btn"
+            [class.activo]="categoriaSeleccionada() === 'fuerza'"
+            (click)="setCategoria('fuerza')"
+          >
+            Fuerza
+          </button>
+          <button
+            type="button"
+            class="filtro-btn"
+            [class.activo]="categoriaSeleccionada() === 'cardio'"
+            (click)="setCategoria('cardio')"
+          >
+            Cardio &amp; HIIT
+          </button>
+          <button
+            type="button"
+            class="filtro-btn"
+            [class.activo]="categoriaSeleccionada() === 'mente'"
+            (click)="setCategoria('mente')"
+          >
+            Mente &amp; Cuerpo
+          </button>
+        </div>
+      </div>
+
+      <!-- Listado de resultados -->
+      @if (clasesFiltradas().length > 0) {
+        <div class="grid-clases">
+          @for (clase of clasesFiltradas(); track clase.id) {
+            <article class="tarjeta-clase">
+              <div class="clase-header">
+                <span class="clase-tag">{{ clase.etiqueta }}</span>
+                <span class="clase-duracion">{{ clase.duracion }}</span>
+              </div>
+
+              <p class="clase-categoria">{{ etiquetaCategoria(clase.categoria) }}</p>
+              <h3 class="clase-titulo">{{ clase.nombre }}</h3>
+              <p class="clase-desc">{{ clase.descripcion }}</p>
+
+              <div class="clase-detalles">
+                <div class="clase-info">
+                  <span class="clase-etiqueta">Intensidad</span>
+                  <span class="clase-valor">{{ clase.intensidad }}</span>
+                </div>
+                <div class="clase-info">
+                  <span class="clase-etiqueta">Entrenador</span>
+                  <span class="clase-valor">{{ clase.entrenador }}</span>
+                </div>
+                <div class="clase-info">
+                  <span class="clase-etiqueta">Horario</span>
+                  <span class="clase-valor">{{ clase.horario }}</span>
+                </div>
+                <div class="clase-info">
+                  <span class="clase-etiqueta">Plazas</span>
+                  <span class="clase-valor">{{ clase.plazas }} libres</span>
+                </div>
+              </div>
+
+              <a class="boton boton-clase" routerLink="/" fragment="planes">Reservar clase</a>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="estado-vacio">
+          <div class="estado-vacio__icono" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>No hay clases que coincidan</h3>
+          <p>Prueba a cambiar la búsqueda o quitar algún filtro.</p>
+          <button type="button" class="boton boton-primario" (click)="limpiarFiltros()">
+            Ver todas las clases
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+</main>

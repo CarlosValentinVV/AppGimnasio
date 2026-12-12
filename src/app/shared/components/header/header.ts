@@ -4,12 +4,14 @@ import { Router, RouterLink } from '@angular/router';
 import { AUTENTICACION } from '../../../core/auth/autenticacion.token';
 import { ThemeService } from '../../services/theme.service';
 
-/** Enlace de navegación del menú principal, definido por una etiqueta y un fragmento de la página. */
+/** Enlace de navegación del menú principal. */
 interface EnlaceNavegacion {
   /** Texto visible del enlace. */
   etiqueta: string;
   /** Identificador del fragmento de la página al que apunta el enlace. */
-  fragmento: string;
+  fragmento?: string;
+  /** Ruta de navegación completa (cuando no es un fragmento de la home). */
+  ruta?: string;
 }
 
 /**
@@ -42,8 +44,8 @@ export class Header {
   readonly enlacesNavegacion: readonly EnlaceNavegacion[] = [
     // Sección de ventajas competitivas.
     { etiqueta: 'Por qué elegirnos', fragmento: 'caracteristicas' },
-    // Sección del catálogo de clases.
-    { etiqueta: 'Clases', fragmento: 'clases' },
+    // Buscador completo de clases dirigidas.
+    { etiqueta: 'Clases', ruta: '/clases' },
     // Sección de planes y precios.
     { etiqueta: 'Planes', fragmento: 'planes' },
     // Sección de opiniones de socios.
