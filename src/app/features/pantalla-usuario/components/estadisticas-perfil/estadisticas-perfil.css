@@ -15,26 +15,27 @@
 .tarjeta {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--radio-lg);
   box-shadow: var(--sombra-tarjeta);
 }
 
 .tarjeta-estadistica {
   display: flex;
   flex-direction: column;
-  padding: 2rem;
-  transition: all 0.3s ease;
+  padding: 1.9rem;
+  transition: transform 0.3s var(--curva-suave), box-shadow 0.3s var(--curva-suave), border-color 0.2s ease;
 }
 
 .tarjeta-estadistica:hover {
   border-color: var(--border-highlight);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-flotante);
 }
 
 .estadistica-icono {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radio-sm);
   background: var(--accent-suave);
   color: var(--accent-color);
   display: flex;
@@ -44,20 +45,21 @@
 }
 
 .estadistica-icono svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .estadistica-valor {
   font-family: var(--fuente-display);
   font-size: 2.5rem;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--tinta-principal);
   line-height: 1.1;
 }
 
 .estadistica-etiqueta {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--tinta-principal);
   margin-top: 0.25rem;
 }

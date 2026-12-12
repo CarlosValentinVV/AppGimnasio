@@ -1,68 +1,11 @@
 :host {
-  --fuente-base: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --fuente-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
-
   display: block;
   font-family: var(--fuente-base);
   font-size: 16px;
-  line-height: 1.6;
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-:host, :host(.modo-claro) {
-  --bg-principal: #f8fafc;
-  --bg-secundario: #f1f5f9;
-  --bg-card: #ffffff;
-
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-highlight: rgba(37, 99, 235, 0.4);
-
-  --accent-color: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-glow: rgba(37, 99, 235, 0.25);
-  --accent-suave: rgba(37, 99, 235, 0.1);
-  --accent-text: #ffffff;
-
-  --tinta-principal: #0f172a;
-  --tinta-secundaria: #475569;
-  --tinta-muted: #64748b;
-
-  --error-color: #b3261e;
-  --error-suave: rgba(179, 38, 30, 0.15);
-
-  --sombra-tarjeta: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-
-  color-scheme: light;
+  line-height: 1.5;
   background-color: var(--bg-principal);
   color: var(--tinta-principal);
-}
-
-:host(.modo-oscuro) {
-  --bg-principal: #080c14;
-  --bg-secundario: #0e1422;
-  --bg-card: rgba(255, 255, 255, 0.035);
-
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-highlight: rgba(204, 255, 0, 0.35);
-
-  --accent-color: #ccff00;
-  --accent-hover: #b3e600;
-  --accent-glow: rgba(204, 255, 0, 0.25);
-  --accent-suave: rgba(204, 255, 0, 0.1);
-  --accent-text: #000000;
-
-  --tinta-principal: #f8fafc;
-  --tinta-secundaria: #94a3b8;
-  --tinta-muted: #64748b;
-
-  --error-color: #f87171;
-  --error-suave: rgba(248, 113, 113, 0.18);
-
-  --sombra-tarjeta: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-
-  color-scheme: dark;
-  background-color: var(--bg-principal);
-  color: var(--tinta-principal);
+  transition: var(--transicion-tema);
 }
 
 *,
@@ -72,8 +15,9 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent-glow);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* ---------- Layout ---------- */
@@ -82,36 +26,207 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 70vh;
-  padding: 4rem 1.5rem 5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+  min-height: max(560px, calc(100vh - 9rem));
+  background: var(--bg-principal);
   font-family: var(--fuente-base);
   color: var(--tinta-principal);
 }
 
-.acceso::before,
-.acceso::after {
+.acceso__panel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+/* ---------- Panel de presentación ---------- */
+
+.acceso__panel--presentacion {
+  --panel-acento: #ccff00;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(3rem, 6vw, 6rem);
+  background: var(--banner-fondo);
+  color: #f8fafc;
+}
+
+.acceso__panel--presentacion::before {
   content: '';
   position: absolute;
-  z-index: -1;
-  width: 460px;
-  height: 460px;
+  right: -240px;
+  bottom: -300px;
+  width: 560px;
+  height: 560px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
-  background: var(--accent-suave);
-  filter: blur(120px);
+  box-shadow: 0 0 0 90px rgba(255, 255, 255, 0.025), 0 0 0 180px rgba(255, 255, 255, 0.02);
   pointer-events: none;
 }
 
-.acceso::before {
-  top: -180px;
-  left: -140px;
+.acceso__panel--presentacion::after {
+  content: '';
+  position: absolute;
+  top: -170px;
+  left: -150px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  filter: blur(55px);
+  pointer-events: none;
 }
 
-.acceso::after {
-  bottom: -200px;
-  right: -160px;
+.acceso__panel-contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 600px;
+}
+
+.acceso__sello {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radio-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.acceso__panel-titulo {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #f8fafc;
+}
+
+.acceso__panel-texto {
+  max-width: 44ch;
+  margin: 1.5rem 0 0;
+  color: rgba(248, 250, 252, 0.76);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.acceso__beneficios {
+  display: grid;
+  gap: 0.9rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acceso__beneficio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 0.95rem;
+}
+
+.acceso__beneficio svg {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  color: var(--panel-acento);
+}
+
+.acceso__panel-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.acceso__dato strong {
+  display: block;
+  font-family: var(--fuente-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.acceso__dato span {
+  display: block;
+  margin-top: 0.35rem;
+  color: rgba(248, 250, 252, 0.62);
+  font-size: 0.78rem;
+}
+
+/* ---------- Entrada animada ---------- */
+
+/*
+ * La presentación y la tarjeta ya están visibles al cargar, así que llevan
+ * `is-visible` en la plantilla y comparten el gesto `entrada-pluma` de la
+ * portada. Los hijos se encadenan en pasos cortos para acompañar al título,
+ * que se escribe letra a letra con la directiva de títulos animados.
+ */
+.acceso__panel-contenido.is-visible .acceso__sello,
+.acceso__panel-contenido.is-visible .acceso__panel-texto,
+.acceso__panel-contenido.is-visible .acceso__beneficio,
+.acceso__panel-contenido.is-visible .acceso__panel-datos,
+.acceso__tarjeta.is-visible .acceso__pestañas,
+.acceso__tarjeta.is-visible .acceso__formulario,
+.acceso__tarjeta.is-visible .acceso__sesion {
+  animation: entrada-pluma var(--duracion-entrada) var(--curva-suave) backwards;
+}
+
+.acceso__panel-contenido.is-visible .acceso__sello {
+  animation-delay: 80ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__panel-texto {
+  animation-delay: 460ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__beneficio:nth-child(1) {
+  animation-delay: 560ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__beneficio:nth-child(2) {
+  animation-delay: 640ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__beneficio:nth-child(3) {
+  animation-delay: 720ms;
+}
+
+.acceso__panel-contenido.is-visible .acceso__panel-datos {
+  animation-delay: 820ms;
+}
+
+.acceso__tarjeta.is-visible .acceso__pestañas {
+  animation-delay: 220ms;
+}
+
+.acceso__tarjeta.is-visible .acceso__formulario,
+.acceso__tarjeta.is-visible .acceso__sesion {
+  animation-delay: 320ms;
+}
+
+/* ---------- Panel del formulario ---------- */
+
+.acceso__panel--formulario {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 5rem);
+  background:
+    radial-gradient(circle at 100% 0%, var(--accent-suave), transparent 38%),
+    var(--bg-principal);
 }
 
 /* ---------- Tarjeta ---------- */
@@ -119,39 +234,41 @@
 .acceso__tarjeta {
   width: 100%;
   max-width: 460px;
-  padding: 0.5rem;
+  padding: 0.4rem;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 24px;
-  box-shadow: var(--sombra-tarjeta);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radio-xl);
+  box-shadow: var(--sombra-flotante);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 /* ---------- Pestañas ---------- */
 
 .acceso__pestañas {
   display: flex;
-  gap: 0.35rem;
-  padding: 0.35rem;
-  margin-bottom: 0.5rem;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  margin-bottom: 0.4rem;
   background: var(--bg-secundario);
   border: 1px solid var(--border-color);
-  border-radius: 9999px;
+  border-radius: var(--radio-pill);
 }
 
 .acceso__pestaña {
   flex: 1;
-  padding: 0.6rem 1rem;
+  padding: 0.55rem 0.9rem;
   background: none;
   border: none;
-  border-radius: 9999px;
+  border-radius: var(--radio-pill);
   font-family: var(--fuente-base);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--tinta-secundaria);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color var(--duracion-interaccion) var(--curva-suave),
+    color var(--duracion-interaccion) var(--curva-suave);
 }
 
 .acceso__pestaña:hover {
@@ -162,6 +279,7 @@
 .acceso__pestaña--activa:hover {
   background: var(--accent-color);
   color: var(--accent-text);
+  font-weight: 600;
 }
 
 /* ---------- Formularios ---------- */
@@ -169,28 +287,31 @@
 .acceso__formulario {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.25rem 1.5rem 1.75rem;
+  gap: 0.35rem;
+  padding: 1.5rem 1.75rem 2rem;
 }
 
 .acceso__etiqueta {
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
   font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--tinta-principal);
 }
 
 .acceso__campo {
   width: 100%;
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 1rem;
   background: var(--bg-secundario);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radio-sm);
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--tinta-principal);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color var(--duracion-interaccion) var(--curva-suave),
+    box-shadow var(--duracion-interaccion) var(--curva-suave),
+    background-color var(--duracion-interaccion) var(--curva-suave);
 }
 
 .acceso__campo::placeholder {
@@ -226,13 +347,13 @@
 
 .acceso__error--general {
   margin-top: 0.6rem;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
 .acceso__enlace-secundario {
   align-self: flex-start;
-  margin-top: 0.5rem;
+  margin-top: 0.65rem;
   font-size: 0.8rem;
   color: var(--tinta-muted);
   text-decoration: none;
@@ -246,24 +367,27 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1.25rem;
-  padding: 0.85rem 1.5rem;
+  margin-top: 1.35rem;
+  padding: 0.8rem 1.5rem;
   background: var(--accent-color);
   border: 1px solid transparent;
-  border-radius: 9999px;
+  border-radius: var(--radio-pill);
   font-family: var(--fuente-base);
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--accent-text);
   cursor: pointer;
-  box-shadow: 0 4px 20px var(--accent-glow);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  transition:
+    background-color var(--duracion-interaccion) var(--curva-suave),
+    box-shadow var(--duracion-interaccion) var(--curva-suave),
+    transform var(--duracion-interaccion) var(--curva-suave);
 }
 
 .acceso__boton:hover:not(:disabled) {
   background: var(--accent-hover);
-  box-shadow: 0 8px 25px var(--accent-glow);
-  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--accent-glow);
+  transform: translateY(-1px);
 }
 
 .acceso__boton:disabled {
@@ -275,22 +399,25 @@
 
 .acceso__boton--secundario {
   background-color: transparent;
-  color: var(--color-acento);
-  border: 1px solid var(--color-borde);
+  color: var(--accent-color);
+  border: 1px solid var(--border-color);
+  box-shadow: none;
 }
 
-.acceso__error--general {
-  font-size: 13px;
-  font-weight: 600;
-  margin-top: 10px;
+.acceso__boton--secundario:hover:not(:disabled) {
+  background-color: var(--accent-suave);
+  border-color: var(--accent-color);
+  box-shadow: none;
 }
+
+/* ---------- Sesión iniciada ---------- */
 
 .acceso__sesion {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  padding: 2.5rem 1.75rem 2.75rem;
+  padding: 2.75rem 1.75rem 3rem;
   text-align: center;
 }
 
@@ -302,11 +429,11 @@
   align-self: flex-start;
   margin: 0;
   padding: 4px 10px;
-  border-radius: 999px;
-  background-color: var(--color-acento-suave);
-  color: var(--color-acento);
-  font-size: 11px;
-  font-weight: 700;
+  border-radius: var(--radio-pill);
+  background-color: var(--accent-suave);
+  color: var(--accent-color);
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -314,9 +441,9 @@
 .acceso__titulo {
   margin: 0;
   font-family: var(--fuente-display);
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--tinta-principal);
 }
@@ -330,23 +457,91 @@
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 560px) {
+@media (max-width: 900px) {
   .acceso {
+    grid-template-columns: 1fr;
     min-height: 0;
-    padding: 2rem 1rem 2.5rem;
+  }
+
+  .acceso__panel--presentacion {
+    padding: 2.75rem clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .acceso__panel-contenido {
+    max-width: none;
+  }
+
+  .acceso__panel-titulo {
+    max-width: 18ch;
+    font-size: clamp(2.2rem, 7vw, 3.2rem);
+  }
+
+  .acceso__panel-texto {
+    max-width: 60ch;
+  }
+
+  .acceso__beneficios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.5rem;
+  }
+
+  .acceso__panel-datos {
+    margin-top: 2rem;
+  }
+
+  .acceso__panel--formulario {
+    padding: 3rem clamp(1.25rem, 5vw, 3rem) 4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .acceso__panel--presentacion {
+    padding: 2.25rem 1.25rem 2.5rem;
+  }
+
+  .acceso__panel-titulo {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+  }
+
+  .acceso__panel-texto {
+    margin-top: 1rem;
+    font-size: 0.98rem;
+  }
+
+  .acceso__beneficios {
+    grid-template-columns: 1fr;
+    margin-top: 1.5rem;
+  }
+
+  .acceso__beneficio {
+    font-size: 0.9rem;
+  }
+
+  .acceso__panel-datos {
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+
+  .acceso__dato strong {
+    font-size: 1.35rem;
+  }
+
+  .acceso__panel--formulario {
+    padding: 1.75rem 1rem 2.5rem;
   }
 
   .acceso__tarjeta {
-    border-radius: 20px;
+    border-radius: var(--radio-lg);
   }
 
   .acceso__formulario {
-    padding: 1rem 1.1rem 1.5rem;
+    padding: 1.25rem 1.15rem 1.75rem;
   }
 
   .acceso__pestaña {
-    padding: 0.55rem 0.6rem;
-    font-size: 0.85rem;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -359,5 +554,15 @@
 
   .acceso__boton:hover:not(:disabled) {
     transform: none;
+  }
+
+  .acceso__sello,
+  .acceso__panel-texto,
+  .acceso__beneficio,
+  .acceso__panel-datos,
+  .acceso__pestañas,
+  .acceso__formulario,
+  .acceso__sesion {
+    animation: none !important;
   }
 }

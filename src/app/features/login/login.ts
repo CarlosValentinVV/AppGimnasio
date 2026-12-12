@@ -12,6 +12,7 @@ import {
 
 import { AUTENTICACION } from '../../core/auth/autenticacion.token';
 import { DatosRegistro, ErrorAutenticacion, UsuarioPublico } from '../../core/auth/autenticacion.model';
+import { TituloAnimadoDirective } from '../../shared/directives/titulo-animado.directive';
 import { ThemeService } from '../../shared/services/theme.service';
 
 /** Pestañas disponibles en la pantalla de acceso. */
@@ -71,7 +72,7 @@ function coinciden(
   // Optimiza el renderizado comprobando cambios solo cuando se notifican.
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Módulos necesarios para las directivas comunes y los formularios reactivos.
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TituloAnimadoDirective],
   // Plantilla HTML del componente.
   templateUrl: './login.html',
   // Hoja de estilos del componente.

@@ -14,7 +14,7 @@ h2, p {
 .tarjeta {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--radio-lg);
   box-shadow: var(--sombra-tarjeta);
   padding: 2rem;
 }
@@ -22,13 +22,15 @@ h2, p {
 .titulo-tarjeta {
   font-family: var(--fuente-display);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--tinta-principal);
 }
 
 .subtitulo-tarjeta {
   color: var(--tinta-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  margin-top: 0.15rem;
   margin-bottom: 1.5rem;
 }
 
@@ -65,9 +67,9 @@ h2, p {
   width: 60%;
   max-width: 44px;
   min-height: 6px;
-  border-radius: 10px 10px 0 0;
+  border-radius: 8px 8px 0 0;
   background: linear-gradient(180deg, var(--accent-color), #0ea5e9);
-  transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: height 0.6s var(--curva-suave);
 }
 
 .grafico-barra.vacia {
@@ -75,8 +77,8 @@ h2, p {
 }
 
 .grafico-valor {
-  font-weight: 800;
-  font-size: 0.85rem;
+  font-weight: 600;
+  font-size: 0.82rem;
   color: var(--accent-color);
   margin-bottom: 0.25rem;
 }

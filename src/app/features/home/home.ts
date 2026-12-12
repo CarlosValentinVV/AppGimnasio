@@ -8,12 +8,13 @@ import {
   OnDestroy,
   signal
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {RouterLink} from '@angular/router';
 
-import { DATOS_HOME } from './data/home-datos.service';
-import { HOME_DATA } from './data/home.data';
-import type { CategoriaClase, HomeData } from './models/home.models';
-import { ThemeService } from '../../shared/services/theme.service';
+import {DATOS_HOME} from './data/home-datos.service';
+import {HOME_DATA} from './data/home.data';
+import type {CategoriaClase, HomeData} from './models/home.models';
+import {ThemeService} from '../../shared/services/theme.service';
+import {TituloAnimadoDirective} from '../../shared/directives/titulo-animado.directive';
 
 /**
  * Categoría seleccionada en el filtro de clases. `todas` desactiva el filtro.
@@ -43,8 +44,8 @@ type CicloFacturacion = 'mensual' | 'anual';
   standalone: true,
   // Optimiza el renderizado comprobando cambios solo cuando se notifican.
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // Dependencias usadas en la plantilla.
-  imports: [RouterLink],
+  // Dependencias usadas en la plantilla de la página de inicio.
+  imports: [RouterLink, TituloAnimadoDirective],
   // Plantilla HTML de la página de inicio.
   templateUrl: './home.html',
   // Hoja de estilos de la página de inicio.
@@ -93,10 +94,14 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
    * llegue la respuesta. Si falla la red, la página sigue siendo usable.
    */
   constructor() {
-    // Carga en segundo plano; la señal `data` ya contiene los datos de ejemplo.
+    // Carga en segundo plano; la se?al `data` ya contiene los datos de ejemplo.
     void this.datosHome
       .cargar()
-      .then((datosRemotos) => this.data.set(datosRemotos))
+      .then((datosRemotos) => {
+        this.data.set(datosRemotos);
+        // Los datos remotos recrean los elementos `.reveal`; hay que volver a observarlos.
+        this.refreshObserver();
+      })
       .catch(() => undefined);
   }
 

@@ -14,7 +14,7 @@ h2, p {
 .tarjeta {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--radio-lg);
   box-shadow: var(--sombra-tarjeta);
   padding: 2rem;
 }
@@ -27,13 +27,15 @@ h2, p {
 .titulo-tarjeta {
   font-family: var(--fuente-display);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--tinta-principal);
 }
 
 .subtitulo-tarjeta {
   color: var(--tinta-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  margin-top: 0.15rem;
   margin-bottom: 1.5rem;
 }
 
@@ -49,23 +51,24 @@ h2, p {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.1rem 1.25rem;
-  border-radius: 14px;
+  border-radius: var(--radio-md);
   background: var(--accent-suave);
   border: 1px solid var(--border-color);
 }
 
 .membresia-nombre {
   font-family: var(--fuente-display);
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-size: 1.25rem;
   color: var(--tinta-principal);
 }
 
 .estado-cuota {
-  font-size: 0.8rem;
-  font-weight: 800;
-  padding: 0.3rem 0.85rem;
-  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radio-pill);
   background: rgba(245, 158, 11, 0.15);
   color: var(--aviso-color);
 }
@@ -86,13 +89,13 @@ h2, p {
 
 .membresia-etiqueta {
   color: var(--tinta-muted);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 .membresia-valor {
   color: var(--tinta-principal);
-  font-weight: 700;
-  font-size: 0.925rem;
+  font-weight: 600;
+  font-size: 0.9rem;
   text-align: right;
 }

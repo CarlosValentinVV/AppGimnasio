@@ -14,7 +14,7 @@ h2, p {
 .tarjeta {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--radio-lg);
   box-shadow: var(--sombra-tarjeta);
   padding: 2rem;
 }
@@ -22,13 +22,15 @@ h2, p {
 .titulo-tarjeta {
   font-family: var(--fuente-display);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--tinta-principal);
 }
 
 .subtitulo-tarjeta {
   color: var(--tinta-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  margin-top: 0.15rem;
   margin-bottom: 1.5rem;
 }
 
@@ -44,15 +46,15 @@ h2, p {
   align-items: center;
   text-align: center;
   gap: 0.6rem;
-  padding: 1.25rem 0.75rem;
-  border-radius: 16px;
+  padding: 1.15rem 0.75rem;
+  border-radius: var(--radio-md);
   border: 1px solid var(--border-color);
   background: var(--accent-suave);
-  transition: all 0.3s ease;
+  transition: transform 0.3s var(--curva-suave), border-color 0.2s ease;
 }
 
 .logro:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--border-highlight);
 }
 
@@ -79,8 +81,8 @@ h2, p {
 }
 
 .logro-titulo {
-  font-size: 0.825rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--tinta-principal);
   line-height: 1.3;
 }

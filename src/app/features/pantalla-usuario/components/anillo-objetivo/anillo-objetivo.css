@@ -14,7 +14,7 @@ h2, p {
 .tarjeta {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--radio-lg);
   box-shadow: var(--sombra-tarjeta);
   padding: 2rem;
 }
@@ -27,13 +27,15 @@ h2, p {
 .titulo-tarjeta {
   font-family: var(--fuente-display);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--tinta-principal);
 }
 
 .subtitulo-tarjeta {
   color: var(--tinta-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  margin-top: 0.15rem;
   margin-bottom: 1.5rem;
 }
 
@@ -75,7 +77,8 @@ h2, p {
 .anillo-valor {
   font-family: var(--fuente-display);
   font-size: 2.25rem;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--tinta-principal);
   line-height: 1.1;
 }
