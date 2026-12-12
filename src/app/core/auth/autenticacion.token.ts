@@ -1,6 +1,6 @@
-import { InjectionToken } from '@angular/core';
+import { inject, InjectionToken } from '@angular/core';
 
-import { AutenticacionLocal } from './autenticacion-local';
+import { AutenticacionSupabase } from './autenticacion-supabase';
 import type { ServicioAutenticacion } from './autenticacion.model';
 
 /**
@@ -12,11 +12,11 @@ import type { ServicioAutenticacion } from './autenticacion.model';
  * sin tocar los componentes que lo consumen.
  *
  * @author Raúl Morón Chantal
- * @version 1.0
+ * @version 1.1
  */
 export const AUTENTICACION = new InjectionToken<ServicioAutenticacion>('AUTENTICACION', {
   // El servicio se crea una sola vez y se comparte en toda la aplicación.
   providedIn: 'root',
-  // La fábrica devuelve la implementación local basada en el navegador.
-  factory: () => new AutenticacionLocal(),
+  // La fábrica devuelve la implementación conectada a Supabase Auth.
+  factory: () => inject(AutenticacionSupabase),
 });
