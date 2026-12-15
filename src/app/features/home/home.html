@@ -79,22 +79,22 @@
           <div [class]="'delay-' + ((idx % 4) + 1)" class="tarjeta-caracteristica reveal reveal-up">
             <div class="caracteristica-icono-wrapper">
               @if (feat.icon === 'dumbbell') {
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M8 4v16M16 4v16" stroke-linecap="round"
                         stroke-linejoin="round" />
                 </svg>
               } @else if (feat.icon === 'calendar') {
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round"
                         stroke-linejoin="round" />
                 </svg>
               } @else if (feat.icon === 'user-check') {
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7zM20 10l-2 2-1-1" stroke-linecap="round"
                         stroke-linejoin="round" />
                 </svg>
               } @else {
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
                 </svg>
@@ -263,7 +263,7 @@
       <div class="grid-testimonios">
         @for (t of data().opinions; track t.name; let idx = $index) {
           <div [class]="'delay-' + (idx + 1)" class="tarjeta-testimonio reveal reveal-up">
-            <div class="testimonio-estrellas">
+            <div class="testimonio-estrellas" aria-hidden="true">
               @for (star of [1, 2, 3, 4, 5]; track star) {
                 <span>★</span>
               }
@@ -273,7 +273,7 @@
               <span>Logro: {{ t.achievement }}</span>
             </div>
             <div class="testimonio-autor">
-              <div class="avatar">{{ t.avatar }}</div>
+              <div class="avatar" aria-label="Avatar de {{ t.name }}">{{ t.avatar }}</div>
               <div>
                 <strong class="autor-nombre">{{ t.name }}</strong>
                 <span class="autor-rol">{{ t.role }}</span>

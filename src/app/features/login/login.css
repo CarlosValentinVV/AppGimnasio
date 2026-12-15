@@ -356,9 +356,20 @@
   margin-top: 0.65rem;
   font-size: 0.8rem;
   color: var(--tinta-muted);
-  text-decoration: none;
-  cursor: not-allowed;
-  pointer-events: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.acceso__enlace-secundario:hover {
+  color: var(--accent-color);
+  text-decoration-color: var(--accent-color);
+}
+
+.acceso__enlace-secundario:focus-visible {
+  outline: 3px solid var(--accent-glow);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* ---------- Botones ---------- */
