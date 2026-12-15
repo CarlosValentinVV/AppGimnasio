@@ -10,6 +10,7 @@ import { ListaLogros } from '../components/lista-logros/lista-logros';
 import { ListaVisitas } from '../components/lista-visitas/lista-visitas';
 import { PerfilCabecera } from '../components/perfil-cabecera/perfil-cabecera';
 import { TarjetaMembresia } from '../components/tarjeta-membresia/tarjeta-membresia';
+import { Breadcrumb } from '../../../shared/components/breadcrumb/breadcrumb';
 import { DATOS_PERFIL } from '../data/perfil-datos.service';
 import { construirPerfilDeUsuario } from '../data/perfil-sesion';
 import type {
@@ -55,6 +56,7 @@ import type {
     ListaVisitas,
     PerfilCabecera,
     TarjetaMembresia,
+    Breadcrumb,
   ],
   // Plantilla HTML de la pantalla de perfil.
   templateUrl: './pantalla-usuario.html',
@@ -91,6 +93,12 @@ export class PantallaUsuario {
   private readonly datos: PantallaUsuarioData = construirPerfilDeUsuario(this.auth.usuarioActual());
   /** Datos del usuario que ha iniciado sesión. */
   readonly usuario = signal<Usuario>(this.datos.usuario);
+
+  /** Ruta de migas de pan para esta página. */
+  readonly breadcrumbItems = [
+    { label: 'Inicio', url: '/' },
+    { label: 'Mi perfil' },
+  ];
   /** Estadísticas principales del perfil. */
   readonly estadisticas = signal<EstadisticaUsuario[]>(this.datos.estadisticas);
   /** Número de asistencias por cada día de la semana. */

@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { CLASES_DATA } from '../../data/clases.data';
+import { Breadcrumb } from '../../../../shared/components/breadcrumb/breadcrumb';
 import type { CategoriaClase, ClaseGym, IntensidadClase } from '../../models/clase.models';
 
 /** Filtro de categoría. `todas` desactiva el filtro. */
@@ -28,7 +29,7 @@ type OrdenClases = 'relevancia' | 'nombre' | 'plazas';
   // Optimiza el renderizado comprobando cambios solo cuando se notifican.
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Dependencias usadas en la plantilla.
-  imports: [RouterLink],
+  imports: [RouterLink, Breadcrumb],
   // Plantilla HTML del buscador.
   templateUrl: './buscador-clases.html',
   // Hoja de estilos del buscador.
@@ -45,6 +46,12 @@ export class BuscadorClases {
   readonly intensidadSeleccionada = signal<FiltroIntensidad>('todas');
   /** Criterio de ordenación seleccionado. */
   readonly ordenSeleccionado = signal<OrdenClases>('relevancia');
+
+  /** Ruta de migas de pan para esta página. */
+  readonly breadcrumbItems = [
+    { label: 'Inicio', url: '/' },
+    { label: 'Clases' },
+  ];
 
   /** Clases visibles tras aplicar búsqueda, filtros y ordenación. */
   readonly clasesFiltradas = computed(() => {
@@ -81,6 +88,14 @@ export class BuscadorClases {
   /** Número de resultados actuales, útil para el resumen de la búsqueda. */
   readonly totalResultados = computed(() => this.clasesFiltradas().length);
 
+  /** Sugerencias de autocompletado que coinciden con la consulta actual. */
+  readonly sugerencias = computed(() => {
+    const termino = this.normalizar(this.consulta());
+    if (!termino) return [];
+    const nombres = this.clases().map((c) => c.nombre);
+    return [...new Set(nombres.filter((n) => this.normalizar(n).includes(termino)))].slice(0, 5);
+  });
+
   /** Indica si hay algún filtro activo distinto del estado inicial. */
   readonly hayFiltrosActivos = computed(
     () =>
@@ -96,6 +111,11 @@ export class BuscadorClases {
    */
   setConsulta(valor: string): void {
     this.consulta.set(valor);
+  }
+
+  /** Rellena la búsqueda con una sugerencia y cierra el autocompletado. */
+  seleccionarSugerencia(nombre: string): void {
+    this.consulta.set(nombre);
   }
 
   /**

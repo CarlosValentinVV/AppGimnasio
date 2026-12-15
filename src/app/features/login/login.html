@@ -150,6 +150,20 @@
         <button [attr.aria-busy]="enviando" [disabled]="enviando" class="acceso__boton" type="submit">
           {{ enviando ? 'Entrando…' : 'Entrar' }}
         </button>
+
+        <div class="acceso__divisor-social">
+          <span>o continúa con</span>
+        </div>
+        <button
+          type="button"
+          class="acceso__boton acceso__boton--social"
+          aria-label="Iniciar sesión con Google">
+          <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.75 3.28-8.09z" />
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66-1.32-.44-2.73-.71-4.28-.71A5.96 5.96 0 0 1 4 17c0-.67.11-1.31.29-1.93l-1.46-1.42C1.7 14.23 2 15.69 2 17c0 2.01 1.48 3.68 3.34 4.21l1.51-1.46c-.45.17-.96.29-1.51.29A5.95 5.95 0 0 1 4 15c0-1.13.32-2.16.85-3.07H4c0 3.31 2.69 6 6 6s6-2.69 6-6c0-.78-.07-1.53-.2-2.25H12z" />
+          </svg>
+          Google
+        </button>
       </form>
 
       <!-- Formulario de registro -->
@@ -274,6 +288,20 @@
 
         <button [attr.aria-busy]="enviando" [disabled]="enviando" class="acceso__boton" type="submit">
           {{ enviando ? 'Creando cuenta…' : 'Crear cuenta' }}
+        </button>
+
+        <div class="acceso__divisor-social">
+          <span>o continúa con</span>
+        </div>
+        <button
+          type="button"
+          class="acceso__boton acceso__boton--social"
+          aria-label="Regístrate con Google">
+          <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.75 3.28-8.09z" />
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66-1.32-.44-2.73-.71-4.28-.71A5.96 5.96 0 0 1 4 17c0-.67.11-1.31.29-1.93l-1.46-1.42C1.7 14.23 2 15.69 2 17c0 2.01 1.48 3.68 3.34 4.21l1.51-1.46c-.45.17-.96.29-1.51.29A5.95 5.95 0 0 1 4 15c0-1.13.32-2.16.85-3.07H4c0 3.31 2.69 6 6 6s6-2.69 6-6c0-.78-.07-1.53-.2-2.25H12z" />
+          </svg>
+          Google
         </button>
       </form>
     </ng-template>
