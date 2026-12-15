@@ -50,26 +50,8 @@
                 [value]="consulta()"
                 (input)="setConsulta($any($event.target).value)"
                 aria-label="Buscar clases por nombre o entrenador"
-                aria-controls="lista-sugerencias"
-                [attr.aria-expanded]="sugerencias().length > 0"
               />
             </div>
-            @if (sugerencias().length > 0) {
-              <ul
-                id="lista-sugerencias"
-                class="autocompletado"
-                role="listbox"
-                aria-label="Sugerencias de búsqueda">
-                @for (sugerencia of sugerencias(); track sugerencia) {
-                  <li
-                    role="option"
-                    class="autocompletado__item"
-                    (click)="seleccionarSugerencia(sugerencia)">
-                    {{ sugerencia }}
-                  </li>
-                }
-              </ul>
-            }
           </label>
 
           <!-- Filtro de intensidad -->

@@ -88,14 +88,6 @@ export class BuscadorClases {
   /** Número de resultados actuales, útil para el resumen de la búsqueda. */
   readonly totalResultados = computed(() => this.clasesFiltradas().length);
 
-  /** Sugerencias de autocompletado que coinciden con la consulta actual. */
-  readonly sugerencias = computed(() => {
-    const termino = this.normalizar(this.consulta());
-    if (!termino) return [];
-    const nombres = this.clases().map((c) => c.nombre);
-    return [...new Set(nombres.filter((n) => this.normalizar(n).includes(termino)))].slice(0, 5);
-  });
-
   /** Indica si hay algún filtro activo distinto del estado inicial. */
   readonly hayFiltrosActivos = computed(
     () =>
@@ -111,11 +103,6 @@ export class BuscadorClases {
    */
   setConsulta(valor: string): void {
     this.consulta.set(valor);
-  }
-
-  /** Rellena la búsqueda con una sugerencia y cierra el autocompletado. */
-  seleccionarSugerencia(nombre: string): void {
-    this.consulta.set(nombre);
   }
 
   /**
