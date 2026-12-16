@@ -1,12 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.Jimnasio" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#CCFF00</color>
-        <item name="colorPrimaryContainer">#1A1D2B</color>
-        <item name="colorSecondary">#03DAC6</color>
-        <item name="colorBackground">#080C14</color>
-        <item name="colorSurface">#0E1422</color>
-        <item name="colorError">#FF8A80</color>
-        <item name="android:windowBackground">@color/background</color>
+        <item name="colorPrimary">#CCFF00</item>
+        <item name="colorPrimaryContainer">#1A1D2B</item>
+        <item name="colorSecondary">#03DAC6</item>
+        <item name="colorBackground">#080C14</item>
+        <item name="colorSurface">#0E1422</item>
+        <item name="colorError">#FF8A80</item>
+        <item name="android:windowBackground">@color/background</item>
         <item name="android:statusBarColor" tools:targetApi="l">?attr/colorBackground</item>
         <item name="android:navigationBarColor">?attr/colorBackground</item>
     </style>
