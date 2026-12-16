@@ -18,6 +18,6 @@ allprojects {
     }
 }
 
-tasks.register("clean", Delete) {
+tasks.register("clean", Delete::class.java) {
     delete(rootProject.buildDir)
 }

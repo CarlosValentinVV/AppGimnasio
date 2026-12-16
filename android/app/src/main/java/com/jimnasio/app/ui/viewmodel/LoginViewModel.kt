@@ -20,8 +20,8 @@ class LoginViewModel(
     private var _error = ""
     val error: StateFlow<String> = flow { emit(_error) }.stateIn(viewModelScope)
 
-    var modoRegistro by uiState
-        private set
+    val modoRegistro: Boolean
+    get() = _uiState.value.modoRegistro
 
     fun setModoRegistro(registro: Boolean) {
         _uiState = _uiState.copy(modoRegistro = registro)

@@ -16,8 +16,8 @@ class HomeViewModel(
     private var _uiState = HomeUiState()
     val uiState: StateFlow<HomeUiState> = _uiState.stateIn(viewModelScope)
 
-    var categoriaSeleccionada by uiState
-        private set
+    val categoriaSeleccionada: String
+    get() = _uiState.value.categoriaSeleccionada
 
     fun setCategoria(categoria: String) {
         _uiState = _uiState.copy(categoriaSeleccionada = categoria)
