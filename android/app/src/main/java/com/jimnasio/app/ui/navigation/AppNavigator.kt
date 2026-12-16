@@ -4,9 +4,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.jimnasio.app.ui.screen.LoginScreen
 import com.jimnasio.app.ui.screen.HomeScreen
@@ -18,7 +19,8 @@ enum class AppRoute {
 
 @Composable
 fun AppNavigator() {
-    var route by remember { mutableStateOf(AppRoute.LOGIN) }
+    val routeState = remember { mutableStateOf(AppRoute.LOGIN) }
+    var route by routeState
 
     Surface(modifier = Modifier.fillMaxSize()) {
         when (route) {

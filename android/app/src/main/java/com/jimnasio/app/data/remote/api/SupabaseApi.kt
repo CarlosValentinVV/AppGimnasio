@@ -1,12 +1,18 @@
 package com.jimnasio.app.data.remote.api
 
 import com.jimnasio.app.data.remote.dto.ClaseDto
+import com.jimnasio.app.data.remote.dto.EntrenadorDto
 import com.jimnasio.app.data.remote.dto.PlanDto
+import com.jimnasio.app.data.remote.dto.PlanCaracteristicaDto
 import com.jimnasio.app.data.remote.dto.TestimonioDto
 import com.jimnasio.app.data.remote.dto.EstadisticaDto
 import com.jimnasio.app.data.remote.dto.CaracteristicaDto
 import com.jimnasio.app.data.remote.dto.FaqDto
 import com.jimnasio.app.data.remote.dto.PerfilDto
+import com.jimnasio.app.data.remote.dto.AsistenciaSemanalDto
+import com.jimnasio.app.data.remote.dto.VisitaDto
+import com.jimnasio.app.data.remote.dto.LogroUsuarioDto
+import com.jimnasio.app.data.remote.dto.ObjetivoMensualDto
 import com.jimnasio.app.data.remote.dto.AuthResponse
 import com.jimnasio.app.data.remote.dto.SignUpRequest
 import com.jimnasio.app.data.remote.dto.SignInRequest
@@ -77,7 +83,7 @@ interface SupabaseApi {
 
     @Headers("apikey: " + "sb_publishable_NODmtBbgIZ1R_aIlLp5LrA_BespOBPZ")
     @GET("/rest/v1/vista_asistencia_semanal")
-    getAsistenciaSemanal(
+    fun getAsistenciaSemanal(
         @Header("Authorization") authorization: String,
         @Query("usuario_id") usuarioId: String,
         @Query("order") order: String
@@ -85,7 +91,7 @@ interface SupabaseApi {
 
     @Headers("apikey: " + "sb_publishable_NODmtBbgIZ1R_aIlLp5LrA_BespOBPZ")
     @GET("/rest/v1/vista_visitas")
-    getVisitas(
+    fun getVisitas(
         @Header("Authorization") authorization: String,
         @Query("usuario_id") usuarioId: String,
         @Query("order") order: String,
@@ -94,7 +100,7 @@ interface SupabaseApi {
 
     @Headers("apikey: " + "sb_publishable_NODmtBbgIZ1R_aIlLp5LrA_BespOBPZ")
     @GET("/rest/v1/vista_logros_usuario")
-    getLogrosUsuario(
+    fun getLogrosUsuario(
         @Header("Authorization") authorization: String,
         @Query("usuario_id") usuarioId: String,
         @Query("order") order: String
@@ -102,7 +108,7 @@ interface SupabaseApi {
 
     @Headers("apikey: " + "sb_publishable_NODmtBbgIZ1R_aIlLp5LrA_BespOBPZ")
     @GET("/rest/v1/objetivos_mensuales")
-    getObjetivoMensual(
+    fun getObjetivoMensual(
         @Header("Authorization") authorization: String,
         @Query("usuario_id") usuarioId: String,
         @Query("anio") anio: Int,

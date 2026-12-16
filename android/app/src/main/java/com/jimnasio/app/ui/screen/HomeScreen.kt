@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.jimnasio.app.ui.screen
 
 import androidx.compose.foundation.clickable
@@ -5,16 +7,18 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jimnasio.app.domain.model.ClaseGym
 import com.jimnasio.app.ui.theme.JimnasioTheme
 import com.jimnasio.app.ui.viewmodel.HomeViewModel
-import com.jimnasio.app.ui.viewmodel.HomeUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 @HiltViewModel
 class HomeViewModelHilt @javax.inject.Inject constructor(
@@ -32,19 +36,12 @@ fun HomeScreen(
             topBar = {
                 TopAppBar(
                     title = { Text(text = "Jimnasio") },
-                    colors = TopAppBarDefaults.mediumTopAppBarColors(),
                     actions = {
-                        IconButton(onClick = onLogout) {
-                            Icon(
-                                imageVector = Icons.Default.Logout,
-                                contentDescription = "Cerrar sesión"
-                            )
+                        TextButton(onClick = onLogout) {
+                            Text(text = "Salir")
                         }
-                        IconButton(onClick = onPerfilClick) {
-                            Icon(
-                                imageVector = Icons.Default.AccountCircle,
-                                contentDescription = "Mi perfil"
-                            )
+                        TextButton(onClick = onPerfilClick) {
+                            Text(text = "Mi perfil")
                         }
                     }
                 )
@@ -56,12 +53,12 @@ fun HomeScreen(
                     item {
                         Text(
                             text = "Clases dirigidas",
-                            style = MaterialTheme.typography.h2,
+                            style = MaterialTheme.typography.displayMedium,
                             modifier = Modifier.padding(bottom = 16.dp)
                         )
                     }
                     items(
-                        items = viewModel.uiState.value.clases,
+                        items = viewModel.clases,
                         key = { it.id }
                     ) { clase ->
                         TarjetaClase(clase = clase)
@@ -78,10 +75,9 @@ private fun TarjetaClase(clase: ClaseGym) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 12.dp),
-        elevation = 2.dp
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(text = clase.etiqueta, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text(text = clase.duracion, style = MaterialTheme.typography.labelLarge)
             }
@@ -90,7 +86,7 @@ private fun TarjetaClase(clase: ClaseGym) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(text = clase.descripcion, style = MaterialTheme.typography.bodyMedium)
             Spacer(modifier = Modifier.height(8.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(text = "Intensidad: ${clase.intensidad}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(text = "Entrenador: ${clase.entrenador}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

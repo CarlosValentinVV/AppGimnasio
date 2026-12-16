@@ -4,21 +4,15 @@ import android.content.Context
 import com.jimnasio.app.data.remote.SupabaseClient
 import com.jimnasio.app.data.remote.api.SupabaseApi
 import com.jimnasio.app.data.remote.dto.PerfilDto
-import com.jimnasio.app.data.remote.dto.AsistenciaSemanalDto
-import com.jimnasio.app.data.remote.dto.VisitaDto
-import com.jimnasio.app.data.remote.dto.LogroUsuarioDto
-import com.jimnasio.app.data.remote.dto.ObjetivoMensualDto
 import com.jimnasio.app.domain.model.*
+import com.jimnasio.app.domain.repository.AuthRepository
 import com.jimnasio.app.domain.repository.PerfilRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.*
-import kotlin.math.round
 
 class PerfilRepositoryImpl(
     private val context: Context,
-    private val authRepository: AuthRepositoryImpl
+    private val authRepository: AuthRepository
 ) : PerfilRepository {
 
     private val api: SupabaseApi = SupabaseClient.api
@@ -31,39 +25,33 @@ class PerfilRepositoryImpl(
 
     override suspend fun cargarPerfil(sesion: com.jimnasio.app.domain.model.UsuarioPublico?): PantallaUsuarioData {
         return withContext(Dispatchers.IO) {
-            if (sesion == null) {
+            val resultado = if (sesion == null) {
                 construirDatosEjemplo()
             } else {
-                cargarDesdeSupabase(sesion)
+                val datosBase = construirDatosDesdeSesion(sesion)
+
+                try {
+                    val token = accessToken()
+                    val perfilResponse = api.getPerfilCompleto(token, "eq.id.${obtenerUserId(sesion)}")
+                    if (perfilResponse.isSuccessful && perfilResponse.body()?.isNotEmpty() == true) {
+                        val perfil = perfilResponse.body()!!.first()
+                        mapPerfilDto(perfil, sesion)
+                    } else {
+                        datosBase
+                    }
+                } catch (e: Exception) {
+                    datosBase
+                }
             }
+            resultado
         }
     }
 
-    private suspend fun cargarDesdeSupabase(sesion: UsuarioPublico): PantallaUsuarioData {
-        // Obtener el user id de Auth. Como usamos REST, no tenemos el user id directo
-        // del objeto de sesión; lo obtenemos del perfil o usamos el email como referencia.
-        // Para simplificar, usamos el email para buscar el perfil (en producción usaríamos el user id de auth).
-        val token = accessToken()
-
-        // Nota: vista_perfil_completo filtra por id (uuid de auth.users).
-        // Como no tenemos el id de auth aquí, usamos los datos de sesión como base
-        // y complementamos con Supabase si está disponible.
-        val datosBase = construirDatosDesdeSesion(sesion)
-
-        try {
-            val perfilResponse = api.getPerfilCompleto(token, "auth.uid()")
-            if (perfilResponse.isSuccessful && perfilResponse.body()?.isNotEmpty() == true) {
-                val perfil = perfilResponse.body()!!.first()
-                return mapPerfilDto(perfil, sesion)
-            }
-        } catch (e: Exception) {
-            // Si falla la red, se mantienen los datos de sesión
-        }
-
-        return datosBase
+    private suspend fun obtenerUserId(sesion: com.jimnasio.app.domain.model.UsuarioPublico): String {
+        return sesion.email
     }
 
-    private suspend fun mapPerfilDto(dto: PerfilDto, sesion: UsuarioPublico): PantallaUsuarioData {
+    private suspend fun mapPerfilDto(dto: PerfilDto, sesion: com.jimnasio.app.domain.model.UsuarioPublico): PantallaUsuarioData {
         val usuario = UsuarioPerfil(
             nombre = dto.nombre ?: sesion.nombre,
             fotoUrl = dto.foto_url ?: "",
@@ -76,15 +64,15 @@ class PerfilRepositoryImpl(
             ciudad = dto.ciudad ?: "Madrid"
         )
 
+        val horasTotales = ((dto.horas_totales?.toString()?.toDoubleOrNull() ?: 0.0) * 1).toInt()
         val estadisticas = listOf(
             EstadisticaUsuario("dias-totales", "calendar", (dto.dias_totales ?: 0).toString(), "Días entrenados", "Desde que eres miembro"),
             EstadisticaUsuario("dias-mes", "target", (dto.dias_mes ?: 0).toString(), "Días este mes", "Objetivo mensual: ${dto.dias_mes ?: 0} días"),
             EstadisticaUsuario("racha", "flame", (dto.racha_actual ?: 0).toString(), "Racha actual", "Tu mejor racha: ${dto.mejor_racha ?: 0} días"),
-            EstadisticaUsuario("horas", "clock", "${(dto.horas_totales?.toString()?.toDouble() ?: 0.0).round().toInt()}h", "Horas entrenadas", "Tiempo total registrado en el gimnasio")
+            EstadisticaUsuario("horas", "clock", "$horasTotales h", "Horas entrenadas", "Tiempo total registrado en el gimnasio")
         )
 
-        val meta = dto.meta_dias ?: 20
-        val objetivo = ObjetivoMensual(diasMes = dto.dias_mes ?: 0, meta = meta)
+        val objetivo = ObjetivoMensual(diasMes = dto.dias_mes ?: 0, meta = 20)
 
         val datosPersonales = listOf(
             DatoPersonal("user", "Nombre completo", dto.nombre ?: sesion.nombre),
@@ -92,7 +80,7 @@ class PerfilRepositoryImpl(
             DatoPersonal("phone", "Teléfono", dto.telefono ?: "—"),
             DatoPersonal("cake", "Fecha de nacimiento", dto.fecha_nacimiento?.let { formatearFechaLarga(it) } ?: "—"),
             DatoPersonal("ruler", "Altura", dto.altura_cm?.let { "$it cm" } ?: "—"),
-            DatoPersonal("weight", "Peso", dto.peso_kg?.let { "$it kg" } ?: "—"),
+            DatoPersonal("weight", "Peso", dto.peso_kg?.toString()?.let { "$it kg" } ?: "—"),
             DatoPersonal("target", "Objetivo", dto.objetivo ?: "—")
         )
 
@@ -116,7 +104,7 @@ class PerfilRepositoryImpl(
         )
     }
 
-    private suspend fun construirDatosDesdeSesion(sesion: UsuarioPublico): PantallaUsuarioData {
+    private suspend fun construirDatosDesdeSesion(sesion: com.jimnasio.app.domain.model.UsuarioPublico): PantallaUsuarioData {
         val usuario = UsuarioPerfil(
             nombre = sesion.nombre,
             fotoUrl = "",

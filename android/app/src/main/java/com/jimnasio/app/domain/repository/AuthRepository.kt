@@ -24,4 +24,7 @@ interface AuthRepository {
 
     /** Devuelve el usuario de la sesión activa o null si no hay sesión. */
     suspend fun usuarioActual(): UsuarioPublico?
+
+    /** Token de acceso vigente para peticiones autenticadas a Supabase. */
+    suspend fun accessTokenVigente(): String?
 }

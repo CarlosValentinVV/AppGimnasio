@@ -1,21 +1,26 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.jimnasio.app.ui.screen
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jimnasio.app.domain.model.DatosRegistro
 import com.jimnasio.app.ui.theme.JimnasioTheme
 import com.jimnasio.app.ui.viewmodel.LoginViewModel
-import com.jimnasio.app.ui.viewmodel.LoginUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 @HiltViewModel
 class LoginViewModelHilt @javax.inject.Inject constructor(
@@ -30,33 +35,32 @@ fun LoginScreen(
     JimnasioTheme {
         Scaffold(
             topBar = {
-                TopAppBar(title = { Text(text = "Acceso") }, colors = TopAppBarDefaults.mediumTopAppBarColors())
+                TopAppBar(title = { Text(text = "Acceso") })
             },
             content = { padding ->
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(padding)
-                        .verticalScroll(rememberScrollState()),
+                        .padding(padding),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = if (viewModel.uiState.value.modoRegistro) "Crear cuenta" else "Iniciar sesión",
-                        style = MaterialTheme.typography.h2,
+                        text = if (viewModel.modoRegistro) "Crear cuenta" else "Iniciar sesión",
+                        style = MaterialTheme.typography.displayMedium,
                         modifier = Modifier.padding(bottom = 24.dp)
                     )
 
-                    if (viewModel.uiState.value.modoRegistro) {
+                    if (viewModel.modoRegistro) {
                         RegistroFormulario(viewModel = viewModel)
                     } else {
                         LoginFormulario(viewModel = viewModel)
                     }
 
                     TextButton(
-                        onClick = { viewModel.setModoRegistro(!viewModel.uiState.value.modoRegistro) }
+                        onClick = { viewModel.setModoRegistro(!viewModel.modoRegistro) }
                     ) {
                         Text(
-                            text = if (viewModel.uiState.value.modoRegistro)
+                            text = if (viewModel.modoRegistro)
                                 "Ya tengo cuenta. Iniciar sesión"
                             else "¿No tienes cuenta? Regístrate"
                         )
@@ -71,8 +75,8 @@ fun LoginScreen(
 private fun LoginFormulario(viewModel: LoginViewModelHilt) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    val cargando = viewModel.uiState.value.cargando
-    val error = viewModel.uiState.value.error
+    val cargando = viewModel.cargando
+    val error = viewModel.error
 
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (error != null) {
@@ -94,7 +98,6 @@ private fun LoginFormulario(viewModel: LoginViewModelHilt) {
             label = { Text("Contraseña") },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             singleLine = true,
-            visualTransformation = androidx.compose.foundation.text.VisualTransformation.Password,
             modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
         )
 
@@ -104,7 +107,7 @@ private fun LoginFormulario(viewModel: LoginViewModelHilt) {
             modifier = Modifier.fillMaxWidth()
         ) {
             if (cargando) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                CircularProgressIndicator()
             } else {
                 Text("Entrar")
             }
@@ -120,8 +123,8 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
     var fechaNacimiento by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmarPassword by remember { mutableStateOf("") }
-    val cargando = viewModel.uiState.value.cargando
-    val error = viewModel.uiState.value.error
+    val cargando = viewModel.cargando
+    val error = viewModel.error
 
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (error != null) {
@@ -168,7 +171,6 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
             label = { Text("Contraseña") },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             singleLine = true,
-            visualTransformation = androidx.compose.foundation.text.VisualTransformation.Password,
             modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
         )
 
@@ -178,7 +180,6 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
             label = { Text("Repite la contraseña") },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             singleLine = true,
-            visualTransformation = androidx.compose.foundation.text.VisualTransformation.Password,
             modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
         )
 
@@ -195,7 +196,7 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
             modifier = Modifier.fillMaxWidth()
         ) {
             if (cargando) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                CircularProgressIndicator()
             } else {
                 Text("Crear cuenta")
             }

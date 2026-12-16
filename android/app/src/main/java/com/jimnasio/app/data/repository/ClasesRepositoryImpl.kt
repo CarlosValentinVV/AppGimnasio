@@ -23,14 +23,17 @@ class ClasesRepositoryImpl : ClasesRepository {
             } else {
                 val clasesDto = response.body()!!
                 val entrenadoresResponse = api.getEntrenadores("true")
-                val entrenadoresMap = if (entrenadoresResponse.isSuccessful && entrenadoresResponse.body() != null) {
+                val entrenadoresMap: Map<String, EntrenadorDto> = if (
+                    entrenadoresResponse.isSuccessful && entrenadoresResponse.body() != null
+                ) {
                     entrenadoresResponse.body()!!.associateBy { it.id }
                 } else {
                     emptyMap()
                 }
 
                 clasesDto.map { dto ->
-                    val entrenador = dto.entrenador_id?.let { entrenadoresMap[it]?.nombre } ?: ""
+                    val entrenadorId = dto.entrenador_id
+                    val entrenador = if (entrenadorId != null) entrenadoresMap[entrenadorId]?.nombre ?: "" else ""
                     ClaseGym(
                         id = dto.id,
                         nombre = dto.nombre,
@@ -40,8 +43,8 @@ class ClasesRepositoryImpl : ClasesRepository {
                         entrenador = entrenador,
                         descripcion = dto.descripcion ?: "",
                         etiqueta = dto.etiqueta ?: "",
-                        horario = "", // Se resolvería desde horarios_clase en una consulta adicional
-                        plazas = 0 // Se resolvería desde aforo de horarios
+                        horario = "",
+                        plazas = 0
                     )
                 }
             }

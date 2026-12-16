@@ -5,33 +5,42 @@ import androidx.lifecycle.viewModelScope
 import com.jimnasio.app.domain.model.ClaseGym
 import com.jimnasio.app.domain.repository.ClasesRepository
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
 
-class HomeViewModel(
+open class HomeViewModel(
     private val clasesRepository: ClasesRepository
 ) : ViewModel() {
 
-    private var _uiState = HomeUiState()
-    val uiState: StateFlow<HomeUiState> = _uiState.stateIn(viewModelScope)
+    private var _cargando = false
+    val cargando: Boolean
+        get() = _cargando
 
+    private var _clases: List<ClaseGym> = emptyList()
+    val clases: List<ClaseGym>
+        get() = _clases
+
+    private var _categoriaSeleccionada = "todas"
     val categoriaSeleccionada: String
-    get() = _uiState.value.categoriaSeleccionada
+        get() = _categoriaSeleccionada
+
+    private var _error: String? = null
+    val error: String?
+        get() = _error
 
     fun setCategoria(categoria: String) {
-        _uiState = _uiState.copy(categoriaSeleccionada = categoria)
+        _categoriaSeleccionada = categoria
         cargarClases()
     }
 
     private fun cargarClases() {
         viewModelScope.launch {
-            _uiState = _uiState.copy(cargando = true)
+            _cargando = true
+            _error = null
             try {
-                val clases = clasesRepository.listarClases(categoriaSeleccionada)
-                _uiState = _uiState.copy(cargando = false, clases = clases)
+                _clases = clasesRepository.listarClases(categoriaSeleccionada)
             } catch (e: Exception) {
-                _uiState = _uiState.copy(cargando = false, error = e.message)
+                _error = e.message
+            } finally {
+                _cargando = false
             }
         }
     }
@@ -40,10 +49,3 @@ class HomeViewModel(
         cargarClases()
     }
 }
-
-data class HomeUiState(
-    val cargando: Boolean = false,
-    val clases: List<ClaseGym> = emptyList(),
-    val categoriaSeleccionada: String = "todas",
-    val error: String? = null
-)
