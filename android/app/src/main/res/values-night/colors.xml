@@ -1,0 +1,12 @@
+<resources>
+    <color name="primary">#CCFF00</color>
+    <color name="primary_container">#1A1D2B</color>
+    <color name="secondary">#03DAC6</color>
+    <color name="background">#080C14</color>
+    <color name="surface">#0E1422</color>
+    <color name="error">#FF8A80</color>
+    <color name="on_primary">#000000</color>
+    <color name="on_background">#F8FAFC</color>
+    <color name="on_surface">#F8FAFC</color>
+    <color name="on_error">#000000</color>
+</resources>

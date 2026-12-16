@@ -1,0 +1,50 @@
+package com.jimnasio.app.data.repository
+
+import com.jimnasio.app.data.remote.SupabaseClient
+import com.jimnasio.app.data.remote.api.SupabaseApi
+import com.jimnasio.app.data.remote.dto.ClaseDto
+import com.jimnasio.app.data.remote.dto.EntrenadorDto
+import com.jimnasio.app.domain.model.ClaseGym
+import com.jimnasio.app.domain.repository.ClasesRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class ClasesRepositoryImpl : ClasesRepository {
+
+    private val api: SupabaseApi = SupabaseClient.api
+
+    override suspend fun listarClases(categoria: String?): List<ClaseGym> {
+        return withContext(Dispatchers.IO) {
+            val filtroCategoria = if (categoria == null || categoria == "todas") "true" else categoria
+            val response = api.getClases(filtroCategoria, "orden")
+
+            if (!response.isSuccessful || response.body() == null) {
+                emptyList()
+            } else {
+                val clasesDto = response.body()!!
+                val entrenadoresResponse = api.getEntrenadores("true")
+                val entrenadoresMap = if (entrenadoresResponse.isSuccessful && entrenadoresResponse.body() != null) {
+                    entrenadoresResponse.body()!!.associateBy { it.id }
+                } else {
+                    emptyMap()
+                }
+
+                clasesDto.map { dto ->
+                    val entrenador = dto.entrenador_id?.let { entrenadoresMap[it]?.nombre } ?: ""
+                    ClaseGym(
+                        id = dto.id,
+                        nombre = dto.nombre,
+                        categoria = dto.categoria,
+                        duracion = "${dto.duracion_min} min",
+                        intensidad = dto.intensidad,
+                        entrenador = entrenador,
+                        descripcion = dto.descripcion ?: "",
+                        etiqueta = dto.etiqueta ?: "",
+                        horario = "", // Se resolvería desde horarios_clase en una consulta adicional
+                        plazas = 0 // Se resolvería desde aforo de horarios
+                    )
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Jimnasio</string>
+    <string name="login_title">Acceso</string>
+    <string name="register_title">Crear cuenta</string>
+    <string name="home_title">Clases dirigidas</string>
+    <string name="perfil_title">Mi perfil</string>
+    <string name="entrar">Entrar</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="mi_perfil">Mi perfil</string>
+    <string name="registrarse">¿No tienes cuenta? Regístrate</string>
+    <string name="iniciar_sesion">Ya tengo cuenta. Iniciar sesión</string>
+    <string name="probar_gratis">Probar gratis</string>
+    <string name="nombre_completo">Nombre completo</string>
+    <string name="correo_electronico">Correo electrónico</string>
+    <string name="repite_correo">Repite el correo electrónico</string>
+    <string name="fecha_nacimiento">Fecha de nacimiento</string>
+    <string name="contraseña">Contraseña</string>
+    <string name="repite_contraseña">Repite la contraseña</string>
+    <string name="objetivo_mensual">Objetivo mensual</string>
+    <string name="datos_personales">Datos personales</string>
+    <string name="membresia">Membresía</string>
+    <string name="dia_entrenados">Días entrenados</string>
+    <string name="dias_este_mes">Días este mes</string>
+    <string name="racha_actual">Racha actual</string>
+    <string name="horas_entrenadas">Horas entrenadas</string>
+</resources>

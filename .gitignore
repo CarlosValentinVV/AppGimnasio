@@ -56,3 +56,17 @@ supabase/.branches/
 supabase/.temp/
 supabase/.env
 supabase/.env.*
+
+# Android
+/android/.gradle/
+/android/app/build/
+/android/app/.cxx/
+/android/app/generated/
+/android/gradlew
+/android/gradlew.bat
+/android/local.properties
+/android/*.iml
+/android/.idea/
+/android/app/src/main/res/mipmap-*/ic_launcher.png
+/android/app/src/main/res/mipmap-*/ic_launcher_foreground.png
+/android/app/src/main/res/mipmap-*/ic_launcher_round.png

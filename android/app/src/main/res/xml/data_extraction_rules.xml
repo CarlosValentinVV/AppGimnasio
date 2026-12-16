@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-metadata>
+        <include type="string" key="app_name" />
+    </cloud-metadata>
+</data-extraction-rules>
