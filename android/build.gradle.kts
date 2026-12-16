@@ -12,10 +12,8 @@ buildscript {
 }
 
 allprojects {
-    repositories {
-        google()
-        mavenCentral()
-    }
+    // Los repositorios están centralizados en settings.gradle.kts
+    // (dependencyResolutionManagement). No se deben redeclarar aquí.
 }
 
 tasks.register("clean", Delete::class.java) {
