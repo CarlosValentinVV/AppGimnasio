@@ -10,6 +10,7 @@
 
     <div class="cabecera-datos">
       <h1 class="nombre-usuario">{{ usuario().nombre }}</h1>
+      <span class="chip chip-rol">{{ textoRol(usuario().rol) }}</span>
       <div class="cabecera-meta">
         <span class="chip chip-plan">{{ usuario().plan }}</span>
         <span class="chip">Miembro desde {{ usuario().miembroDesde }}</span>

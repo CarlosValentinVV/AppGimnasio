@@ -1,6 +1,11 @@
-import { signal } from '@angular/core';
+import { computed, signal } from '@angular/core';
 
-import { DatosRegistro, ErrorAutenticacion, ServicioAutenticacion, UsuarioPublico } from './autenticacion.model';
+import {
+  DatosRegistro,
+  ErrorAutenticacion,
+  ServicioAutenticacion,
+  UsuarioPublico,
+} from './autenticacion.model';
 
 /**
  * Estructura que realmente se guarda en `localStorage` por cada usuario.
@@ -134,6 +139,8 @@ export class AutenticacionLocal implements ServicioAutenticacion {
    * cada vez que se inicia o se cierra sesión.
    */
   readonly sesion = signal<UsuarioPublico | null>(this.leerSesion());
+  /** Indica si la sesión activa pertenece a un administrador. */
+  readonly esAdmin = computed(() => this.sesion()?.rol === 'admin');
 
   /**
    * Crea una cuenta nueva, abre la sesión y devuelve sus datos públicos.
@@ -167,9 +174,11 @@ export class AutenticacionLocal implements ServicioAutenticacion {
 
     // Construye el registro interno del nuevo usuario.
     const nuevo: UsuarioGuardado = {
+      id: crypto.randomUUID(),
       nombre: datos.nombre.trim(),
       email,
       fechaNacimiento: datos.fechaNacimiento,
+      rol: 'cliente',
       sal: aHex(sal),
       hashPassword,
       iteraciones: ITERACIONES,
@@ -243,6 +252,49 @@ export class AutenticacionLocal implements ServicioAutenticacion {
   }
 
   /**
+   * Cambia la contraseña del usuario de la sesión activa en `localStorage`.
+   *
+   * @param passwordNueva Nueva contraseña en texto plano.
+   * @throws {ErrorAutenticacion} Si no hay sesión o el usuario no se encuentra.
+   */
+  async cambiarContrasena(passwordNueva: string): Promise<void> {
+    const usuario = this.sesion();
+    if (!usuario) {
+      throw new ErrorAutenticacion('ERROR_SERVIDOR', 'No hay una sesión activa.');
+    }
+    const sal = crypto.getRandomValues(new Uint8Array(16));
+    const hashPassword = await derivarHash(passwordNueva, sal, ITERACIONES);
+    const usuarios = this.leerUsuarios();
+    const indice = usuarios.findIndex((u) => u.email === usuario.email);
+    if (indice === -1) {
+      throw new ErrorAutenticacion('ERROR_SERVIDOR', 'Usuario no encontrado.');
+    }
+    usuarios[indice] = {
+      ...usuarios[indice],
+      sal: aHex(sal),
+      hashPassword,
+      iteraciones: ITERACIONES,
+    };
+    this.guardarUsuarios(usuarios);
+  }
+
+  /**
+   * Restablece la contraseña de otra cuenta.
+   *
+   * El modo local no dispone de envío de correos, por lo que esta operación
+   * requiere Supabase Auth.
+   *
+   * @param email Correo de la cuenta a restablecer.
+   * @throws {ErrorAutenticacion} Siempre, en modo local no está soportado.
+   */
+  async restablecerContrasena(email: string): Promise<void> {
+    throw new ErrorAutenticacion(
+      'ERROR_SERVIDOR',
+      'El restablecimiento de contraseña requiere Supabase Auth.',
+    );
+  }
+
+  /**
    * Devuelve el usuario de la sesión activa.
    *
    * @returns El usuario público guardado, o `null` si no hay sesión o los
@@ -281,7 +333,18 @@ export class AutenticacionLocal implements ServicioAutenticacion {
       // Recupera y parsea la lista; usa un array vacío por defecto.
       const datos = JSON.parse(localStorage.getItem(CLAVE_USUARIOS) ?? '[]');
       // Solo devuelve el valor si realmente es un array.
-      return Array.isArray(datos) ? datos : [];
+      if (!Array.isArray(datos)) return [];
+      // Garantiza que cada usuario tenga un id (copias antiguas pueden carecerlo).
+      return datos.map((u: UsuarioGuardado) => ({
+        id: u.id ?? crypto.randomUUID(),
+        nombre: u.nombre ?? '',
+        email: u.email ?? '',
+        fechaNacimiento: u.fechaNacimiento ?? '',
+        rol: u.rol ?? 'cliente',
+        sal: u.sal ?? '',
+        hashPassword: u.hashPassword ?? '',
+        iteraciones: u.iteraciones ?? ITERACIONES,
+      }));
     } catch {
       // Si el JSON está corrupto, devuelve una lista vacía.
       return [];
@@ -307,9 +370,11 @@ export class AutenticacionLocal implements ServicioAutenticacion {
   private aPublico(usuario: UsuarioGuardado): UsuarioPublico {
     // Devuelve únicamente los campos que puede ver la aplicación.
     return {
+      id: usuario.id,
       nombre: usuario.nombre,
       email: usuario.email,
       fechaNacimiento: usuario.fechaNacimiento,
+      rol: usuario.rol,
     };
   }
 }

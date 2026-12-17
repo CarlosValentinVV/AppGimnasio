@@ -13,9 +13,11 @@ import type { PantallaUsuarioData } from '../models/usuario.models';
 export const DATOS_PANTALLA_USUARIO: PantallaUsuarioData = {
   // Datos públicos del usuario mostrados en la cabecera.
   usuario: {
+    id: '00000000-0000-0000-0000-000000000001',
     nombre: 'Carlos García López',
     fotoUrl: '',
     iniciales: 'DV',
+    rol: 'cliente',
     plan: 'Plan Pro',
     miembroDesde: 'Marzo 2024',
     nivel: 'Atleta Nivel 7',

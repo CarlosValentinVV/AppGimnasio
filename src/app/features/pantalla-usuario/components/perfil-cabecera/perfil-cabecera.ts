@@ -27,4 +27,18 @@ export class PerfilCabecera {
   readonly usuario = input.required<Usuario>();
   /** Porcentaje de progreso hacia el siguiente nivel. */
   readonly porcentajeNivel = input.required<number>();
+
+  /** Devuelve el texto legible de un rol. */
+  textoRol(rol: string): string {
+    switch (rol) {
+      case 'cliente':
+        return 'Cliente';
+      case 'entrenador':
+        return 'Entrenador';
+      case 'admin':
+        return 'Administrador';
+      default:
+        return rol;
+    }
+  }
 }

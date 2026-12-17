@@ -61,6 +61,8 @@ export class Header {
   private readonly auth = inject(AUTENTICACION);
   /** Indica si el usuario ha iniciado sesión o acaba de registrarse. */
   readonly haySesion = computed(() => this.auth.sesion() !== null);
+  /** Indica si la sesión activa pertenece a un administrador. */
+  readonly esAdmin = this.auth.esAdmin;
   /** Router usado para salir de las páginas privadas al cerrar sesión. */
   private readonly router = inject(Router);
 

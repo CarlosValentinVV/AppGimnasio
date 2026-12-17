@@ -28,12 +28,24 @@
   --border-color: rgba(0, 0, 0, 0.08);
   --border-highlight: rgba(37, 99, 235, 0.4);
 
+  /* Superficies auxiliares */
+  --bg-hover: rgba(0, 0, 0, 0.03);
+  --bg-suave: rgba(0, 0, 0, 0.04);
+
   /* Acento */
   --accent-color: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-glow: rgba(37, 99, 235, 0.25);
   --accent-suave: rgba(37, 99, 235, 0.1);
   --accent-text: #ffffff;
+
+  /* Colores de rol */
+  --rol-cliente-bg: #e2e8f0;
+  --rol-cliente-text: #1e293b;
+  --rol-entrenador-bg: #dbeafe;
+  --rol-entrenador-text: #1e3a8a;
+  --rol-admin-bg: #fef3c7;
+  --rol-admin-text: #92400e;
 
   /* Tinta */
   --tinta-principal: #0f172a;
@@ -82,6 +94,8 @@
   --bg-header: rgba(8, 12, 20, 0.72);
   --bg-stat: rgba(255, 255, 255, 0.02);
   --bg-cta: linear-gradient(135deg, rgba(204, 255, 0, 0.15) 0%, rgba(9, 13, 22, 0.95) 100%), #0f172a;
+  --bg-hover: rgba(255, 255, 255, 0.03);
+  --bg-suave: rgba(255, 255, 255, 0.04);
 
   /* Bordes */
   --border-color: rgba(255, 255, 255, 0.08);
@@ -93,6 +107,14 @@
   --accent-glow: rgba(204, 255, 0, 0.25);
   --accent-suave: rgba(204, 255, 0, 0.1);
   --accent-text: #000000;
+
+  /* Colores de rol */
+  --rol-cliente-bg: #334155;
+  --rol-cliente-text: #cbd5e1;
+  --rol-entrenador-bg: #1e3a8a;
+  --rol-entrenador-text: #bfdbfe;
+  --rol-admin-bg: #78350f;
+  --rol-admin-text: #fcd34d;
 
   /* Tinta */
   --tinta-principal: #f8fafc;
