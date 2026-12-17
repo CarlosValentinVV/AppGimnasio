@@ -3,6 +3,8 @@
   <div class="perfil-brillo perfil-brillo-2"></div>
 
   <div class="contenedor-perfil">
+    <app-breadcrumb [items]="breadcrumbItems" />
+
     <!-- Cabecera del perfil: foto, nombre, nivel y porcentaje de objetivo -->
     <app-perfil-cabecera [porcentajeNivel]="porcentajeNivel()" [usuario]="usuario()" />
 

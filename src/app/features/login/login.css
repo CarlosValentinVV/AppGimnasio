@@ -421,6 +421,53 @@
   box-shadow: none;
 }
 
+/* ---------- Inicio de sesión con redes sociales ---------- */
+
+.acceso__divisor-social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.8rem;
+  color: var(--tinta-muted);
+}
+
+.acceso__divisor-social span {
+  flex: 1;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.acceso__boton--social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.8rem 1rem;
+  background: var(--bg-secundario);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radio-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--tinta-principal);
+  cursor: pointer;
+  transition:
+    background-color var(--duracion-interaccion) var(--curva-suave),
+    border-color var(--duracion-interaccion) var(--curva-suave);
+}
+
+.acceso__boton--social:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent-color);
+}
+
+.acceso__boton--social svg {
+  width: 20px;
+  height: 20px;
+}
+
 /* ---------- Sesión iniciada ---------- */
 
 .acceso__sesion {

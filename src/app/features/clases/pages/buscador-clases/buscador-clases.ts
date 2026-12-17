@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { CLASES_DATA } from '../../data/clases.data';
+import { Breadcrumb } from '../../../../shared/components/breadcrumb/breadcrumb';
 import type { CategoriaClase, ClaseGym, IntensidadClase } from '../../models/clase.models';
 
 /** Filtro de categoría. `todas` desactiva el filtro. */
@@ -28,7 +29,7 @@ type OrdenClases = 'relevancia' | 'nombre' | 'plazas';
   // Optimiza el renderizado comprobando cambios solo cuando se notifican.
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Dependencias usadas en la plantilla.
-  imports: [RouterLink],
+  imports: [RouterLink, Breadcrumb],
   // Plantilla HTML del buscador.
   templateUrl: './buscador-clases.html',
   // Hoja de estilos del buscador.
@@ -45,6 +46,12 @@ export class BuscadorClases {
   readonly intensidadSeleccionada = signal<FiltroIntensidad>('todas');
   /** Criterio de ordenación seleccionado. */
   readonly ordenSeleccionado = signal<OrdenClases>('relevancia');
+
+  /** Ruta de migas de pan para esta página. */
+  readonly breadcrumbItems = [
+    { label: 'Inicio', url: '/' },
+    { label: 'Clases' },
+  ];
 
   /** Clases visibles tras aplicar búsqueda, filtros y ordenación. */
   readonly clasesFiltradas = computed(() => {
