@@ -109,6 +109,13 @@ h1, p {
   font-weight: 600;
 }
 
+.chip-rol {
+  background: var(--bg-suave);
+  border-color: var(--border-color);
+  color: var(--tinta-secundaria);
+  font-weight: 600;
+}
+
 .nivel {
   display: flex;
   flex-direction: column;
