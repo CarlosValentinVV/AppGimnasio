@@ -1,0 +1,82 @@
+name: Free Security Scans
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # Lunes a las 06:00 UTC
+
+permissions:
+  contents: read
+  security-events: write # necesario para subir alertas de CodeQL y Semgrep
+
+jobs:
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          format: "table"
+          output: "trivy.txt"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Publicar resumen en Actions
+        if: always()
+        run: |
+          if [ -s trivy.txt ]; then
+            echo "### Hallazgos de Trivy" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            cat trivy.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Historial completo
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Si el repo pertenece a una organización (no a tu cuenta personal),
+          # pide una licencia gratuita en gitleaks.io y añádela como secreto:
+          # GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+
+  semgrep-oss:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep OSS (sin token)
+        run: |
+          semgrep scan \
+            --config=p/security-audit \
+            --config=p/secrets \
+            --error
+      - name: Publicar resumen de Semgrep
+        if: always()
+        run: |
+          echo "### Resultados de Semgrep" >> "$GITHUB_STEP_SUMMARY"
+          echo "Revisa los logs del job para ver los hallazgos de seguridad estática." >> "$GITHUB_STEP_SUMMARY"
+
+  codeql:
+    # Opcional: análisis estático nativo de GitHub.
+    # Gratis para repos públicos. Si tu repo es privado y no tienes
+    # GitHub Advanced Security, borra este job.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript
+      - uses: github/codeql-action/autobuild@v4
+      - uses: github/codeql-action/analyze@v4
