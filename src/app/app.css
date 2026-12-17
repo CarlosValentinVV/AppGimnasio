@@ -20,3 +20,23 @@
   flex: 1 0 auto;
   display: block;
 }
+
+/* Enlaces de salto: oculto visualmente hasta que recibe el foco (teclado). */
+.saltar-contenido {
+  position: absolute;
+  top: -9999px;
+  left: 0.75rem;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  background: var(--accent-color);
+  color: var(--accent-text);
+  font-weight: 700;
+  border-radius: var(--radio-sm);
+  text-decoration: none;
+  box-shadow: var(--sombra-flotante);
+  transition: top 0.2s ease;
+}
+
+.saltar-contenido:focus {
+  top: 0.75rem;
+}

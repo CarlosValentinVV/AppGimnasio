@@ -143,8 +143,7 @@
           Escribe tu contraseña.
         </p>
 
-        <span aria-disabled="true" class="acceso__enlace-secundario">¿Has olvidado tu contraseña?</span>
-
+        <a class="acceso__enlace-secundario" href="#" aria-label="Restablecer contraseña">¿Has olvidado tu contraseña?</a>
         <p class="acceso__error acceso__error--general" role="alert" *ngIf="error">{{ error }}</p>
 
         <button [attr.aria-busy]="enviando" [disabled]="enviando" class="acceso__boton" type="submit">
