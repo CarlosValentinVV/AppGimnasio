@@ -9,12 +9,16 @@
 
 /** Datos públicos del usuario mostrados en la cabecera del perfil. */
 export interface Usuario {
+  /** Identificador del usuario en Supabase Auth y en `public.perfiles`. */
+  id: string;
   /** Nombre y apellidos del usuario. */
   nombre: string;
   /** URL de la foto de perfil; vacía si se usan iniciales. */
   fotoUrl: string;
   /** Iniciales usadas como avatar cuando no hay foto. */
   iniciales: string;
+  /** Rol de la cuenta: `cliente`, `entrenador` o `admin`. */
+  rol: 'cliente' | 'entrenador' | 'admin';
   /** Nombre del plan de membresía contratado. */
   plan: string;
   /** Fecha en la que el usuario se hizo miembro. */

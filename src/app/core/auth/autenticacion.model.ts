@@ -24,12 +24,16 @@ export interface DatosRegistro {
 
 /** Datos del usuario que la aplicación puede mostrar. Nunca incluye la contraseña ni su hash. */
 export interface UsuarioPublico {
+  /** Identificador del usuario en Supabase Auth y en `public.perfiles`. */
+  id: string;
   /** Nombre completo del usuario. */
   nombre: string;
   /** Correo electrónico de la cuenta. */
   email: string;
   /** Fecha de nacimiento en formato `AAAA-MM-DD`. */
   fechaNacimiento: string;
+  /** Rol de la cuenta en la aplicación: `cliente`, `entrenador` o `admin`. */
+  rol: 'cliente' | 'entrenador' | 'admin';
 }
 
 /**
@@ -51,6 +55,33 @@ export interface ServicioAutenticacion {
 
   /** Devuelve el usuario de la sesión activa o `null` si no hay sesión. */
   usuarioActual(): UsuarioPublico | null;
+
+  /**
+   * Indica si la sesión activa pertenece a un administrador.
+   *
+   * Se derivan del `rol` del usuario de la sesión, por lo que se actualizan
+   * automáticamente al iniciar o cerrar sesión.
+   */
+  readonly esAdmin: Signal<boolean>;
+
+  /**
+   * Cambia la contraseña del usuario de la sesión activa.
+   *
+   * @param passwordNueva Nueva contraseña en texto plano.
+   * @throws {ErrorAutenticacion} Si no hay sesión o la operación falla.
+   */
+  cambiarContrasena(passwordNueva: string): Promise<void>;
+
+  /**
+   * Envía un correo de restablecimiento de contraseña a una dirección.
+   *
+   * Acción reservada al administrador para ayudar a otro usuario a recuperar
+   * el acceso. El usuario recibe el correo y establece su nueva contraseña.
+   *
+   * @param email Correo de la cuenta a restablecer.
+   * @throws {ErrorAutenticacion} Si la sesión no es de administrador o falla el envío.
+   */
+  restablecerContrasena(email: string): Promise<void>;
 
   /**
    * Sesión activa como señal reactiva.

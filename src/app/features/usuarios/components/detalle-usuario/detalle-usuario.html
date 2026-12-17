@@ -1,0 +1,292 @@
+<div class="detalle-usuario">
+  <header class="detalle-cabecera">
+    <button
+      (click)="volverLista()"
+      class="boton-volver"
+      type="button">
+      ← Volver a la lista
+    </button>
+
+    <div class="detalle-acciones">
+      @if (modoEdicion()) {
+        <button
+          (click)="guardarEdicion()"
+          [disabled]="carga()"
+          class="boton-guardar"
+          type="button">
+          Guardar cambios
+        </button>
+        <button
+          (click)="cancelarEdicion()"
+          class="boton-cancelar"
+          type="button">
+          Cancelar
+        </button>
+      } @else {
+        <button
+          (click)="toggleEdicion()"
+          class="boton-editar"
+          type="button">
+          Editar perfil
+        </button>
+
+        <button
+          (click)="restablecerContrasena()"
+          [disabled]="carga()"
+          class="boton-restablecer"
+          type="button">
+          Restablecer contraseña
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (carga() && !detalle()) {
+    <div class="detalle-carga">Cargando usuario...</div>
+  } @else if (error()) {
+    <div class="detalle-alerta error">{{ error() }}</div>
+  } @else if (exito()) {
+    <div class="detalle-alerta exito">{{ exito() }}</div>
+  } @else if (detalle()) {
+    <div class="detalle-contenido">
+      <div class="detalle-perfil">
+        <h1 class="detalle-titulo">{{ detalle()!.nombre }}</h1>
+        <p class="detalle-email">{{ detalle()!.email }}</p>
+
+        <div class="detalle-resumen">
+          <span class="chip chip-rol">{{ textoRol(detalle()!.rol) }}</span>
+          <span class="chip chip-plan">{{ detalle()!.plan ?? 'Sin plan' }}</span>
+          <span class="chip chip-cuota">{{ textoCuota(detalle()!.estadoCuota) }}</span>
+        </div>
+      </div>
+
+      <section class="detalle-seccion">
+        <h2 class="detalle-seccion-titulo">Datos personales</h2>
+        <dl class="detalle-lista-datos">
+          @if (modoEdicion()) {
+            <div class="campo-edicion">
+              <label for="edit-nombre">Nombre completo</label>
+              <input
+                id="edit-nombre"
+                type="text"
+                formControlName="nombre"
+                [class.invalido]="invalido('nombre')"
+              />
+              @if (invalido('nombre') && formEdicion.get('nombre')?.touched) {
+                <span class="error-campo">El nombre es obligatorio (mínimo 3 caracteres).</span>
+              }
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-email">Correo electrónico</label>
+              <input
+                id="edit-email"
+                type="email"
+                formControlName="email"
+                [class.invalido]="invalido('email')"
+              />
+              @if (invalido('email') && formEdicion.get('email')?.touched) {
+                <span class="error-campo">Introduce un correo válido.</span>
+              }
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-telefono">Teléfono</label>
+              <input
+                id="edit-telefono"
+                type="tel"
+                formControlName="telefono"
+              />
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-ciudad">Ciudad</label>
+              <input
+                id="edit-ciudad"
+                type="text"
+                formControlName="ciudad"
+              />
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-fecha">Fecha de nacimiento</label>
+              <input
+                id="edit-fecha"
+                type="date"
+                formControlName="fechaNacimiento"
+              />
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-objetivo">Objetivo</label>
+              <input
+                id="edit-objetivo"
+                type="text"
+                formControlName="objetivo"
+              />
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-altura">Altura (cm)</label>
+              <input
+                id="edit-altura"
+                type="number"
+                formControlName="alturaCm"
+              />
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-peso">Peso (kg)</label>
+              <input
+                id="edit-peso"
+                type="number"
+                step="0.1"
+                formControlName="pesoKg"
+              />
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-foto">URL de la foto</label>
+              <input
+                id="edit-foto"
+                type="url"
+                formControlName="fotoUrl"
+              />
+            </div>
+
+            <div class="campo-edicion">
+              <label for="edit-rol">Rol de la cuenta</label>
+              <select id="edit-rol" formControlName="rol">
+                <option value="cliente">Cliente</option>
+                <option value="entrenador">Entrenador</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+          } @else {
+            <div class="dato">
+              <dt>Nombre completo</dt>
+              <dd>{{ detalle()!.nombre }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Correo electrónico</dt>
+              <dd>{{ detalle()!.email }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Rol</dt>
+              <dd>{{ textoRol(detalle()!.rol) }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Teléfono</dt>
+              <dd>{{ detalle()!.telefono ?? '—' }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Ciudad</dt>
+              <dd>{{ detalle()!.ciudad ?? '—' }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Fecha de nacimiento</dt>
+              <dd>{{ detalle()!.fechaNacimiento ?? '—' }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Objetivo</dt>
+              <dd>{{ detalle()!.objetivo ?? '—' }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Altura</dt>
+              <dd>{{ detalle()!.alturaCm ? detalle()!.alturaCm + ' cm' : '—' }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Peso</dt>
+              <dd>{{ detalle()!.pesoKg ? detalle()!.pesoKg + ' kg' : '—' }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Días entrenados</dt>
+              <dd>{{ detalle()!.diasEntrenados }}</dd>
+            </div>
+            <div class="dato">
+              <dt>Horas entrenadas</dt>
+              <dd>{{ detalle()!.horasEntrenadas }}h</dd>
+            </div>
+            <div class="dato">
+              <dt>Última visita</dt>
+              <dd>{{ detalle()!.ultimaVisita ?? '—' }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="detalle-seccion">
+        <h2 class="detalle-seccion-titulo">Membresía y pagos</h2>
+        <dl class="detalle-lista-datos">
+          <div class="dato">
+            <dt>Plan</dt>
+            <dd>{{ detalle()!.plan ?? 'Sin plan asignado' }}</dd>
+          </div>
+          <div class="dato">
+            <dt>Estado de la cuota</dt>
+            <dd>{{ textoCuota(detalle()!.estadoCuota) }}</dd>
+          </div>
+        </dl>
+
+        @if (detalle()!.pagos.length > 0) {
+          <table class="detalle-tabla">
+            <thead>
+              <tr>
+                <th>Importe</th>
+                <td>Estado</td>
+                <td>Método</td>
+                <td>Fecha</td>
+              </tr>
+            </thead>
+            <tbody>
+              @for (pago of detalle()!.pagos; track pago.id) {
+                <tr>
+                  <td>{{ pago.importe }} {{ pago.moneda }}</td>
+                  <td>{{ pago.estado }}</td>
+                  <td>{{ pago.metodo ?? '—' }}</td>
+                  <td>{{ pago.createdAt }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="detalle-vacio">Sin pagos registrados.</p>
+        }
+      </section>
+
+      <section class="detalle-seccion">
+        <h2 class="detalle-seccion-titulo">Clases inscritas</h2>
+        @if (detalle()!.clasesInscritas > 0) {
+          <table class="detalle-tabla">
+            <thead>
+              <tr>
+                <th>Clase</th>
+                <td>Categoría</td>
+                <td>Sesión</td>
+                <td>Estado</td>
+              </tr>
+            </thead>
+            <tbody>
+              @for (clase of detalle()!.clasesInscritasDetalle; track clase.id) {
+                <tr>
+                  <td>{{ clase.nombre }}</td>
+                  <td>{{ clase.categoria }}</td>
+                  <td>{{ clase.inicio }}</td>
+                  <td>{{ clase.estado }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="detalle-vacio">Sin clases inscritas.</p>
+        }
+      </section>
+    </div>
+  }
+
+  <footer class="detalle-pie">
+    <button (click)="volverLista()" class="boton-volver-pie" type="button">
+      Volver a la lista
+    </button>
+  </footer>
+</div>

@@ -1,8 +1,12 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import type { AuthError, User } from '@supabase/supabase-js';
 
 import { supabase } from '../supabase/supabase.client';
-import type { DatosRegistro, ServicioAutenticacion, UsuarioPublico } from './autenticacion.model';
+import type {
+  DatosRegistro,
+  ServicioAutenticacion,
+  UsuarioPublico,
+} from './autenticacion.model';
 import { ErrorAutenticacion } from './autenticacion.model';
 
 /**
@@ -22,8 +26,29 @@ export class AutenticacionSupabase implements ServicioAutenticacion {
   private readonly sesionSignal = signal<UsuarioPublico | null>(null);
   /** Sesión expuesta como señal de solo lectura. */
   readonly sesion = this.sesionSignal.asReadonly();
+  /** Indica si la sesión activa pertenece a un administrador. */
+  readonly esAdmin = computed(() => this.sesionSignal()?.rol === 'admin');
   /** Evita suscribirse dos veces al observador de cambios de sesión. */
   private inicializada = false;
+
+  /**
+   * Lee el rol del perfil público de un usuario de Supabase Auth.
+   *
+   * El rol se almacena en `public.perfiles` (no en los metadatos de Auth),
+   * por lo que hay que consultarlo tras recuperar la sesión.
+   *
+   * @param usuarioId Identificador del usuario en `auth.users`.
+   * @returns Rol del perfil, o `'cliente'` si no se pudo leer.
+   */
+  private async cargarRol(usuarioId: string): Promise<UsuarioPublico['rol']> {
+    const { data, error } = await supabase
+      .from('perfiles')
+      .select('rol')
+      .eq('id', usuarioId)
+      .single();
+    if (error || !data) return 'cliente';
+    return data.rol === 'admin' || data.rol === 'entrenador' ? data.rol : 'cliente';
+  }
 
   /**
    * Precarga la sesión persistida y observa cambios futuros (login, logout,
@@ -38,15 +63,25 @@ export class AutenticacionSupabase implements ServicioAutenticacion {
     try {
       const { data } = await supabase.auth.getSession();
       // Publica el usuario en la señal sincronizada con la interfaz.
-      this.sesionSignal.set(data.session ? aUsuarioPublico(data.session.user) : null);
+      if (data.session) {
+        const rol = await this.cargarRol(data.session.user.id);
+        this.sesionSignal.set(aUsuarioPublico(data.session.user, rol));
+      } else {
+        this.sesionSignal.set(null);
+      }
     } catch {
       // Sin conexión se mantiene la sesión vacía; el guard envía al login.
       this.sesionSignal.set(null);
     }
 
     // Mantiene la señal alineada con los eventos de Auth.
-    supabase.auth.onAuthStateChange((_evento, session) => {
-      this.sesionSignal.set(session ? aUsuarioPublico(session.user) : null);
+    supabase.auth.onAuthStateChange(async (_evento, session) => {
+      if (session) {
+        const rol = await this.cargarRol(session.user.id);
+        this.sesionSignal.set(aUsuarioPublico(session.user, rol));
+      } else {
+        this.sesionSignal.set(null);
+      }
     });
   }
 
@@ -79,7 +114,8 @@ export class AutenticacionSupabase implements ServicioAutenticacion {
     }
 
     // Convierte el usuario de Auth al contrato de la aplicación.
-    const publico = aUsuarioPublico(data.user);
+    const rol = await this.cargarRol(data.user.id);
+    const publico = aUsuarioPublico(data.user, rol);
     // El proyecto exige confirmar el correo: sin sesión no se puede usar /perfil.
     if (!data.session) {
       throw new ErrorAutenticacion(
@@ -111,7 +147,8 @@ export class AutenticacionSupabase implements ServicioAutenticacion {
     }
 
     // Actualiza la señal para que la cabecera refleje la sesión al instante.
-    const publico = aUsuarioPublico(data.user);
+    const rol = await this.cargarRol(data.user.id);
+    const publico = aUsuarioPublico(data.user, rol);
     this.sesionSignal.set(publico);
     return publico;
   }
@@ -125,6 +162,43 @@ export class AutenticacionSupabase implements ServicioAutenticacion {
     this.sesionSignal.set(null);
     // Supabase elimina el token persistido y notifica a otros componentes.
     void supabase.auth.signOut();
+  }
+
+  /**
+   * Cambia la contraseña del usuario de la sesión activa.
+   *
+   * Supabase valida la sesión actual y rehashea la contraseña en el servidor.
+   *
+   * @param passwordNueva Nueva contraseña en texto plano.
+   * @throws {ErrorAutenticacion} Si no hay sesión o la operación falla.
+   */
+  async cambiarContrasena(passwordNueva: string): Promise<void> {
+    const usuario = this.sesionSignal();
+    if (!usuario) {
+      throw new ErrorAutenticacion('ERROR_SERVIDOR', 'No hay una sesión activa.');
+    }
+    const { error } = await supabase.auth.updateUser({ password: passwordNueva });
+    if (error) throw this.mapearError(error);
+  }
+
+  /**
+   * Envía un correo de restablecimiento de contraseña a una dirección.
+   *
+   * Acción de administrador: el usuario destinatario recibe el enlace para
+   * establecer una nueva contraseña, sin que el administrador la conozca.
+   *
+   * @param email Correo de la cuenta a restablecer.
+   * @throws {ErrorAutenticacion} Si la sesión no es de administrador o falla el envío.
+   */
+  async restablecerContrasena(email: string): Promise<void> {
+    if (!this.esAdmin()) {
+      throw new ErrorAutenticacion(
+        'ERROR_SERVIDOR',
+        'Solo un administrador puede restablecer la contraseña de otro usuario.',
+      );
+    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    if (error) throw this.mapearError(error);
   }
 
   /**
@@ -197,9 +271,10 @@ export class AutenticacionSupabase implements ServicioAutenticacion {
  * Extrae los datos públicos de un usuario de Supabase Auth.
  *
  * @param user Usuario devuelto por `getUser()`, `getSession()` o `signUp()`.
- * @returns Nombre, correo y fecha de nacimiento en el formato de la aplicación.
+ * @param rol Rol del perfil público (`cliente`, `entrenador` o `admin`).
+ * @returns Nombre, correo, fecha de nacimiento y rol en el formato de la aplicación.
  */
-function aUsuarioPublico(user: User): UsuarioPublico {
+function aUsuarioPublico(user: User, rol: UsuarioPublico['rol'] = 'cliente'): UsuarioPublico {
   // Los metadatos se envían al registrar; pueden faltar en cuentas antiguas.
   const metadata = user.user_metadata ?? {};
   // Usa el nombre registrado y, si no existe, el primer trozo del correo.
@@ -213,5 +288,11 @@ function aUsuarioPublico(user: User): UsuarioPublico {
   const fechaNacimiento = typeof fechaMetadata === 'string' ? fechaMetadata : '';
 
   // Devuelve únicamente los campos públicos, nunca tokens ni contraseñas.
-  return { nombre, email: user.email ?? '', fechaNacimiento };
+  return {
+    id: user.id,
+    nombre,
+    email: user.email ?? '',
+    fechaNacimiento,
+    rol,
+  };
 }

@@ -1,0 +1,99 @@
+<div class="usuarios-admin">
+  <header class="usuarios-cabecera">
+    <h1>Gestión de usuarios</h1>
+    <p class="usuarios-subtitulo">
+      Administra los perfiles, las membresías y las clases de tus clientes.
+    </p>
+  </header>
+
+  <div class="usuarios-barra">
+    <div class="usuarios-buscar">
+      <label for="buscar-usuarios">Buscar usuario</label>
+      <input
+        id="buscar-usuarios"
+        type="search"
+        placeholder="Nombre o correo electrónico"
+        [value]="busqueda()"
+        (input)="setBusqueda($any($event.target).value)"
+        aria-label="Buscar usuario por nombre o correo"
+      />
+    </div>
+
+    <div class="usuarios-filtro">
+      <label for="filtro-rol">Rol</label>
+      <select id="filtro-rol" [value]="filtroRol()" (change)="setFiltroRol($any($event.target).value)">
+        <option value="todos">Todos</option>
+        <option value="cliente">Cliente</option>
+        <option value="entrenador">Entrenador</option>
+        <option value="admin">Administrador</option>
+      </select>
+    </div>
+
+    <button
+      (click)="cerrarSesion()"
+      class="boton-salir"
+      type="button"
+      title="Cerrar sesión">
+      Salir
+    </button>
+  </div>
+
+  @if (carga()) {
+    <div class="usuarios-carga">Cargando usuarios...</div>
+  } @else if (error()) {
+    <div class="usuarios-error">{{ error() }}</div>
+  } @else {
+    <div class="usuarios-tabla">
+      <table aria-label="Listado de usuarios registrados">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Plan</th>
+            <th>Cuota</th>
+            <th>Clases</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (usuariosFiltrados().length === 0) {
+            <tr>
+              <td colspan="7">No se encontró ningún usuario con esos criterios.</td>
+            </tr>
+          } @else {
+            @for (usuario of usuariosFiltrados(); track usuario.id) {
+              <tr>
+                <td>
+                  <span class="usuario-nombre">{{ usuario.nombre }}</span>
+                </td>
+                <td class="usuario-email">{{ usuario.email }}</td>
+                <td>
+                  <span [class]="etiquetaRol(usuario.rol)" class="etiqueta-rol">
+                    {{ etiquetaRolTexto(usuario.rol) }}
+                  </span>
+                </td>
+                <td>{{ usuario.plan ?? '—' }}</td>
+                <td>
+                  <span [class]="etiquetaCuota(usuario.estadoCuota)">
+                    {{ etiquetaCuotaTexto(usuario.estadoCuota) }}
+                  </span>
+                </td>
+                <td>{{ usuario.clasesInscritas }}</td>
+                <td>
+                  <a [routerLink]="['/admin/usuarios', usuario.id]" class="boton-ver">
+                    Ver detalle
+                  </a>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <footer class="usuarios-pie">
+    <a routerLink="/perfil" class="boton-volver">Volver a mi perfil</a>
+  </footer>
+</div>

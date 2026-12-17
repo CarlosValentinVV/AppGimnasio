@@ -68,6 +68,20 @@
           <span>Mi perfil</span>
         </a>
 
+        @if (esAdmin()) {
+          <!-- Enlace a la gestión de usuarios (solo administradores) -->
+          <a class="boton boton-secundario boton-pequeno enlace-usuarios" routerLink="/admin/usuarios">
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                 viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Gestión de usuarios</span>
+          </a>
+        }
+
         <!-- Botón para cerrar la sesión desde cualquier página -->
         <button
           (click)="cerrarSesion()"
@@ -130,6 +144,11 @@
 
         @if (haySesion()) {
           <a (click)="closeMobileMenu()" class="menu-movil-perfil" routerLink="/perfil">Mi perfil</a>
+          @if (esAdmin()) {
+            <a (click)="closeMobileMenu()" class="menu-movil-perfil" routerLink="/admin/usuarios">
+              Gestión de usuarios
+            </a>
+          }
           <button (click)="cerrarSesion()" class="menu-movil-salir" type="button">Cerrar sesión</button>
         } @else {
           <a (click)="closeMobileMenu()" class="menu-movil-perfil" routerLink="/login">Acceso</a>
