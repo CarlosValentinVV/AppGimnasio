@@ -16,10 +16,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jimnasio.app.domain.model.DatosRegistro
 import com.jimnasio.app.ui.theme.JimnasioTheme
 import com.jimnasio.app.ui.viewmodel.LoginViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 
 @HiltViewModel
@@ -30,7 +30,7 @@ class LoginViewModelHilt @javax.inject.Inject constructor(
 @Composable
 fun LoginScreen(
     onAuthenticated: () -> Unit,
-    viewModel: LoginViewModelHilt = viewModel()
+    viewModel: LoginViewModelHilt = hiltViewModel()
 ) {
     JimnasioTheme {
         Scaffold(
