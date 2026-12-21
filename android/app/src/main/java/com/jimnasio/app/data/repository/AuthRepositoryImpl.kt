@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import retrofit2.Response
+import java.io.IOException
 
 const val PREF_SESSION = "appgimnasio_session"
 const val PREF_ACCESS_TOKEN = "access_token"
@@ -76,7 +77,14 @@ class AuthRepositoryImpl(
                     )
                 )
             )
-            val response: Response<AuthResponse> = api.signUp(request)
+            val response: Response<AuthResponse> = try {
+                api.signUp(request)
+            } catch (e: IOException) {
+                throw ErrorAutenticacion(
+                    CodigoErrorAutenticacion.ERROR_RED,
+                    "Sin conexión con Supabase. Revisa tu red e inténtalo de nuevo."
+                )
+            }
 
             if (!response.isSuccessful || response.body() == null) {
                 val errorBody = response.errorBody()?.string() ?: "Error desconocido"
@@ -128,7 +136,14 @@ class AuthRepositoryImpl(
     override suspend fun iniciarSesion(email: String, password: String): UsuarioPublico {
         return withContext(Dispatchers.IO) {
             val request = SignInRequest(email = email, password = password)
-            val response: Response<AuthResponse> = api.signIn(request)
+            val response: Response<AuthResponse> = try {
+                api.signIn(request)
+            } catch (e: IOException) {
+                throw ErrorAutenticacion(
+                    CodigoErrorAutenticacion.ERROR_RED,
+                    "Sin conexión con Supabase. Revisa tu red e inténtalo de nuevo."
+                )
+            }
 
             if (!response.isSuccessful || response.body() == null) {
                 val errorBody = response.errorBody()?.string() ?: ""
