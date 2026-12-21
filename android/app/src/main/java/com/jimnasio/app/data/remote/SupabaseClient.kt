@@ -6,6 +6,7 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 
 /**
  * URL del proyecto remoto de Supabase (misma que usa la web Angular).
@@ -41,6 +42,11 @@ object SupabaseClient {
         HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BASIC)
 
     private val okHttpClient = OkHttpClient.Builder()
+        // Evita que una petición sin respuesta deje el login cargando indefinidamente.
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .writeTimeout(30, TimeUnit.SECONDS)
+        .callTimeout(45, TimeUnit.SECONDS)
         .addInterceptor(apiKeyInterceptor)
         .addInterceptor(loggingInterceptor)
         .build()
