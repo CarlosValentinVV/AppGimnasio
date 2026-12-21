@@ -15,14 +15,19 @@ class ClasesRepositoryImpl : ClasesRepository {
 
     override suspend fun listarClases(categoria: String?): List<ClaseGym> {
         return withContext(Dispatchers.IO) {
-            val filtroCategoria = if (categoria == null || categoria == "todas") "true" else categoria
-            val response = api.getClases(filtroCategoria, "orden")
+            // RLS ya limita `activa`; el filtro de categoría es opcional y
+            // usa la sintaxis de PostgREST (`categoria=eq.fuerza`).
+            val filtroCategoria = when (categoria) {
+                null, "todas" -> null
+                else -> "eq.$categoria"
+            }
+            val response = api.getClases("eq.true", filtroCategoria, "orden.asc")
 
             if (!response.isSuccessful || response.body() == null) {
                 emptyList()
             } else {
                 val clasesDto = response.body()!!
-                val entrenadoresResponse = api.getEntrenadores("true")
+                val entrenadoresResponse = api.getEntrenadores("eq.true")
                 val entrenadoresMap: Map<String, EntrenadorDto> = if (
                     entrenadoresResponse.isSuccessful && entrenadoresResponse.body() != null
                 ) {

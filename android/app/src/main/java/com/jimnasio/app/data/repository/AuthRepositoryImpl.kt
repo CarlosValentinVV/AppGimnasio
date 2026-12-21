@@ -21,6 +21,7 @@ import retrofit2.Response
 
 const val PREF_SESSION = "appgimnasio_session"
 const val PREF_ACCESS_TOKEN = "access_token"
+const val PREF_USER_ID = "user_id"
 
 class AuthRepositoryImpl(
     private val context: Context
@@ -39,19 +40,20 @@ class AuthRepositoryImpl(
     }
 
     private fun restaurarSesion() {
-        val token = prefs.getString(PREF_ACCESS_TOKEN, null) ?: return
+        prefs.getString(PREF_ACCESS_TOKEN, null) ?: return
         val email = prefs.getString("user_email", null) ?: return
         val nombre = prefs.getString("user_nombre", null) ?: "Usuario"
         val fechaNacimiento = prefs.getString("user_fecha_nacimiento", null) ?: ""
         _sesion.value = UsuarioPublico(nombre = nombre, email = email, fechaNacimiento = fechaNacimiento)
     }
 
-    private fun guardarSesion(usuario: UsuarioPublico, accessToken: String?) {
+    private fun guardarSesion(usuario: UsuarioPublico, accessToken: String, userId: String) {
         val editor = prefs.edit()
         editor.putString("user_email", usuario.email)
         editor.putString("user_nombre", usuario.nombre)
         editor.putString("user_fecha_nacimiento", usuario.fechaNacimiento)
-        accessToken?.let { editor.putString(PREF_ACCESS_TOKEN, it) }
+        editor.putString(PREF_ACCESS_TOKEN, accessToken)
+        editor.putString(PREF_USER_ID, userId)
         editor.apply()
         _sesion.value = usuario
     }
@@ -90,13 +92,19 @@ class AuthRepositoryImpl(
                 "No se ha podido crear la cuenta."
             )
 
-            val accessToken = body.session?.access_token
+            // `/auth/v1/signup` devuelve la sesión dentro de `session` cuando
+            // el correo no exige confirmación; con confirmación no hay sesión.
+            val accessToken = body.access_token ?: body.session?.access_token
+            val userId = user.id ?: throw ErrorAutenticacion(
+                CodigoErrorAutenticacion.ERROR_SERVIDOR,
+                "No se ha podido crear la cuenta."
+            )
             val email = user.email ?: datos.email
             val metadata = user.user_metadata ?: emptyMap()
             val nombreRaw = metadata["nombre"]?.toString()
             val nombre = nombreRaw
                 ?.takeIf { it.isNotBlank() }
-                ?: (email ?: "Usuario").substringAfter('@')
+                ?: email.substringAfter('@')
             val fechaNacimiento = metadata["fecha_nacimiento"]?.toString() ?: ""
 
             val usuario = UsuarioPublico(
@@ -112,7 +120,7 @@ class AuthRepositoryImpl(
                 )
             }
 
-            guardarSesion(usuario, accessToken)
+            guardarSesion(usuario, accessToken, userId)
             usuario
         }
     }
@@ -140,13 +148,23 @@ class AuthRepositoryImpl(
                 "No se ha podido iniciar sesión."
             )
 
-            val accessToken = body.session?.access_token
+            // La respuesta de `/auth/v1/token` es la sesión misma: el token
+            // viene en la raíz, no dentro de `session`.
+            val accessToken = body.access_token ?: body.session?.access_token
+                ?: throw ErrorAutenticacion(
+                    CodigoErrorAutenticacion.ERROR_SERVIDOR,
+                    "No se ha podido iniciar sesión."
+                )
+            val userId = user.id ?: throw ErrorAutenticacion(
+                CodigoErrorAutenticacion.ERROR_SERVIDOR,
+                "No se ha podido iniciar sesión."
+            )
             val emailResuelto = user.email ?: email
             val metadata = user.user_metadata ?: emptyMap()
             val nombreRaw = metadata["nombre"]?.toString()
             val nombre = nombreRaw
                 ?.takeIf { it.isNotBlank() }
-                ?: (emailResuelto ?: "Usuario").substringAfter('@')
+                ?: emailResuelto.substringAfter('@')
             val fechaNacimiento = metadata["fecha_nacimiento"]?.toString() ?: ""
 
             val usuario = UsuarioPublico(
@@ -155,7 +173,7 @@ class AuthRepositoryImpl(
                 fechaNacimiento = fechaNacimiento
             )
 
-            accessToken?.let { guardarSesion(usuario, it) }
+            guardarSesion(usuario, accessToken, userId)
             usuario
         }
     }
@@ -171,4 +189,6 @@ class AuthRepositoryImpl(
     }
 
     override suspend fun accessTokenVigente(): String? = prefs.getString(PREF_ACCESS_TOKEN, null)
+
+    override suspend fun usuarioIdVigente(): String? = prefs.getString(PREF_USER_ID, null)
 }
