@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import com.jimnasio.app.data.remote.SupabaseClient
 import com.jimnasio.app.data.remote.api.SupabaseApi
 import com.jimnasio.app.data.remote.dto.AuthResponse
+import com.jimnasio.app.data.remote.dto.SignUpData
 import com.jimnasio.app.data.remote.dto.SignUpRequest
 import com.jimnasio.app.data.remote.dto.SignInRequest
 import com.jimnasio.app.domain.model.CodigoErrorAutenticacion
@@ -67,14 +68,12 @@ class AuthRepositoryImpl(
     override suspend fun registrar(datos: DatosRegistro): UsuarioPublico {
         return withContext(Dispatchers.IO) {
             val request = SignUpRequest(
-                email = datos.email,
+                email = datos.email.trim(),
                 password = datos.password,
-                options = com.jimnasio.app.data.remote.dto.SignUpOptions(
-                    data = com.jimnasio.app.data.remote.dto.SignUpData(
-                        nombre = datos.nombre,
-                        fecha_nacimiento = datos.fechaNacimiento,
-                        ciudad = "Madrid"
-                    )
+                data = SignUpData(
+                    nombre = datos.nombre.trim(),
+                    fecha_nacimiento = datos.fechaNacimiento.trim(),
+                    ciudad = "Madrid"
                 )
             )
             val response: Response<AuthResponse> = try {
@@ -135,7 +134,7 @@ class AuthRepositoryImpl(
 
     override suspend fun iniciarSesion(email: String, password: String): UsuarioPublico {
         return withContext(Dispatchers.IO) {
-            val request = SignInRequest(email = email, password = password)
+            val request = SignInRequest(email = email.trim(), password = password)
             val response: Response<AuthResponse> = try {
                 api.signIn(request)
             } catch (e: IOException) {
@@ -147,14 +146,24 @@ class AuthRepositoryImpl(
 
             if (!response.isSuccessful || response.body() == null) {
                 val errorBody = response.errorBody()?.string() ?: ""
-                val mensaje = when {
-                    errorBody.contains("invalid login credentials", ignoreCase = true) ->
-                        "Correo o contraseña incorrectos."
-                    errorBody.contains("email not confirmed", ignoreCase = true) ->
-                        "Confirma tu correo electrónico antes de iniciar sesión."
-                    else -> "No se ha podido iniciar sesión. Inténtalo de nuevo."
+                throw when {
+                    errorBody.contains("invalid login credentials", ignoreCase = true) ||
+                        errorBody.contains("invalid_credentials", ignoreCase = true) ->
+                        ErrorAutenticacion(
+                            CodigoErrorAutenticacion.CREDENCIALES_INVALIDAS,
+                            "Correo o contraseña incorrectos."
+                        )
+                    errorBody.contains("email not confirmed", ignoreCase = true) ||
+                        errorBody.contains("email_not_confirmed", ignoreCase = true) ->
+                        ErrorAutenticacion(
+                            CodigoErrorAutenticacion.CORREO_NO_CONFIRMADO,
+                            "Confirma tu correo electrónico antes de iniciar sesión."
+                        )
+                    else -> ErrorAutenticacion(
+                        CodigoErrorAutenticacion.ERROR_SERVIDOR,
+                        "No se ha podido iniciar sesión (HTTP ${response.code()}). Inténtalo de nuevo."
+                    )
                 }
-                throw ErrorAutenticacion(CodigoErrorAutenticacion.CREDENCIALES_INVALIDAS, mensaje)
             }
 
             val body = response.body()!!

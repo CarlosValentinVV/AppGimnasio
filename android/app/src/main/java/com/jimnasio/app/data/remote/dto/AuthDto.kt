@@ -1,12 +1,12 @@
 package com.jimnasio.app.data.remote.dto
 
+/**
+ * Cuerpo de `POST /auth/v1/signup`. La API REST de Supabase Auth espera los
+ * metadatos en `data` en la raíz; `options.data` solo existe en el SDK de JS.
+ */
 data class SignUpRequest(
     val email: String,
     val password: String,
-    val options: SignUpOptions
-)
-
-data class SignUpOptions(
     val data: SignUpData
 )
 

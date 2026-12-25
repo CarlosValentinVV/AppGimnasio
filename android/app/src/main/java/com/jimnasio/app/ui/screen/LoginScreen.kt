@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.jimnasio.app.domain.model.DatosRegistro
 import com.jimnasio.app.ui.theme.JimnasioTheme
@@ -106,7 +107,8 @@ private fun LoginFormulario(viewModel: LoginViewModelHilt) {
             value = password,
             onValueChange = { password = it },
             label = { Text("Contraseña") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            visualTransformation = PasswordVisualTransformation(),
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
         )
@@ -187,7 +189,8 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
             value = password,
             onValueChange = { password = it },
             label = { Text("Contraseña") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            visualTransformation = PasswordVisualTransformation(),
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
         )
@@ -196,7 +199,8 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
             value = confirmarPassword,
             onValueChange = { confirmarPassword = it },
             label = { Text("Repite la contraseña") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            visualTransformation = PasswordVisualTransformation(),
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
         )

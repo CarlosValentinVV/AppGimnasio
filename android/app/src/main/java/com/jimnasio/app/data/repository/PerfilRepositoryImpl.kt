@@ -11,6 +11,8 @@ import com.jimnasio.app.data.remote.dto.VisitaDto
 import com.jimnasio.app.domain.model.*
 import com.jimnasio.app.domain.repository.AuthRepository
 import com.jimnasio.app.domain.repository.PerfilRepository
+import android.util.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import retrofit2.Response
@@ -63,7 +65,7 @@ class PerfilRepositoryImpl(
                 consultar { api.getVisitas(token, filtroUsuario, "entrada_at.desc", 4) }
             val logros = consultar { api.getLogrosUsuario(token, filtroUsuario, "orden.asc") }
             val objetivos =
-                consultar { api.getObjetivoMensual(token, filtroUsuario, anio, mes, 1) }
+                consultar { api.getObjetivoMensual(token, filtroUsuario, "eq.$anio", "eq.$mes", 1) }
 
             var datos = datosBase
             perfiles.firstOrNull()?.let { perfil ->
@@ -84,13 +86,25 @@ class PerfilRepositoryImpl(
     }
 
     /** Ejecuta una consulta de PostgREST y devuelve una lista vacía si falla. */
-    private fun <T> consultar(peticion: () -> Response<List<T>>): List<T> {
+    private suspend fun <T> consultar(peticion: suspend () -> Response<List<T>>): List<T> {
         return try {
             val respuesta = peticion()
-            if (respuesta.isSuccessful) respuesta.body().orEmpty() else emptyList()
+            if (respuesta.isSuccessful) {
+                respuesta.body().orEmpty()
+            } else {
+                Log.w(TAG, "Consulta de perfil rechazada: HTTP ${respuesta.code()}")
+                emptyList()
+            }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
+            Log.w(TAG, "Consulta de perfil fallida", e)
             emptyList()
         }
+    }
+
+    private companion object {
+        const val TAG = "PerfilRepository"
     }
 
     private fun mapPerfilDto(
