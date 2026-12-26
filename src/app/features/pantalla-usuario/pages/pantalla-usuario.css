@@ -14,7 +14,7 @@
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-glow);
+  outline: 3px solid var(--accent-color);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -76,6 +76,7 @@
 }
 
 .tab {
+  min-height: 44px;
   background: none;
   border: none;
   color: var(--tinta-secundaria);
@@ -96,6 +97,10 @@
   background: var(--accent-color);
   color: var(--accent-text);
   font-weight: 600;
+}
+
+[role='tabpanel']:focus {
+  outline: none;
 }
 
 /* ---------- Grid de dos columnas ---------- */

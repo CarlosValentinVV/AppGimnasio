@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { AUTENTICACION } from '../../../core/auth/autenticacion.token';
 import type { ServicioAutenticacion, UsuarioPublico } from '../../../core/auth/autenticacion.model';
@@ -36,7 +37,7 @@ describe('PantallaUsuario', () => {
     // Configura el entorno de pruebas con la pantalla de perfil y una sesión abierta.
     await TestBed.configureTestingModule({
       imports: [PantallaUsuario],
-      providers: [{ provide: AUTENTICACION, useValue: AUTH_FALSA }],
+      providers: [{ provide: AUTENTICACION, useValue: AUTH_FALSA }, provideRouter([])],
     }).compileComponents();
 
     // Fuerza el modo claro antes de cada prueba.

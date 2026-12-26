@@ -5,7 +5,7 @@
   <ul class="lista-datos">
     @for (dato of datos(); track dato.etiqueta) {
       <li class="dato-fila">
-        <span class="dato-icono">
+        <span aria-hidden="true" class="dato-icono">
           @switch (dato.icono) {
             @case ('user') {
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

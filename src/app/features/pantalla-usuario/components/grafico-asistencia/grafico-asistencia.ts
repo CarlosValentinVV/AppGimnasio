@@ -38,4 +38,14 @@ export class GraficoAsistencia {
     // Acumula las visitas de todos los días.
     this.asistencias().reduce((total, dia) => total + dia.visitas, 0),
   );
+
+  /** Descripción textual del gráfico para lectores de pantalla. */
+  readonly descripcion = computed(() => {
+    // Enumera las visitas de cada día para que el lector de pantalla no dependa de las barras.
+    const detalle = this.asistencias()
+      .map((dia) => `${dia.dia}: ${dia.visitas} ${dia.visitas === 1 ? 'entrenamiento' : 'entrenamientos'}`)
+      .join(', ');
+    // Incluye el total al final.
+    return `Asistencia semanal. ${detalle}. Total: ${this.total()} entrenamientos.`;
+  });
 }

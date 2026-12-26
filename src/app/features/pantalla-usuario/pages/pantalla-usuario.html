@@ -1,52 +1,69 @@
-<div class="perfil-fondo">
+<main class="perfil-fondo">
   <div class="perfil-brillo perfil-brillo-1"></div>
   <div class="perfil-brillo perfil-brillo-2"></div>
 
   <div class="contenedor-perfil">
+    <!-- Migas de pan: indican la ubicación dentro del sitio -->
+    <nav aria-label="Migas de pan" class="migas">
+      <ol>
+        <li><a routerLink="/">Inicio</a></li>
+        <li aria-current="page">Mi perfil</li>
+      </ol>
+    </nav>
+
     <!-- Cabecera del perfil: foto, nombre, nivel y porcentaje de objetivo -->
     <app-perfil-cabecera [porcentajeNivel]="porcentajeNivel()" [usuario]="usuario()" />
 
     <!-- Navegación por pestañas: Resumen, Asistencia, Datos personales -->
     <nav aria-label="Secciones del perfil" class="tabs">
-      <button (click)="setPestana('resumen')" [class.activo]="pestanaActiva() === 'resumen'" class="tab"
-              type="button">
+      <button (click)="setPestana('resumen')" [attr.aria-current]="pestanaActiva() === 'resumen' ? 'page' : null"
+              [class.activo]="pestanaActiva() === 'resumen'" aria-controls="panel-resumen" class="tab"
+              id="pestana-resumen" type="button">
         Resumen
       </button>
-      <button (click)="setPestana('asistencia')" [class.activo]="pestanaActiva() === 'asistencia'" class="tab"
-              type="button">
+      <button (click)="setPestana('asistencia')" [attr.aria-current]="pestanaActiva() === 'asistencia' ? 'page' : null"
+              [class.activo]="pestanaActiva() === 'asistencia'" aria-controls="panel-asistencia" class="tab"
+              id="pestana-asistencia" type="button">
         Asistencia
       </button>
-      <button (click)="setPestana('datos')" [class.activo]="pestanaActiva() === 'datos'" class="tab"
-              type="button">
+      <button (click)="setPestana('datos')" [attr.aria-current]="pestanaActiva() === 'datos' ? 'page' : null"
+              [class.activo]="pestanaActiva() === 'datos'" aria-controls="panel-datos" class="tab"
+              id="pestana-datos" type="button">
         Datos personales
       </button>
     </nav>
 
     <!-- Pestaña: Resumen (estadísticas, visitas recientes y logros) -->
     @if (pestanaActiva() === 'resumen') {
-      <app-estadisticas-perfil [estadisticas]="estadisticas()" />
+      <div aria-labelledby="pestana-resumen" id="panel-resumen" role="tabpanel" tabindex="0">
+        <app-estadisticas-perfil [estadisticas]="estadisticas()" />
 
-      <div class="grid-dos-columnas">
-        <app-lista-visitas [visitas]="visitasRecientes()" />
-        <app-lista-logros [logros]="logros()" />
+        <div class="grid-dos-columnas">
+          <app-lista-visitas [visitas]="visitasRecientes()" />
+          <app-lista-logros [logros]="logros()" />
+        </div>
       </div>
     }
 
     <!-- Pestaña: Asistencia (gráfico semanal y anillo de objetivo mensual) -->
     @if (pestanaActiva() === 'asistencia') {
-      <div class="grid-dos-columnas">
-        <app-grafico-asistencia [asistencias]="asistenciasSemana()" />
-        <app-anillo-objetivo [diasMes]="objetivo().diasMes" [meta]="objetivo().meta" />
+      <div aria-labelledby="pestana-asistencia" id="panel-asistencia" role="tabpanel" tabindex="0">
+        <div class="grid-dos-columnas">
+          <app-grafico-asistencia [asistencias]="asistenciasSemana()" />
+          <app-anillo-objetivo [diasMes]="objetivo().diasMes" [meta]="objetivo().meta" />
+        </div>
       </div>
     }
 
     <!-- Pestaña: Datos personales (datos de contacto y tarjeta de membresía) -->
     @if (pestanaActiva() === 'datos') {
-      <div class="grid-dos-columnas">
-        <app-lista-datos [datos]="datosPersonales()" />
-        <app-tarjeta-membresia [membresia]="membresia()" [miembroDesde]="usuario().miembroDesde"
-                               [plan]="usuario().plan" />
+      <div aria-labelledby="pestana-datos" id="panel-datos" role="tabpanel" tabindex="0">
+        <div class="grid-dos-columnas">
+          <app-lista-datos [datos]="datosPersonales()" />
+          <app-tarjeta-membresia [membresia]="membresia()" [miembroDesde]="usuario().miembroDesde"
+                                 [plan]="usuario().plan" />
+        </div>
       </div>
     }
   </div>
-</div>
+</main>

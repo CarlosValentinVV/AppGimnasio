@@ -2,8 +2,10 @@
   <h2 class="titulo-tarjeta">Objetivo mensual</h2>
   <p class="subtitulo-tarjeta">Días entrenados frente a tu meta</p>
 
-  <div class="anillo-envoltorio">
-    <svg class="anillo" viewBox="0 0 120 120">
+  <div class="anillo-envoltorio" role="progressbar" aria-label="Progreso del objetivo mensual"
+       [attr.aria-valuenow]="porcentaje()" aria-valuemin="0" aria-valuemax="100"
+       [attr.aria-valuetext]="porcentaje() + '% completado'">
+    <svg aria-hidden="true" class="anillo" focusable="false" viewBox="0 0 120 120">
       <circle class="anillo-fondo" cx="60" cy="60" r="52" />
       <circle [attr.stroke-dasharray]="circunferencia" [attr.stroke-dashoffset]="circunferencia - (circunferencia * porcentaje()) / 100" class="anillo-progreso" cx="60"
               cy="60"

@@ -1,7 +1,7 @@
 <section class="grid-estadisticas">
   @for (stat of estadisticas(); track stat.id) {
     <article class="tarjeta tarjeta-estadistica">
-      <div class="estadistica-icono">
+      <div aria-hidden="true" class="estadistica-icono">
         @switch (stat.icono) {
           @case ('calendar') {
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

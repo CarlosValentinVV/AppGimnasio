@@ -4,7 +4,7 @@
       @if (usuario().fotoUrl) {
         <img [alt]="'Foto de perfil de ' + usuario().nombre" [src]="usuario().fotoUrl" />
       } @else {
-        <span>{{ usuario().iniciales }}</span>
+        <span aria-hidden="true">{{ usuario().iniciales }}</span>
       }
     </div>
 
@@ -23,8 +23,9 @@
             {{ usuario().puntosNivel }} / {{ usuario().puntosSiguienteNivel }} puntos
           </span>
         </div>
-        <div [attr.aria-valuenow]="porcentajeNivel()" aria-valuemax="100" aria-valuemin="0" class="nivel-barra"
-             role="progressbar">
+        <div [attr.aria-valuenow]="porcentajeNivel()" [attr.aria-valuetext]="porcentajeNivel() + '% completado'"
+             aria-label="Progreso hacia el siguiente nivel" aria-valuemax="100" aria-valuemin="0"
+             class="nivel-barra" role="progressbar">
           <div [style.width.%]="porcentajeNivel()" class="nivel-progreso"></div>
         </div>
       </div>

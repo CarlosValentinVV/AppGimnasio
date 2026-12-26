@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { AUTENTICACION } from '../../../core/auth/autenticacion.token';
 import { ThemeService } from '../../../shared/services/theme.service';
@@ -47,6 +48,7 @@ import type {
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Componentes hijos que usa la plantilla del perfil.
   imports: [
+    RouterLink,
     AnilloObjetivo,
     EstadisticasPerfil,
     GraficoAsistencia,

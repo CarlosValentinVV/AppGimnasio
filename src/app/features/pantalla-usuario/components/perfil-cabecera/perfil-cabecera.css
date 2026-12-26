@@ -58,7 +58,7 @@ h1, p {
 }
 
 .avatar-grande span {
-  background: linear-gradient(135deg, var(--accent-color) 0%, #0ea5e9 100%);
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--gradiente-acento-fin) 100%);
   color: var(--accent-text);
   font-family: var(--fuente-display);
   font-size: 2.75rem;
@@ -146,7 +146,7 @@ h1, p {
 .nivel-progreso {
   height: 100%;
   border-radius: var(--radio-pill);
-  background: linear-gradient(90deg, var(--accent-color), #0ea5e9);
+  background: linear-gradient(90deg, var(--accent-color), var(--gradiente-acento-fin));
   transition: width 0.6s var(--curva-suave);
 }
 
