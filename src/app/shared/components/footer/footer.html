@@ -27,29 +27,29 @@
           acompañan en cada repetición.
         </p>
 
-        <div aria-label="Redes sociales" class="pie-social">
-          <a aria-label="Instagram" href="https://instagram.com" rel="noopener noreferrer" target="_blank">
-            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        <div aria-label="Redes sociales" class="pie-social" role="group">
+          <a aria-label="Instagram (se abre en una pestaña nueva)" href="https://instagram.com" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                  viewBox="0 0 24 24">
               <rect height="20" rx="5" width="20" x="2" y="2" />
               <circle cx="12" cy="12" r="4" />
               <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
             </svg>
           </a>
-          <a aria-label="X" href="https://x.com" rel="noopener noreferrer" target="_blank">
-            <svg fill="currentColor" viewBox="0 0 24 24">
+          <a aria-label="X (se abre en una pestaña nueva)" href="https://x.com" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true" fill="currentColor" focusable="false" viewBox="0 0 24 24">
               <path
                 d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
           </a>
-          <a aria-label="YouTube" href="https://youtube.com" rel="noopener noreferrer" target="_blank">
-            <svg fill="currentColor" viewBox="0 0 24 24">
+          <a aria-label="YouTube (se abre en una pestaña nueva)" href="https://youtube.com" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true" fill="currentColor" focusable="false" viewBox="0 0 24 24">
               <path
                 d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z" />
             </svg>
           </a>
-          <a aria-label="Facebook" href="https://facebook.com" rel="noopener noreferrer" target="_blank">
-            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          <a aria-label="Facebook (se abre en una pestaña nueva)" href="https://facebook.com" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                  viewBox="0 0 24 24">
               <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
             </svg>
@@ -58,7 +58,7 @@
       </div>
 
       <nav aria-label="Enlaces del gimnasio" class="pie-columna">
-        <h3>Gimnasio</h3>
+        <h2>Gimnasio</h2>
         <ul>
           @for (enlace of enlacesGimnasio; track enlace.etiqueta) {
             <li>
@@ -69,7 +69,7 @@
       </nav>
 
       <nav aria-label="Membresías" class="pie-columna">
-        <h3>Membresías</h3>
+        <h2>Membresías</h2>
         <ul>
           @for (enlace of enlacesMembresias; track enlace.etiqueta) {
             <li>
@@ -80,7 +80,7 @@
       </nav>
 
       <div class="pie-columna pie-contacto">
-        <h3>Contacto</h3>
+        <h2>Contacto</h2>
         <ul>
           <li>
             <span aria-hidden="true" class="pie-contacto-icono">
@@ -135,7 +135,7 @@
         <a href="#">Cookies</a>
         <button (click)="volverArriba()" class="pie-arriba" type="button">
           Volver arriba
-          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                viewBox="0 0 24 24">
             <path d="M12 19V5M5 12l7-7 7 7" />
           </svg>

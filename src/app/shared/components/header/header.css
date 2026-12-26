@@ -17,7 +17,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-glow, rgba(37, 99, 235, 0.25));
+  outline: 3px solid var(--accent-color, #2563eb);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -48,6 +48,7 @@ a {
 .marca {
   display: flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.55rem;
   flex-shrink: 0;
   font-family: var(--fuente-display, var(--fuente-base));
@@ -111,6 +112,9 @@ a {
 
 .nav-enlace {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--tinta-secundaria, #475569);
   font-family: var(--fuente-base, sans-serif);
   font-weight: 500;
@@ -118,6 +122,14 @@ a {
   letter-spacing: 0.005em;
   padding: 0.35rem 0;
   transition: color 0.2s ease;
+}
+
+.nav-enlace[aria-current='page'] {
+  color: var(--tinta-principal, #0f172a);
+}
+
+.nav-enlace[aria-current='page']::after {
+  transform: scaleX(1);
 }
 
 .nav-enlace::after {
@@ -155,6 +167,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+  min-height: 44px;
   font-family: var(--fuente-base, sans-serif);
   font-weight: 600;
   font-size: 0.82rem;
@@ -195,6 +208,11 @@ a {
   transform: translateY(-1px);
 }
 
+.boton-secundario[aria-current='page'] {
+  border-color: var(--accent-color, #2563eb);
+  color: var(--accent-color, #2563eb);
+}
+
 .boton-pequeno {
   padding: 0.45rem 0.95rem;
   font-size: 0.8rem;
@@ -204,8 +222,8 @@ a {
   background: transparent;
   border: none;
   color: var(--tinta-principal, #0f172a);
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radio-pill, 9999px);
   display: flex;
   align-items: center;
@@ -235,6 +253,10 @@ a {
 
 .menu-hamburguesa {
   display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   background: none;
   border: none;
   color: var(--tinta-principal, #0f172a);
@@ -281,11 +303,19 @@ a {
 }
 
 .menu-movil nav a:not(.boton) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--fuente-base, sans-serif);
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--tinta-principal, #0f172a);
+}
+
+.menu-movil nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .menu-movil nav a:not(.boton):hover {
@@ -297,6 +327,9 @@ a {
 }
 
 .menu-movil-salir {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   background: none;
   border: none;
   padding: 0;
@@ -327,6 +360,8 @@ a {
 }
 
 .filtro-btn {
+  min-height: 44px;
+  min-width: 44px;
   background: var(--bg-card, #ffffff);
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
   color: var(--tinta-secundaria, #475569);
@@ -352,7 +387,7 @@ a {
   }
 
   .menu-hamburguesa {
-    display: block;
+    display: inline-flex;
   }
 }
 

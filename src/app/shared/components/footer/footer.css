@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-h3,
+h2,
 p,
 ul {
   margin: 0;
@@ -29,7 +29,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-glow, rgba(37, 99, 235, 0.25));
+  outline: 3px solid var(--accent-color, #2563eb);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -53,6 +53,7 @@ a {
 .pie-marca {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.55rem;
   font-family: var(--fuente-display, var(--fuente-base));
   font-weight: 700;
@@ -138,7 +139,7 @@ a {
 
 /* ---------- Columnas ---------- */
 
-.pie-columna h3 {
+.pie-columna h2 {
   font-family: var(--fuente-base, sans-serif);
   font-size: 0.78rem;
   font-weight: 600;
@@ -150,10 +151,13 @@ a {
 .pie-columna ul {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.1rem;
 }
 
 .pie-columna li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.85rem;
   color: var(--tinta-secundaria, #475569);
   transition: color 0.2s ease;
@@ -212,10 +216,13 @@ a {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
 }
 
 .pie-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.78rem;
   color: var(--tinta-muted, #64748b);
   transition: color 0.2s ease;
@@ -230,6 +237,7 @@ a {
 .pie-arriba {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.35rem;
   background: none;
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));

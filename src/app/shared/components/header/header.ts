@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { AUTENTICACION } from '../../../core/auth/autenticacion.token';
 import { ThemeService } from '../../services/theme.service';
@@ -31,7 +31,7 @@ interface EnlaceNavegacion {
   // Optimiza el renderizado comprobando cambios solo cuando se notifican.
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Directiva necesaria para los enlaces del router.
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   // Plantilla HTML de la cabecera.
   templateUrl: './header.html',
   // Hoja de estilos de la cabecera.
