@@ -15,7 +15,7 @@
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-glow);
+  outline: 3px solid var(--accent-color);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -112,7 +112,7 @@
 .acceso__panel-texto {
   max-width: 44ch;
   margin: 1.5rem 0 0;
-  color: rgba(248, 250, 252, 0.76);
+  color: rgba(248, 250, 252, 0.92);
   font-size: 1.05rem;
   line-height: 1.6;
 }
@@ -163,7 +163,7 @@
 .acceso__dato span {
   display: block;
   margin-top: 0.35rem;
-  color: rgba(248, 250, 252, 0.62);
+  color: rgba(248, 250, 252, 0.9);
   font-size: 0.78rem;
 }
 
@@ -257,6 +257,7 @@
 
 .acceso__pestaña {
   flex: 1;
+  min-height: 44px;
   padding: 0.55rem 0.9rem;
   background: none;
   border: none;
@@ -301,6 +302,7 @@
 
 .acceso__campo {
   width: 100%;
+  min-height: 44px;
   padding: 0.8rem 1rem;
   background: var(--bg-secundario);
   border: 1px solid var(--border-color);
@@ -319,7 +321,8 @@
 }
 
 .acceso__campo:focus {
-  outline: none;
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
   border-color: var(--accent-color);
   box-shadow: 0 0 0 3px var(--accent-suave);
 }
@@ -339,6 +342,16 @@
   color: var(--tinta-muted);
 }
 
+.acceso__ayuda a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.acceso__ayuda--obligatorios {
+  margin-bottom: 0.25rem;
+}
+
 .acceso__error {
   margin: 0;
   font-size: 0.78rem;
@@ -353,9 +366,17 @@
 
 .acceso__enlace-secundario {
   align-self: flex-start;
-  margin-top: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0;
+  background: none;
+  border: none;
+  font-family: inherit;
   font-size: 0.8rem;
   color: var(--tinta-muted);
+  text-align: left;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -367,7 +388,7 @@
 }
 
 .acceso__enlace-secundario:focus-visible {
-  outline: 3px solid var(--accent-glow);
+  outline: 3px solid var(--accent-color);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -378,6 +399,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   margin-top: 1.35rem;
   padding: 0.8rem 1.5rem;
   background: var(--accent-color);

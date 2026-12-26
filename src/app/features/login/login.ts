@@ -95,6 +95,8 @@ export class Login {
   enviando = false;
   /** Mensaje de error mostrado al usuario, o `null` si no hay ninguno. */
   error: string | null = null;
+  /** Indica si está visible la ayuda para recuperar la contraseña. */
+  ayudaRecuperacionVisible = false;
   /** Formulario reactivo de inicio de sesión (correo y contraseña). */
   readonly loginForm = this.fb.nonNullable.group({
     // Correo obligatorio con formato válido.
@@ -153,6 +155,14 @@ export class Login {
     const [anio, mes, dia] = fecha.split('-');
     // Reordena las partes al formato habitual en España.
     return `${dia}/${mes}/${anio}`;
+  }
+
+  /** Muestra u oculta la ayuda para restablecer la contraseña. */
+  alternarAyudaRecuperacion(): void {
+    // Invierte la visibilidad del mensaje de ayuda.
+    this.ayudaRecuperacionVisible = !this.ayudaRecuperacionVisible;
+    // Avisa a Angular de que la vista ha cambiado (necesario con OnPush).
+    this.cdr.markForCheck();
   }
 
   /** Alterna entre la pestaña de inicio de sesión y la de registro. */

@@ -62,7 +62,7 @@
     <!-- Vista de sesión iniciada -->
     <section class="acceso__sesion" *ngIf="usuarioActivo; else formularios">
       <p class="acceso__insignia">Sesión iniciada</p>
-      <h1 class="acceso__titulo">Hola, {{ usuarioActivo.nombre }}</h1>
+      <h2 class="acceso__titulo">Hola, {{ usuarioActivo.nombre }}</h2>
       <p class="acceso__texto">
         Has accedido con <strong>{{ usuarioActivo.email }}</strong>.
       </p>
@@ -79,6 +79,7 @@
       <div aria-label="Iniciar sesión o registrarse" class="acceso__pestañas" role="tablist">
         <button
           type="button"
+          aria-controls="panel-login"
           [attr.aria-selected]="modo === 'login'"
           id="pestana-login"
           role="tab"
@@ -89,6 +90,7 @@
         </button>
         <button
           type="button"
+          aria-controls="panel-registro"
           [attr.aria-selected]="modo === 'registro'"
           id="pestana-registro"
           role="tab"
@@ -111,6 +113,8 @@
         (ngSubmit)="iniciarSesion()"
         novalidate>
 
+        <p class="acceso__ayuda acceso__ayuda--obligatorios">Todos los campos son obligatorios.</p>
+
         <label class="acceso__etiqueta" for="login-email">Correo electrónico</label>
         <input
           class="acceso__campo"
@@ -122,7 +126,8 @@
           [attr.aria-invalid]="loginInvalido('email')"
           aria-describedby="login-email-error"
           aria-required="true"
-          autocomplete="username">
+          autocomplete="username"
+          required>
         <p *ngIf="loginInvalido('email')" class="acceso__error" id="login-email-error" role="alert">
           Introduce un correo válido.
         </p>
@@ -138,12 +143,27 @@
           [attr.aria-invalid]="loginInvalido('password')"
           aria-describedby="login-password-error"
           aria-required="true"
-          autocomplete="current-password">
+          autocomplete="current-password"
+          required>
         <p *ngIf="loginInvalido('password')" class="acceso__error" id="login-password-error" role="alert">
           Escribe tu contraseña.
         </p>
 
-        <a class="acceso__enlace-secundario" href="#" aria-label="Restablecer contraseña">¿Has olvidado tu contraseña?</a>
+        <button
+          (click)="alternarAyudaRecuperacion()"
+          [attr.aria-expanded]="ayudaRecuperacionVisible"
+          aria-controls="login-ayuda-recuperacion"
+          class="acceso__enlace-secundario"
+          type="button">
+          ¿Has olvidado tu contraseña?
+        </button>
+        @if (ayudaRecuperacionVisible) {
+          <p class="acceso__ayuda" id="login-ayuda-recuperacion" role="status">
+            Para restablecer tu contraseña, escríbenos a
+            <a href="mailto:hola@jimnasio.es?subject=Restablecer%20contrase%C3%B1a">hola@jimnasio.es</a>
+            desde tu correo de registro.
+          </p>
+        }
         <p class="acceso__error acceso__error--general" role="alert" *ngIf="error">{{ error }}</p>
 
         <button [attr.aria-busy]="enviando" [disabled]="enviando" class="acceso__boton" type="submit">
@@ -163,6 +183,8 @@
         (ngSubmit)="registrar()"
         novalidate>
 
+        <p class="acceso__ayuda acceso__ayuda--obligatorios">Todos los campos son obligatorios.</p>
+
         <label class="acceso__etiqueta" for="registro-nombre">Nombre completo</label>
         <input
           class="acceso__campo"
@@ -174,7 +196,8 @@
           [attr.aria-invalid]="invalido('nombre')"
           aria-describedby="registro-nombre-error"
           aria-required="true"
-          autocomplete="name">
+          autocomplete="name"
+          required>
         <p *ngIf="invalido('nombre')" class="acceso__error" id="registro-nombre-error" role="alert">
           Escribe tu nombre (mínimo 3 caracteres).
         </p>
@@ -190,7 +213,8 @@
           [attr.aria-invalid]="invalido('email')"
           aria-describedby="registro-email-error"
           aria-required="true"
-          autocomplete="email">
+          autocomplete="email"
+          required>
         <p *ngIf="invalido('email')" class="acceso__error" id="registro-email-error" role="alert">
           Introduce un correo válido, por ejemplo tucorreo@ejemplo.com.
         </p>
@@ -206,7 +230,8 @@
           [attr.aria-invalid]="invalido('confirmarEmail') || noCoinciden('emailsDistintos', 'confirmarEmail')"
           aria-describedby="registro-email-confirmar-error registro-emails-no-coinciden"
           aria-required="true"
-          autocomplete="off">
+          autocomplete="off"
+          required>
         <p *ngIf="invalido('confirmarEmail')" class="acceso__error" id="registro-email-confirmar-error" role="alert">
           Repite tu correo electrónico.
         </p>
@@ -226,7 +251,8 @@
           [attr.aria-invalid]="invalido('fechaNacimiento')"
           aria-describedby="registro-nacimiento-error"
           aria-required="true"
-          autocomplete="bday">
+          autocomplete="bday"
+          required>
         <p *ngIf="invalido('fechaNacimiento')" class="acceso__error" id="registro-nacimiento-error" role="alert">
           Indica una fecha de nacimiento válida (no puede ser futura).
         </p>
@@ -242,7 +268,8 @@
           [attr.aria-invalid]="invalido('password')"
           aria-describedby="registro-password-ayuda registro-password-error"
           aria-required="true"
-          autocomplete="new-password">
+          autocomplete="new-password"
+          required>
         <p class="acceso__ayuda" id="registro-password-ayuda">Mínimo 8 caracteres.</p>
         <p *ngIf="invalido('password')" class="acceso__error" id="registro-password-error" role="alert">
           La contraseña debe tener al menos 8 caracteres.
@@ -259,7 +286,8 @@
           [attr.aria-invalid]="invalido('confirmarPassword') || noCoinciden('passwordsDistintas', 'confirmarPassword')"
           aria-describedby="registro-password-confirmar-error registro-passwords-no-coinciden"
           aria-required="true"
-          autocomplete="new-password">
+          autocomplete="new-password"
+          required>
         <p *ngIf="invalido('confirmarPassword')" class="acceso__error" id="registro-password-confirmar-error"
            role="alert">
           Repite tu contraseña.
