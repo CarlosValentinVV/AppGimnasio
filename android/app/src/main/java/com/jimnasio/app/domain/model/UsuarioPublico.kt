@@ -29,6 +29,7 @@ object CodigoErrorAutenticacion {
     const val ENTORNO_NO_SEGURO = "ENTORNO_NO_SEGURO"
     const val CORREO_NO_CONFIRMADO = "CORREO_NO_CONFIRMADO"
     const val ERROR_SERVIDOR = "ERROR_SERVIDOR"
+    const val ERROR_RED = "ERROR_RED"
 }
 
 /**

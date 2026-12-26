@@ -1,0 +1,8 @@
+# Hallazgos de gitleaks revisados y aceptados (formato: commit:archivo:regla:linea).
+#
+# Clave publicable (anon, prefijo `sb_publishable_`) de Supabase que quedo en el
+# historial de git. No es un secreto: esta disenada para distribuirse en clientes
+# (la web Angular tambien la publica) y solo permite lo que autorizan las politicas
+# RLS. El hallazgo es de la regla generica `generic-api-key` sobre el commit inicial
+# del port Android; se ignora por fingerprint para mantener el historial intacto.
+6a6c4573795f73eb6cd2ab02dcd7d2790c834cc9:android/app/src/main/java/com/jimnasio/app/data/remote/SupabaseClient.kt:generic-api-key:18

@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -15,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.jimnasio.app.domain.model.DatosRegistro
 import com.jimnasio.app.ui.theme.JimnasioTheme
@@ -32,6 +35,14 @@ fun LoginScreen(
     onAuthenticated: () -> Unit,
     viewModel: LoginViewModelHilt = hiltViewModel()
 ) {
+    val modoRegistro by viewModel.modoRegistro.collectAsState()
+    val autenticado by viewModel.autenticado.collectAsState()
+
+    // Antes `onAuthenticated` nunca se llamaba: tras entrar seguía en el login.
+    LaunchedEffect(autenticado) {
+        if (autenticado) onAuthenticated()
+    }
+
     JimnasioTheme {
         Scaffold(
             topBar = {
@@ -45,22 +56,22 @@ fun LoginScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = if (viewModel.modoRegistro) "Crear cuenta" else "Iniciar sesión",
+                        text = if (modoRegistro) "Crear cuenta" else "Iniciar sesión",
                         style = MaterialTheme.typography.displayMedium,
                         modifier = Modifier.padding(bottom = 24.dp)
                     )
 
-                    if (viewModel.modoRegistro) {
+                    if (modoRegistro) {
                         RegistroFormulario(viewModel = viewModel)
                     } else {
                         LoginFormulario(viewModel = viewModel)
                     }
 
                     TextButton(
-                        onClick = { viewModel.setModoRegistro(!viewModel.modoRegistro) }
+                        onClick = { viewModel.setModoRegistro(!modoRegistro) }
                     ) {
                         Text(
-                            text = if (viewModel.modoRegistro)
+                            text = if (modoRegistro)
                                 "Ya tengo cuenta. Iniciar sesión"
                             else "¿No tienes cuenta? Regístrate"
                         )
@@ -75,12 +86,12 @@ fun LoginScreen(
 private fun LoginFormulario(viewModel: LoginViewModelHilt) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    val cargando = viewModel.cargando
-    val error = viewModel.error
+    val cargando by viewModel.cargando.collectAsState()
+    val error by viewModel.error.collectAsState()
 
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (error != null) {
-            Text(text = error, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(bottom = 16.dp))
+        error?.let { mensaje ->
+            Text(text = mensaje, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(bottom = 16.dp))
         }
 
         OutlinedTextField(
@@ -96,7 +107,8 @@ private fun LoginFormulario(viewModel: LoginViewModelHilt) {
             value = password,
             onValueChange = { password = it },
             label = { Text("Contraseña") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            visualTransformation = PasswordVisualTransformation(),
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
         )
@@ -107,7 +119,15 @@ private fun LoginFormulario(viewModel: LoginViewModelHilt) {
             modifier = Modifier.fillMaxWidth()
         ) {
             if (cargando) {
-                CircularProgressIndicator()
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        strokeWidth = 2.dp
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Entrando...")
+                }
             } else {
                 Text("Entrar")
             }
@@ -123,12 +143,12 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
     var fechaNacimiento by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmarPassword by remember { mutableStateOf("") }
-    val cargando = viewModel.cargando
-    val error = viewModel.error
+    val cargando by viewModel.cargando.collectAsState()
+    val error by viewModel.error.collectAsState()
 
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (error != null) {
-            Text(text = error, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(bottom = 16.dp))
+        error?.let { mensaje ->
+            Text(text = mensaje, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(bottom = 16.dp))
         }
 
         OutlinedTextField(
@@ -169,7 +189,8 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
             value = password,
             onValueChange = { password = it },
             label = { Text("Contraseña") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            visualTransformation = PasswordVisualTransformation(),
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
         )
@@ -178,7 +199,8 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
             value = confirmarPassword,
             onValueChange = { confirmarPassword = it },
             label = { Text("Repite la contraseña") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            visualTransformation = PasswordVisualTransformation(),
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
         )
@@ -196,7 +218,15 @@ private fun RegistroFormulario(viewModel: LoginViewModelHilt) {
             modifier = Modifier.fillMaxWidth()
         ) {
             if (cargando) {
-                CircularProgressIndicator()
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        strokeWidth = 2.dp
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Creando cuenta...")
+                }
             } else {
                 Text("Crear cuenta")
             }

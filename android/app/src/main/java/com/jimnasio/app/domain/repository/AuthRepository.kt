@@ -27,4 +27,7 @@ interface AuthRepository {
 
     /** Token de acceso vigente para peticiones autenticadas a Supabase. */
     suspend fun accessTokenVigente(): String?
+
+    /** Identificador UUID del usuario de Auth, clave de `public.perfiles`. */
+    suspend fun usuarioIdVigente(): String?
 }
