@@ -22,13 +22,13 @@ export const routes: Routes = [
   // Ruta raíz: redirige a la página de inicio.
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   // Página de inicio.
-  { path: 'home', component: HomeComponent },
+  { path: 'home', component: HomeComponent, title: 'Jimnasio — Gimnasio de alto rendimiento en Madrid' },
   // Buscador de clases dirigidas.
-  { path: 'clases', component: BuscadorClases },
+  { path: 'clases', component: BuscadorClases, title: 'Clases dirigidas — Jimnasio' },
   // Perfil del usuario autenticado; sin sesión se redirige al acceso.
-  { path: 'perfil', component: PantallaUsuario, canActivate: [sesionGuard] },
+  { path: 'perfil', component: PantallaUsuario, canActivate: [sesionGuard], title: 'Mi perfil — Jimnasio' },
   // Acceso y registro de usuarios.
-  { path: 'login', component: Login },
+  { path: 'login', component: Login, title: 'Acceso y registro — Jimnasio' },
   // Ruta comodín: cualquier URL desconocida vuelve al inicio.
   { path: '**', redirectTo: 'home' }
 ];

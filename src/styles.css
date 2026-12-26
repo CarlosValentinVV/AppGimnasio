@@ -43,11 +43,12 @@
   /* Estados */
   --error-color: #b3261e;
   --error-suave: rgba(179, 38, 30, 0.15);
-  --exito-color: #16a34a;
-  --aviso-color: #f59e0b;
+  --exito-color: #15803d;
+  --aviso-color: #b45309;
 
   /* Decoración */
-  --banner-fondo: linear-gradient(120deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
+  --banner-fondo: linear-gradient(120deg, #1e3a8a 0%, #1d4ed8 55%, #075985 100%);
+  --gradiente-acento-fin: #1d4ed8;
   --sombra-tarjeta: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -24px rgba(15, 23, 42, 0.28);
   --sombra-flotante: 0 24px 70px -32px rgba(15, 23, 42, 0.35);
   --brillo-hero-1: rgba(37, 99, 235, 0.1);
@@ -107,6 +108,7 @@
 
   /* Decoración */
   --banner-fondo: linear-gradient(120deg, rgba(204, 255, 0, 0.12) 0%, rgba(9, 13, 22, 0.9) 60%), #0f172a;
+  --gradiente-acento-fin: #38bdf8;
   --sombra-tarjeta: 0 1px 2px rgba(0, 0, 0, 0.35), 0 24px 50px -28px rgba(0, 0, 0, 0.85);
   --sombra-flotante: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
   --brillo-hero-1: rgba(204, 255, 0, 0.12);
@@ -151,9 +153,64 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-glow);
+  outline: 3px solid var(--accent-color);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Contenido solo para lectores de pantalla (mantiene el texto fuera de la vista). */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Migas de pan reutilizables en las páginas interiores. */
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--tinta-muted);
+}
+
+.migas li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.migas li + li::before {
+  content: '/';
+  color: var(--tinta-muted);
+}
+
+.migas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tinta-secundaria);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.migas a:hover {
+  color: var(--accent-color);
+}
+
+.migas [aria-current='page'] {
+  font-weight: 600;
+  color: var(--tinta-principal);
 }
 
 /*
@@ -242,7 +299,7 @@ body {
  */
 
 .texto-gradiente {
-  background: linear-gradient(120deg, var(--accent-color) 10%, #38bdf8 90%);
+  background: linear-gradient(120deg, var(--accent-color) 10%, var(--gradiente-acento-fin) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

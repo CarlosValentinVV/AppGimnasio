@@ -21,6 +21,10 @@
   display: block;
 }
 
+.app-contenido:focus {
+  outline: none;
+}
+
 /* Enlaces de salto: oculto visualmente hasta que recibe el foco (teclado). */
 .saltar-contenido {
   position: absolute;
