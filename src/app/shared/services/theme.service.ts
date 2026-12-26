@@ -40,8 +40,11 @@ export class ThemeService {
   /** Señal de solo lectura que expone el estado actual del tema. */
   readonly isDarkMode = this.darkMode.asReadonly();
 
-  /** Media query que detecta el modo oscuro del sistema. */
-  private readonly prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  /** Media query que detecta el modo oscuro del sistema (si el entorno lo soporta). */
+  private readonly prefersDark =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)')
+      : null;
 
   /** Meta etiqueta que controla el color de la barra del navegador (móvil). */
   private readonly themeColorMeta = this.document.querySelector<HTMLMetaElement>(
@@ -58,7 +61,7 @@ export class ThemeService {
       this.darkMode.set(false);
     } else {
       // Sin elección del usuario: sigue la preferencia del sistema.
-      this.darkMode.set(this.prefersDark.matches);
+      this.darkMode.set(this.prefersDark?.matches ?? false);
     }
 
     // 2. Refleja cada cambio de tema en <html>, fuera de la encapsulación Angular.
@@ -76,7 +79,7 @@ export class ThemeService {
 
     // 3. Escucha los cambios de preferencia del sistema solo si el usuario no
     //    ha elegido un tema explícito (mantiene su decisión por encima del SO).
-    this.prefersDark.addEventListener('change', (event) => {
+    this.prefersDark?.addEventListener('change', (event) => {
       const temaGuardado = this.leerTemaGuardado();
       if (temaGuardado !== 'sistema' && temaGuardado !== null) {
         return; // El usuario ya eligió, no se sobrescribe con el sistema.
@@ -154,6 +157,6 @@ export class ThemeService {
    */
   usarSistema(): void {
     this.guardarTema('sistema');
-    this.darkMode.set(this.prefersDark.matches);
+    this.darkMode.set(this.prefersDark?.matches ?? false);
   }
 }
