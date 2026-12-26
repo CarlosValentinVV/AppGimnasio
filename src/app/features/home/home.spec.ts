@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { ThemeService } from '../../shared/services/theme.service';
 import { HomeComponent } from './home';
@@ -12,6 +13,7 @@ describe('HomeComponent', () => {
     // Configura el entorno de pruebas con la página de inicio.
     await TestBed.configureTestingModule({
       imports: [HomeComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     // Fuerza el modo claro antes de cada prueba.

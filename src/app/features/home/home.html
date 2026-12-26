@@ -24,7 +24,7 @@
         <div class="acciones">
           <a class="boton boton-primario boton-grande" href="#planes">
             <span>Empezar la semana gratis</span>
-            <svg class="flecha-icono" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="flecha-icono" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
@@ -122,10 +122,11 @@
         </div>
       </div>
 
-      <div class="filtros-categorias reveal reveal-up delay-1">
+      <div aria-label="Filtrar clases por categoría" class="filtros-categorias reveal reveal-up delay-1" role="group">
         <button
           type="button"
           (click)="setCategory('todas')"
+          [attr.aria-pressed]="selectedCategory() === 'todas'"
           [class.activo]="selectedCategory() === 'todas'"
           class="filtro-btn"
         >
@@ -134,6 +135,7 @@
         <button
           type="button"
           (click)="setCategory('fuerza')"
+          [attr.aria-pressed]="selectedCategory() === 'fuerza'"
           [class.activo]="selectedCategory() === 'fuerza'"
           class="filtro-btn"
         >
@@ -142,6 +144,7 @@
         <button
           type="button"
           (click)="setCategory('cardio')"
+          [attr.aria-pressed]="selectedCategory() === 'cardio'"
           [class.activo]="selectedCategory() === 'cardio'"
           class="filtro-btn"
         >
@@ -150,12 +153,16 @@
         <button
           type="button"
           (click)="setCategory('mente')"
+          [attr.aria-pressed]="selectedCategory() === 'mente'"
           [class.activo]="selectedCategory() === 'mente'"
           class="filtro-btn"
         >
           Mente & Cuerpo
         </button>
       </div>
+      <p aria-live="polite" class="visualmente-oculto">
+        {{ filteredClasses().length }} {{ filteredClasses().length === 1 ? 'clase mostrada' : 'clases mostradas' }}
+      </p>
 
       <div class="grid-clases">
         @for (item of filteredClasses(); track item.id; let idx = $index) {
@@ -195,10 +202,11 @@
           Comienza hoy con 7 días gratis y cambia o cancela en cualquier momento con total libertad.
         </p>
 
-        <div class="selector-facturacion">
+        <div aria-label="Periodicidad de facturación" class="selector-facturacion" role="group">
           <button
             type="button"
             (click)="setBillingCycle('mensual')"
+            [attr.aria-pressed]="billingCycle() === 'mensual'"
             [class.activo]="billingCycle() === 'mensual'"
             class="toggle-facturacion"
           >
@@ -207,6 +215,7 @@
           <button
             type="button"
             (click)="setBillingCycle('anual')"
+            [attr.aria-pressed]="billingCycle() === 'anual'"
             [class.activo]="billingCycle() === 'anual'"
             class="toggle-facturacion"
           >
@@ -233,14 +242,14 @@
             </div>
             <ul class="plan-caracteristicas">
               @for (feat of plan.features; track feat) {
-                <li><span class="check">✓</span> {{ feat }}</li>
+                <li><span aria-hidden="true" class="check">✓</span><span class="visualmente-oculto">Incluido: </span>{{ feat }}</li>
               }
               @for (feat of plan.inactives; track feat) {
-                <li class="inactivo"><span class="check">✕</span> {{ feat }}</li>
+                <li class="inactivo"><span aria-hidden="true" class="check">✕</span><span class="visualmente-oculto">No incluido: </span>{{ feat }}</li>
               }
             </ul>
             <a [class.boton-primario]="plan.popular" [class.boton-secundario]="!plan.popular" class="boton boton-full"
-               href="#">
+               routerLink="/login">
               {{ plan.popular ? 'Empezar la semana gratis' : 'Empezar 7 Días Gratis' }}
             </a>
           </div>
@@ -268,12 +277,13 @@
                 <span>★</span>
               }
             </div>
+            <span class="visualmente-oculto">Valoración: 5 de 5 estrellas.</span>
             <p class="testimonio-texto">"{{ t.text }}"</p>
             <div class="testimonio-logro">
               <span>Logro: {{ t.achievement }}</span>
             </div>
             <div class="testimonio-autor">
-              <div class="avatar" aria-label="Avatar de {{ t.name }}">{{ t.avatar }}</div>
+              <div aria-hidden="true" class="avatar">{{ t.avatar }}</div>
               <div>
                 <strong class="autor-nombre">{{ t.name }}</strong>
                 <span class="autor-rol">{{ t.role }}</span>
@@ -296,12 +306,18 @@
       <div class="faq-lista">
         @for (faq of data().faqs; track faq.question; let i = $index) {
           <div [class.abierto]="openFaqIndex() === i" class="faq-item reveal reveal-up">
-            <button (click)="toggleFaq(i)" class="faq-pregunta" type="button">
+            <button
+              (click)="toggleFaq(i)"
+              [attr.aria-controls]="'faq-respuesta-' + i"
+              [attr.aria-expanded]="openFaqIndex() === i"
+              class="faq-pregunta"
+              type="button"
+            >
               <span>{{ faq.question }}</span>
-              <span class="faq-icono">{{ openFaqIndex() === i ? '−' : '+' }}</span>
+              <span aria-hidden="true" class="faq-icono">{{ openFaqIndex() === i ? '−' : '+' }}</span>
             </button>
             @if (openFaqIndex() === i) {
-              <div class="faq-respuesta">
+              <div [id]="'faq-respuesta-' + i" class="faq-respuesta">
                 <p>{{ faq.answer }}</p>
               </div>
             }
