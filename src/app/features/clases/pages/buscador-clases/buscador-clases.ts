@@ -144,6 +144,19 @@ export class BuscadorClases {
   }
 
   /**
+   * Devuelve la etiqueta legible de un criterio de ordenación.
+   * @param orden Criterio interno.
+   */
+  etiquetaOrden(orden: OrdenClases): string {
+    const etiquetas: Record<OrdenClases, string> = {
+      relevancia: 'Relevancia',
+      nombre: 'Nombre (A-Z)',
+      plazas: 'Más plazas disponibles',
+    };
+    return etiquetas[orden];
+  }
+
+  /**
    * Normaliza texto para comparaciones de búsqueda.
    * @param valor Texto a normalizar.
    */

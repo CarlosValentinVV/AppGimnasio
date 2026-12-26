@@ -4,6 +4,12 @@
     <div class="clases-hero__brillo clases-hero__brillo--1"></div>
     <div class="clases-hero__brillo clases-hero__brillo--2"></div>
     <div class="contenedor clases-hero__contenido">
+      <nav aria-label="Migas de pan" class="migas">
+        <ol>
+          <li><a routerLink="/">Inicio</a></li>
+          <li aria-current="page">Clases dirigidas</li>
+        </ol>
+      </nav>
       <p class="clases-hero__insignia">CLASES DIRIGIDAS</p>
       <h1 class="clases-hero__titulo">Encuentra tu próxima clase</h1>
       <p class="clases-hero__texto">
@@ -20,7 +26,7 @@
         <div class="panel-filtros__cabecera">
           <div>
             <h2 class="panel-filtros__titulo">Buscador de clases</h2>
-            <p class="panel-filtros__subtitulo">
+            <p aria-live="polite" class="panel-filtros__subtitulo" role="status">
               {{ totalResultados() }} {{ totalResultados() === 1 ? 'clase encontrada' : 'clases encontradas' }}
             </p>
           </div>
@@ -86,10 +92,11 @@
         </div>
 
         <!-- Filtros de categoría -->
-        <div class="filtros-categorias" aria-label="Filtrar por categoría">
+        <div class="filtros-categorias" aria-label="Filtrar por categoría" role="group">
           <button
             type="button"
             class="filtro-btn"
+            [attr.aria-pressed]="categoriaSeleccionada() === 'todas'"
             [class.activo]="categoriaSeleccionada() === 'todas'"
             (click)="setCategoria('todas')"
           >
@@ -98,6 +105,7 @@
           <button
             type="button"
             class="filtro-btn"
+            [attr.aria-pressed]="categoriaSeleccionada() === 'fuerza'"
             [class.activo]="categoriaSeleccionada() === 'fuerza'"
             (click)="setCategoria('fuerza')"
           >
@@ -106,6 +114,7 @@
           <button
             type="button"
             class="filtro-btn"
+            [attr.aria-pressed]="categoriaSeleccionada() === 'cardio'"
             [class.activo]="categoriaSeleccionada() === 'cardio'"
             (click)="setCategoria('cardio')"
           >
@@ -114,26 +123,69 @@
           <button
             type="button"
             class="filtro-btn"
+            [attr.aria-pressed]="categoriaSeleccionada() === 'mente'"
             [class.activo]="categoriaSeleccionada() === 'mente'"
             (click)="setCategoria('mente')"
           >
             Mente &amp; Cuerpo
           </button>
         </div>
+
+        <!-- Filtros aplicados: se muestran como etiquetas que se pueden quitar una a una -->
+        @if (hayFiltrosActivos()) {
+          <ul aria-label="Filtros aplicados" class="filtros-activos">
+            @if (consulta().trim().length > 0) {
+              <li>
+                <button (click)="setConsulta('')" class="chip-filtro" type="button">
+                  Búsqueda: «{{ consulta().trim() }}»
+                  <span aria-hidden="true">×</span>
+                  <span class="visualmente-oculto">Quitar filtro de búsqueda</span>
+                </button>
+              </li>
+            }
+            @if (categoriaSeleccionada() !== 'todas') {
+              <li>
+                <button (click)="setCategoria('todas')" class="chip-filtro" type="button">
+                  Categoría: {{ etiquetaCategoria($any(categoriaSeleccionada())) }}
+                  <span aria-hidden="true">×</span>
+                  <span class="visualmente-oculto">Quitar filtro de categoría</span>
+                </button>
+              </li>
+            }
+            @if (intensidadSeleccionada() !== 'todas') {
+              <li>
+                <button (click)="setIntensidad('todas')" class="chip-filtro" type="button">
+                  Intensidad: {{ intensidadSeleccionada() }}
+                  <span aria-hidden="true">×</span>
+                  <span class="visualmente-oculto">Quitar filtro de intensidad</span>
+                </button>
+              </li>
+            }
+            @if (ordenSeleccionado() !== 'relevancia') {
+              <li>
+                <button (click)="setOrden('relevancia')" class="chip-filtro" type="button">
+                  Orden: {{ etiquetaOrden($any(ordenSeleccionado())) }}
+                  <span aria-hidden="true">×</span>
+                  <span class="visualmente-oculto">Quitar orden personalizado</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
       </div>
 
       <!-- Listado de resultados -->
       @if (clasesFiltradas().length > 0) {
         <div class="grid-clases">
           @for (clase of clasesFiltradas(); track clase.id) {
-            <article class="tarjeta-clase">
+            <article [attr.aria-labelledby]="'clase-titulo-' + clase.id" class="tarjeta-clase">
               <div class="clase-header">
                 <span class="clase-tag">{{ clase.etiqueta }}</span>
                 <span class="clase-duracion">{{ clase.duracion }}</span>
               </div>
 
               <p class="clase-categoria">{{ etiquetaCategoria(clase.categoria) }}</p>
-              <h3 class="clase-titulo">{{ clase.nombre }}</h3>
+              <h3 [id]="'clase-titulo-' + clase.id" class="clase-titulo">{{ clase.nombre }}</h3>
               <p class="clase-desc">{{ clase.descripcion }}</p>
 
               <div class="clase-detalles">
